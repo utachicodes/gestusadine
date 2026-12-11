@@ -1,7 +1,7 @@
 import { useLanguage } from '@/contexts/LanguageContext';
 
-/** A string available in both supported languages. */
-export type Loc = { en: string; fr: string };
+/** A string in English/French, optionally Arabic (falls back to English). */
+export type Loc = { en: string; fr: string; ar?: string };
 
 /**
  * Hook returning a translator for inline bilingual content.
@@ -15,5 +15,5 @@ export type Loc = { en: string; fr: string };
  */
 export function useTr() {
   const { language } = useLanguage();
-  return (l: Loc) => l[language] ?? l.en;
+  return (l: Loc) => (l as Record<string, string | undefined>)[language] ?? l.en;
 }

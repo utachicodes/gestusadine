@@ -292,7 +292,7 @@ export default function Azkar() {
                   }`}
                 >
                   {TabIcon && <TabIcon className="h-4 w-4" aria-hidden="true" />}
-                  {tab[language as 'en' | 'fr']}
+                  {(tab as Record<string, string>)[language] ?? tab.en}
                 </button>
               );
             })}

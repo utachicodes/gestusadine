@@ -2,9 +2,10 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { useEffect } from "react";
 import { AuthProvider } from "@/auth/AuthContext";
-import { LanguageProvider } from "@/contexts/LanguageContext";
+import { LanguageProvider, useLanguage } from "@/contexts/LanguageContext";
 import { ProtectedRoute } from "@/components/layout/ProtectedRoute";
 import { PublicRoute } from "@/components/layout/PublicRoute";
 import { ErrorBoundary } from "@/components/layout/ErrorBoundary";
@@ -72,6 +73,20 @@ const PageShell = () => (
   </div>
 );
 
+// Locale-prefixed URLs (#87): routes are declared as ":lang?/path" so both
+// /pricing and /ar/pricing match; this syncs the language from the prefix.
+const LocaleSync = () => {
+  const { pathname } = useLocation();
+  const { language, setLanguage } = useLanguage();
+  useEffect(() => {
+    const seg = pathname.split('/').filter(Boolean)[0];
+    if ((seg === 'en' || seg === 'fr' || seg === 'ar') && seg !== language) {
+      setLanguage(seg);
+    }
+  }, [pathname, language, setLanguage]);
+  return null;
+};
+
 const queryClient = new QueryClient();
 
 const App = () => {
@@ -87,59 +102,60 @@ const App = () => {
                 <CookieConsent />
                 <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
                   <RouteMeta />
+                  <LocaleSync />
                   <PostHogProvider>
                     <OnboardingTutorial />
                     <InstallPrompt />
                     <Suspense fallback={<PageShell />}>
                       <Routes>
                         {/* ── Public ── */}
-                        <Route path="/" element={<PublicRoute><AppShell><Index /></AppShell></PublicRoute>} />
-                        <Route path="/about"   element={<AppShell><About /></AppShell>} />
-                        <Route path="/contact" element={<AppShell><Contact /></AppShell>} />
-                        <Route path="/faq"     element={<AppShell><FAQ /></AppShell>} />
-                        <Route path="/privacy"          element={<AppShell><Privacy /></AppShell>} />
-                        <Route path="/terms"            element={<AppShell><Terms /></AppShell>} />
-                        <Route path="/data-compliance"  element={<AppShell><DataCompliance /></AppShell>} />
-                        <Route path="/pricing"        element={<AppShell><Pricing /></AppShell>} />
-                        <Route path="/s/:token"     element={<AppShell><SharedConversation /></AppShell>} />
-                        <Route path="/guest-chat"   element={<div className="h-[100dvh]"><ChatInterface guest /></div>} />
-                        <Route path="/login"   element={<Login />} />
-                        <Route path="/signup"  element={<Signup />} />
+                        <Route path=":lang?" element={<PublicRoute><AppShell><Index /></AppShell></PublicRoute>} />
+                        <Route path=":lang?/about"   element={<AppShell><About /></AppShell>} />
+                        <Route path=":lang?/contact" element={<AppShell><Contact /></AppShell>} />
+                        <Route path=":lang?/faq"     element={<AppShell><FAQ /></AppShell>} />
+                        <Route path=":lang?/privacy"          element={<AppShell><Privacy /></AppShell>} />
+                        <Route path=":lang?/terms"            element={<AppShell><Terms /></AppShell>} />
+                        <Route path=":lang?/data-compliance"  element={<AppShell><DataCompliance /></AppShell>} />
+                        <Route path=":lang?/pricing"        element={<AppShell><Pricing /></AppShell>} />
+                        <Route path=":lang?/s/:token"     element={<AppShell><SharedConversation /></AppShell>} />
+                        <Route path=":lang?/guest-chat"   element={<div className="h-[100dvh]"><ChatInterface guest /></div>} />
+                        <Route path=":lang?/login"   element={<Login />} />
+                        <Route path=":lang?/signup"  element={<Signup />} />
 
                         {/* ── Authenticated ── */}
-                        <Route path="/dashboard"    element={<ProtectedRoute><DashboardLayout><Dashboard /></DashboardLayout></ProtectedRoute>} />
-                        <Route path="/profile"      element={<ProtectedRoute><DashboardLayout><Profile /></DashboardLayout></ProtectedRoute>} />
-                        <Route path="/settings"     element={<ProtectedRoute><DashboardLayout><Settings /></DashboardLayout></ProtectedRoute>} />
-                        <Route path="/language"     element={<ProtectedRoute><DashboardLayout><Language /></DashboardLayout></ProtectedRoute>} />
-                        <Route path="/help"         element={<ProtectedRoute><DashboardLayout><Help /></DashboardLayout></ProtectedRoute>} />
-                        <Route path="/chat"         element={<ProtectedRoute><DashboardLayout><ChatInterface /></DashboardLayout></ProtectedRoute>} />
-                        <Route path="/quran"        element={<ProtectedRoute><DashboardLayout><Quran /></DashboardLayout></ProtectedRoute>} />
-                        <Route path="/quran/:number" element={<ProtectedRoute><DashboardLayout><SurahView /></DashboardLayout></ProtectedRoute>} />
-                        <Route path="/prayer-times" element={<ProtectedRoute><DashboardLayout><PrayerTimes /></DashboardLayout></ProtectedRoute>} />
-                        <Route path="/calendar"     element={<ProtectedRoute><DashboardLayout><HijriCalendar /></DashboardLayout></ProtectedRoute>} />
-                        <Route path="/zakat"        element={<ProtectedRoute><DashboardLayout><ZakatCalculator /></DashboardLayout></ProtectedRoute>} />
-                        <Route path="/qibla"        element={<ProtectedRoute><DashboardLayout><QiblaFinder /></DashboardLayout></ProtectedRoute>} />
-                        <Route path="/events"       element={<ProtectedRoute><DashboardLayout><EventsPage /></DashboardLayout></ProtectedRoute>} />
-                        <Route path="/library"      element={<ProtectedRoute><DashboardLayout><Library /></DashboardLayout></ProtectedRoute>} />
-                        <Route path="/journal"      element={<ProtectedRoute><DashboardLayout><Journal /></DashboardLayout></ProtectedRoute>} />
-                        <Route path="/period-tracker" element={<ProtectedRoute><DashboardLayout><PeriodTracker /></DashboardLayout></ProtectedRoute>} />
-                        <Route path="/duas"        element={<ProtectedRoute><DashboardLayout><Duas /></DashboardLayout></ProtectedRoute>} />
-                        <Route path="/azkar"       element={<ProtectedRoute><DashboardLayout><Azkar /></DashboardLayout></ProtectedRoute>} />
-                        <Route path="/classes"      element={<ProtectedRoute><DashboardLayout><Classes /></DashboardLayout></ProtectedRoute>} />
+                        <Route path=":lang?/dashboard"    element={<ProtectedRoute><DashboardLayout><Dashboard /></DashboardLayout></ProtectedRoute>} />
+                        <Route path=":lang?/profile"      element={<ProtectedRoute><DashboardLayout><Profile /></DashboardLayout></ProtectedRoute>} />
+                        <Route path=":lang?/settings"     element={<ProtectedRoute><DashboardLayout><Settings /></DashboardLayout></ProtectedRoute>} />
+                        <Route path=":lang?/language"     element={<ProtectedRoute><DashboardLayout><Language /></DashboardLayout></ProtectedRoute>} />
+                        <Route path=":lang?/help"         element={<ProtectedRoute><DashboardLayout><Help /></DashboardLayout></ProtectedRoute>} />
+                        <Route path=":lang?/chat"         element={<ProtectedRoute><DashboardLayout><ChatInterface /></DashboardLayout></ProtectedRoute>} />
+                        <Route path=":lang?/quran"        element={<ProtectedRoute><DashboardLayout><Quran /></DashboardLayout></ProtectedRoute>} />
+                        <Route path=":lang?/quran/:number" element={<ProtectedRoute><DashboardLayout><SurahView /></DashboardLayout></ProtectedRoute>} />
+                        <Route path=":lang?/prayer-times" element={<ProtectedRoute><DashboardLayout><PrayerTimes /></DashboardLayout></ProtectedRoute>} />
+                        <Route path=":lang?/calendar"     element={<ProtectedRoute><DashboardLayout><HijriCalendar /></DashboardLayout></ProtectedRoute>} />
+                        <Route path=":lang?/zakat"        element={<ProtectedRoute><DashboardLayout><ZakatCalculator /></DashboardLayout></ProtectedRoute>} />
+                        <Route path=":lang?/qibla"        element={<ProtectedRoute><DashboardLayout><QiblaFinder /></DashboardLayout></ProtectedRoute>} />
+                        <Route path=":lang?/events"       element={<ProtectedRoute><DashboardLayout><EventsPage /></DashboardLayout></ProtectedRoute>} />
+                        <Route path=":lang?/library"      element={<ProtectedRoute><DashboardLayout><Library /></DashboardLayout></ProtectedRoute>} />
+                        <Route path=":lang?/journal"      element={<ProtectedRoute><DashboardLayout><Journal /></DashboardLayout></ProtectedRoute>} />
+                        <Route path=":lang?/period-tracker" element={<ProtectedRoute><DashboardLayout><PeriodTracker /></DashboardLayout></ProtectedRoute>} />
+                        <Route path=":lang?/duas"        element={<ProtectedRoute><DashboardLayout><Duas /></DashboardLayout></ProtectedRoute>} />
+                        <Route path=":lang?/azkar"       element={<ProtectedRoute><DashboardLayout><Azkar /></DashboardLayout></ProtectedRoute>} />
+                        <Route path=":lang?/classes"      element={<ProtectedRoute><DashboardLayout><Classes /></DashboardLayout></ProtectedRoute>} />
 
                         {/* ── Admin ── */}
-                        <Route path="/admin"              element={<ProtectedRoute adminOnly><DashboardLayout><AdminDashboard /></DashboardLayout></ProtectedRoute>} />
-                        <Route path="/admin/config"       element={<ProtectedRoute adminOnly><DashboardLayout><AdminConfig /></DashboardLayout></ProtectedRoute>} />
-                        <Route path="/admin/events"       element={<ProtectedRoute adminOnly><DashboardLayout><ManageEvents /></DashboardLayout></ProtectedRoute>} />
-                        <Route path="/admin/videos"       element={<ProtectedRoute adminOnly><DashboardLayout><ManageVideos /></DashboardLayout></ProtectedRoute>} />
-                        <Route path="/admin/daily"        element={<ProtectedRoute adminOnly><DashboardLayout><ManageDaily /></DashboardLayout></ProtectedRoute>} />
-                        <Route path="/admin/library"      element={<ProtectedRoute adminOnly><DashboardLayout><ManageLibrary /></DashboardLayout></ProtectedRoute>} />
-                        <Route path="/admin/quizzes"      element={<ProtectedRoute adminOnly><DashboardLayout><ManageQuizzes /></DashboardLayout></ProtectedRoute>} />
-                        <Route path="/admin/rag"          element={<ProtectedRoute adminOnly><DashboardLayout><ManageRag /></DashboardLayout></ProtectedRoute>} />
-                        <Route path="/admin/theme"        element={<ProtectedRoute adminOnly><DashboardLayout><ThemeDesigner /></DashboardLayout></ProtectedRoute>} />
+                        <Route path=":lang?/admin"              element={<ProtectedRoute adminOnly><DashboardLayout><AdminDashboard /></DashboardLayout></ProtectedRoute>} />
+                        <Route path=":lang?/admin/config"       element={<ProtectedRoute adminOnly><DashboardLayout><AdminConfig /></DashboardLayout></ProtectedRoute>} />
+                        <Route path=":lang?/admin/events"       element={<ProtectedRoute adminOnly><DashboardLayout><ManageEvents /></DashboardLayout></ProtectedRoute>} />
+                        <Route path=":lang?/admin/videos"       element={<ProtectedRoute adminOnly><DashboardLayout><ManageVideos /></DashboardLayout></ProtectedRoute>} />
+                        <Route path=":lang?/admin/daily"        element={<ProtectedRoute adminOnly><DashboardLayout><ManageDaily /></DashboardLayout></ProtectedRoute>} />
+                        <Route path=":lang?/admin/library"      element={<ProtectedRoute adminOnly><DashboardLayout><ManageLibrary /></DashboardLayout></ProtectedRoute>} />
+                        <Route path=":lang?/admin/quizzes"      element={<ProtectedRoute adminOnly><DashboardLayout><ManageQuizzes /></DashboardLayout></ProtectedRoute>} />
+                        <Route path=":lang?/admin/rag"          element={<ProtectedRoute adminOnly><DashboardLayout><ManageRag /></DashboardLayout></ProtectedRoute>} />
+                        <Route path=":lang?/admin/theme"        element={<ProtectedRoute adminOnly><DashboardLayout><ThemeDesigner /></DashboardLayout></ProtectedRoute>} />
 
                         {/* ── Redirects ── */}
-                        <Route path="/media" element={<Navigate to="/library" replace />} />
+                        <Route path=":lang?/media" element={<Navigate to="/library" replace />} />
                         <Route path="*"      element={<AppShell><NotFound /></AppShell>} />
                       </Routes>
                     </Suspense>

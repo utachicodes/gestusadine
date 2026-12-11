@@ -10,16 +10,18 @@ const BASE = 'https://www.xamsadine.ai';
 const DEFAULT_DESC =
   "XamSaDine: ask the Council — trusted Islamic answers grounded in Qur'an and hadith, plus Quran reader, prayer times, zakat calculator and duas.";
 
-type Meta = { en: { title: string; desc: string }; fr: { title: string; desc: string } };
+type Meta = { en: { title: string; desc: string }; fr: { title: string; desc: string }; ar?: { title: string; desc: string } };
 
 const META: Record<string, Meta> = {
   '/': {
     en: { title: 'XamSaDine — Islamic AI, Quran, Prayer Times & Duas', desc: DEFAULT_DESC },
     fr: { title: 'XamSaDine — IA islamique, Coran, horaires de prière & invocations', desc: "XamSaDine : interrogez le Conseil — réponses islamiques fiables ancrées dans le Coran et le hadith, lecteur du Coran, horaires de prière, calculateur de zakat et invocations." },
+    ar: { title: 'XamSaDine — ذكاء اصطناعي إسلامي، القرآن، أوقات الصلاة والأدعية', desc: 'XamSaDine: اسأل المجلس — إجابات إسلامية موثوقة مؤسسة على القرآن والسنة، مع قارئ القرآن وأوقات الصلاة وحاسبة الزكاة والأدعية.' },
   },
   '/pricing': {
     en: { title: 'Pricing — XamSaDine', desc: 'XamSaDine plans: free Seeker, Student (500 Council questions/month) and custom Pro for mosques and schools.' },
     fr: { title: 'Tarifs — XamSaDine', desc: 'Formules XamSaDine : Chercheur gratuit, Étudiant (500 questions au Conseil/mois) et Pro sur mesure pour mosquées et écoles.' },
+    ar: { title: 'الأسعار — XamSaDine', desc: 'خطط XamSaDine: الباحث مجانًا، الطالب (500 سؤال للمجلس شهريًا) واحترافي مخصص للمساجد والمدارس.' },
   },
   '/about': {
     en: { title: 'About — XamSaDine', desc: 'XamSaDine (know your deen, in Wolof) combines an AI Council grounded in authentic sources with Quran, prayer, classes and community tools.' },
@@ -62,7 +64,10 @@ export function RouteMeta() {
   const { language } = useLanguage();
 
   useEffect(() => {
-    const meta = META[pathname];
+    // Strip an optional locale prefix (/ar/pricing -> /pricing) for the meta
+    // lookup; the canonical below keeps the full localized URL.
+    const cleanPath = pathname.replace(/^\/(en|fr|ar)(?=\/|$)/, '') || '/';
+    const meta = META[cleanPath];
     const loc = meta?.[language] ?? meta?.en;
     document.title = loc?.title ?? 'XamSaDine';
     setMeta('meta[name="description"]', 'name', 'description', loc?.desc ?? DEFAULT_DESC);
