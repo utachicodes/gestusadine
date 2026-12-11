@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
 import { DashboardTopbar } from './DashboardTopbar';
 import { MobileBottomNav } from './MobileBottomNav';
+import { CommandPalette } from './CommandPalette';
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
@@ -77,6 +78,9 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
 
       {/* Mobile bottom nav */}
       <MobileBottomNav />
+
+      {/* ⌘K palette (#84) */}
+      <CommandPalette />
     </div>
   );
 };

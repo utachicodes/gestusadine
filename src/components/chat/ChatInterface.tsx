@@ -1,7 +1,8 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Send, Trash2, AlertTriangle, Plus, MessageSquare, X, PanelLeftClose, PanelLeft, Flag } from 'lucide-react';
+import { Send, Trash2, AlertTriangle, Plus, MessageSquare, X, PanelLeftClose, PanelLeft, Flag, EyeOff, Eye } from 'lucide-react';
+import { recordCouncilAnswer } from '@/lib/valueMoments';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/auth/AuthContext';
 import { useToast } from '@/hooks/use-toast';
@@ -61,7 +62,11 @@ function truncate(text: string, max: number): string {
 
 export const ChatInterface = () => {
   const [searchParams] = useSearchParams();
-  const [activeConversationId, setActiveConversationId] = useState<Id<'conversations'> | null>(null);
+  // Deep-link target from the Cmd-K palette (?c=<conversationId>).
+  const [activeConversationId, setActiveConversationId] = useState<Id<'conversations'> | null>(
+    () => (searchParams.get('c') as Id<'conversations'> | null) ?? null,
+  );
+  const [incognito, setIncognito] = useState(false);
   const [messages, setMessages] = useState<LocalMessage[]>([]);
   // Prefill from the landing hero (?q=...) so a visitor's first question survives the login wall.
   const [input, setInput] = useState(() => searchParams.get('q') ?? '');
@@ -82,6 +87,15 @@ export const ChatInterface = () => {
   const changeMadhab = (value: Madhab) => {
     setMadhab(value);
     try { localStorage.setItem(MADHAB_KEY, value); } catch { /* private mode */ }
+  };
+
+  // Incognito (#83): this session's exchanges are never persisted. Enabling
+  // it detaches from any saved conversation so nothing further is written.
+  const toggleIncognito = () => {
+    setIncognito((prev) => {
+      if (!prev) setActiveConversationId(null);
+      return !prev;
+    });
   };
 
   const conversations = useQuery(api.conversations.listByUser);
@@ -201,16 +215,19 @@ export const ChatInterface = () => {
       };
 
       setMessages((prev) => [...prev, botMessage]);
+      recordCouncilAnswer(); // value moment for the install prompt (#88)
 
-      let conversationId = activeConversationId;
-      if (!conversationId) {
-        const title = truncate(userInput, 60);
-        conversationId = await createConversation({ title });
-        setActiveConversationId(conversationId);
+      if (!incognito) {
+        let conversationId = activeConversationId;
+        if (!conversationId) {
+          const title = truncate(userInput, 60);
+          conversationId = await createConversation({ title });
+          setActiveConversationId(conversationId);
+        }
+
+        await addMessage({ conversationId, role: 'user', content: userInput });
+        await addMessage({ conversationId, role: 'assistant', content: finalContent });
       }
-
-      await addMessage({ conversationId, role: 'user', content: userInput });
-      await addMessage({ conversationId, role: 'assistant', content: finalContent });
     } catch (error) {
       logger.error('Chat error:', { error, message: userInput });
       const displayMsg = getErrorMessage(
@@ -292,6 +309,15 @@ export const ChatInterface = () => {
               <span className="text-sm font-semibold text-foreground">XamSaDine</span>
             </div>
           </div>
+          <button
+            type="button"
+            onClick={toggleIncognito}
+            aria-pressed={incognito}
+            title={tr({ en: 'Incognito — this chat won’t appear in history', fr: 'Navigation privée — cette discussion ne sera pas enregistrée' })}
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-md border transition-colors ${incognito ? 'border-primary/60 bg-primary/10 text-primary' : 'border-border text-muted-foreground hover:text-foreground'}`}
+          >
+            {incognito ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+          </button>
           <select
             value={madhab}
             onChange={(e) => changeMadhab(e.target.value as Madhab)}
@@ -316,6 +342,15 @@ export const ChatInterface = () => {
             </Button>
           )}
         </div>
+
+        {incognito && (
+          <div className="border-b border-border/60 bg-primary/5 px-4 py-2 text-center text-xs text-muted-foreground">
+            {tr({
+              en: 'Incognito mode — this chat won’t appear in your history or be saved.',
+              fr: 'Mode navigation privée — cette discussion ne sera ni enregistrée ni conservée dans l’historique.',
+            })}
+          </div>
+        )}
 
         <div className="flex-1 overflow-y-auto custom-scrollbar">
           <div className="max-w-3xl mx-auto w-full px-4">
