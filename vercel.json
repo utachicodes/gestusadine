@@ -1,5 +1,5 @@
 {
-  "rewrites": [{ "source": "/((?!sitemap.xml|robots.txt|manifest.json|sw.js|offline.html|assets/|icons/|.well-known/).*)", "destination": "/index.html" }],
+  "rewrites": [{ "source": "/((?!sitemap.xml|robots.txt|manifest.json|sw.js|offline.html|assets/|icons/|.well-known/|pricing|about|faq|contact|privacy|terms|data-compliance).*)", "destination": "/index.html" }],
   "headers": [
     {
       "source": "/(.*)",
