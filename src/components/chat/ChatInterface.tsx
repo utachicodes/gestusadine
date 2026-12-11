@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Send, Trash2, AlertTriangle, Plus, MessageSquare, X, PanelLeftClose, PanelLeft, Flag, EyeOff, Eye, Share2 } from 'lucide-react';
+import { Send, Trash2, AlertTriangle, Plus, MessageSquare, X, PanelLeftClose, PanelLeft, Flag, EyeOff, Eye, Share2, Volume2 } from 'lucide-react';
 import { recordCouncilAnswer } from '@/lib/valueMoments';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -171,6 +171,7 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
   );
   const [incognito, setIncognito] = useState(false);
   const [citedSource, setCitedSource] = useState<ParsedSource | null>(null);
+  const [speakingId, setSpeakingId] = useState<string | null>(null);
   const [messages, setMessages] = useState<LocalMessage[]>([]);
   // Prefill from the landing hero (?q=...) so a visitor's first question survives the login wall.
   const [input, setInput] = useState(() => searchParams.get('q') ?? '');
@@ -252,6 +253,27 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
       description: tr({ en: 'The conversation has been removed.', fr: 'La conversation a été supprimée.' }),
     });
   }, [activeConversationId, deleteConversation, toast, tr]);
+
+  // Read-aloud (#91): Web Speech output in the UI language (FR/EN voices;
+  // Wolof TTS is not broadly available in browsers).
+  const handleSpeak = (message: LocalMessage) => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    if (speakingId === message.id) {
+      window.speechSynthesis.cancel();
+      setSpeakingId(null);
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const plain = parseSources(message.content).body.replace(/[#>*_`~]/g, '').trim();
+    if (!plain) return;
+    const utterance = new SpeechSynthesisUtterance(plain.slice(0, 2000));
+    utterance.lang = language === 'fr' ? 'fr-FR' : language === 'ar' ? 'ar-SA' : 'en-US';
+    utterance.rate = 1;
+    utterance.onend = () => setSpeakingId(null);
+    utterance.onerror = () => setSpeakingId(null);
+    setSpeakingId(message.id);
+    window.speechSynthesis.speak(utterance);
+  };
 
   const handleReport = async (message: LocalMessage) => {
     try {
@@ -607,6 +629,17 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
                                 </>
                               );
                             })()}
+                            <button
+                              type="button"
+                              onClick={() => handleSpeak(message)}
+                              aria-label={tr({ en: 'Read aloud', fr: 'Écouter' })}
+                              className={`mt-2 inline-flex items-center gap-1 text-[11px] transition-colors ${speakingId === message.id ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`}
+                            >
+                              <Volume2 className="h-3 w-3" />
+                              {speakingId === message.id
+                                ? tr({ en: 'Stop', fr: 'Arrêter' })
+                                : tr({ en: 'Listen', fr: 'Écouter' })}
+                            </button>
                             {!guest && (
                               <button
                                 type="button"
