@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, useSearchParams, useLocation, Link } from 'react-router-dom';
 import { useAuth } from '@/auth/AuthContext';
-import { useLanguage } from '@/contexts/LanguageContext';
+import { useTr } from '@/lib/i18n';
 import { motion } from 'framer-motion';
 import { ChevronLeft } from 'lucide-react';
 import AuthForm from '@/components/auth/AuthForm';
@@ -15,7 +15,7 @@ const Signup = () => {
   const [searchParams] = useSearchParams();
   const upgradeTier = searchParams.get('upgrade');
   const from = (location.state as { from?: string } | null)?.from ?? '/dashboard';
-  const { language } = useLanguage();
+  const tr = useTr();
 
   React.useEffect(() => {
     if (pendingRedirect && !loading && user) {
@@ -37,7 +37,7 @@ const Signup = () => {
           to="/"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-stone-400 hover:text-stone-700 transition-colors mb-10"
         >
-          <ChevronLeft className="w-4 h-4" /> Home
+          <ChevronLeft className="w-4 h-4" /> {tr({ en: 'Home', fr: 'Accueil', ar: 'الرئيسية' })}
         </Link>
 
         <div className="text-center mb-8">
@@ -48,10 +48,10 @@ const Signup = () => {
             transition={{ duration: 0.3 }}
           >
             <h1 className="text-4xl font-bold text-stone-900">
-              {language === 'fr' ? 'Créer un compte' : 'Create Account'}
+              {tr({ en: 'Create Account', fr: 'Créer un compte', ar: 'إنشاء حساب' })}
             </h1>
             <p className="mt-2 text-sm text-stone-500">
-              {language === 'fr' ? 'Rejoignez la communauté XamSaDine.' : 'Join the XamSaDine community.'}
+              {tr({ en: 'Join the XamSaDine community.', fr: 'Rejoignez la communauté XamSaDine.', ar: 'انضم إلى مجتمع XamSaDine.' })}
             </p>
           </motion.div>
         </div>
@@ -67,26 +67,28 @@ const Signup = () => {
           />
 
           <p className="text-center text-sm text-stone-500 mt-6">
-            {language === 'fr' ? 'Déjà un compte ?' : 'Already have an account?'}{' '}
+            {tr({ en: 'Already have an account?', fr: 'Déjà un compte ?', ar: 'لديك حساب بالفعل؟' })}{' '}
             <Link
               to="/login"
               className="font-semibold text-emerald-800 hover:text-emerald-700 transition-colors"
             >
-              {language === 'fr' ? 'Se connecter' : 'Sign In'}
+              {tr({ en: 'Sign In', fr: 'Se connecter', ar: 'تسجيل الدخول' })}
             </Link>
           </p>
         </motion.div>
 
         <p className="text-center text-xs text-stone-400 mt-8 leading-relaxed">
-          {language === 'fr'
-            ? 'En continuant, vous acceptez nos'
-            : 'By continuing, you agree to our'}{' '}
+          {tr({
+            en: 'By continuing, you agree to our',
+            fr: 'En continuant, vous acceptez nos',
+            ar: 'بمتابعتك، أنت توافق على',
+          })}{' '}
           <Link to="/terms" className="underline underline-offset-2 hover:text-stone-600">
-            {language === 'fr' ? 'Conditions' : 'Terms'}
+            {tr({ en: 'Terms', fr: 'Conditions', ar: 'الشروط' })}
           </Link>{' '}
-          {language === 'fr' ? 'et notre' : 'and'}{' '}
+          {tr({ en: 'and', fr: 'et notre', ar: 'و' })}{' '}
           <Link to="/privacy" className="underline underline-offset-2 hover:text-stone-600">
-            {language === 'fr' ? 'Politique de confidentialité' : 'Privacy Policy'}
+            {tr({ en: 'Privacy Policy', fr: 'Politique de confidentialité', ar: 'سياسة الخصوصية' })}
           </Link>.
         </p>
       </div>

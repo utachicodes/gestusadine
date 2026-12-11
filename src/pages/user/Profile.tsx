@@ -89,7 +89,7 @@ const Profile = () => {
                             <div>
                                 <h1 className="text-2xl font-bold text-foreground">{user?.email?.split('@')[0]}</h1>
                                 <p className="text-muted-foreground">
-                                    {tr({ en: `Joined ${stats.joinDate}`, fr: `Membre depuis ${stats.joinDate}` })}
+                                    {tr({ en: `Joined ${stats.joinDate}`, fr: `Membre depuis ${stats.joinDate}`, ar: `عضو منذ ${stats.joinDate}` })}
                                 </p>
                             </div>
 
@@ -102,7 +102,7 @@ const Profile = () => {
                                         title: 'XamSaDine',
                                         text: tr({
                                             en: 'Join me on XamSaDine: Islamic knowledge, guidance, and community.',
-                                            fr: 'Rejoignez-moi sur XamSaDine : savoir, guidance et communauté islamiques.',
+                                            fr: 'Rejoignez-moi sur XamSaDine : savoir, guidance et communauté islamiques.', ar: 'انضم إليّ على XamSaDine: معرفة إسلامية وإرشاد ومجتمع.',
                                         }),
                                         url,
                                     };
@@ -111,7 +111,7 @@ const Profile = () => {
                                             await navigator.share(shareData);
                                         } else {
                                             await navigator.clipboard.writeText(url);
-                                            toast(tr({ en: 'Link copied to clipboard.', fr: 'Lien copié dans le presse-papiers.' }));
+                                            toast(tr({ en: 'Link copied to clipboard.', fr: 'Lien copié dans le presse-papiers.', ar: 'تم نسخ الرابط إلى الحافظة.' }));
                                         }
                                     } catch {
                                         // user dismissed the share sheet  no-op
@@ -119,7 +119,7 @@ const Profile = () => {
                                 }}
                                 className="w-full btn-islamic-outlined gap-2"
                             >
-                                <Share2 className="w-4 h-4" /> {tr({ en: 'Share Profile', fr: 'Partager le profil' })}
+                                <Share2 className="w-4 h-4" /> {tr({ en: 'Share Profile', fr: 'Partager le profil', ar: 'مشاركة الملف الشخصي' })}
                             </Button>
                         </div>
                     </div>
@@ -130,23 +130,23 @@ const Profile = () => {
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                             <StatCard
                                 icon={Flame}
-                                label={tr({ en: 'Current Streak', fr: 'Série actuelle' })}
-                                value={tr({ en: `${stats.streak} Days`, fr: `${stats.streak} jours` })}
-                                subtext={tr({ en: 'Keep it up!', fr: 'Continuez !' })}
+                                label={tr({ en: 'Current Streak', fr: 'Série actuelle', ar: 'السلسلة الحالية' })}
+                                value={tr({ en: `${stats.streak} Days`, fr: `${stats.streak} jours`, ar: `${stats.streak} أيام` })}
+                                subtext={tr({ en: 'Keep it up!', fr: 'Continuez !', ar: 'واصل التقدم!' })}
                                 delay={100}
                             />
                             <StatCard
                                 icon={Target}
-                                label={tr({ en: 'Quizzes Taken', fr: 'Quiz réalisés' })}
+                                label={tr({ en: 'Quizzes Taken', fr: 'Quiz réalisés', ar: 'الاختبارات المنجزة' })}
                                 value={stats.quizzesTaken}
-                                subtext={tr({ en: `${stats.perfectScores} Perfect Scores`, fr: `${stats.perfectScores} sans faute` })}
+                                subtext={tr({ en: `${stats.perfectScores} Perfect Scores`, fr: `${stats.perfectScores} sans faute`, ar: `${stats.perfectScores} نتيجة مثالية` })}
                                 delay={200}
                             />
                             <StatCard
                                 icon={Clock}
-                                label={tr({ en: 'Learning Time', fr: 'Temps d’apprentissage' })}
+                                label={tr({ en: 'Learning Time', fr: 'Temps d’apprentissage', ar: 'وقت التعلم' })}
                                 value={stats.timeSpent}
-                                subtext={tr({ en: 'This Month', fr: 'Ce mois-ci' })}
+                                subtext={tr({ en: 'This Month', fr: 'Ce mois-ci', ar: 'هذا الشهر' })}
                                 delay={300}
                             />
                         </div>
@@ -156,20 +156,20 @@ const Profile = () => {
                             <div className="flex items-center justify-between">
                                 <h3 className="font-semibold text-lg flex items-center gap-2">
                                     <Calendar className="w-5 h-5 text-primary" />
-                                    {tr({ en: 'Knowledge Consistency', fr: 'Régularité' })}
+                                    {tr({ en: 'Knowledge Consistency', fr: 'Régularité', ar: 'انتظام المعرفة' })}
                                 </h3>
-                                <div className="text-xs text-muted-foreground">{tr({ en: 'Last 3 Months', fr: '3 derniers mois' })}</div>
+                                <div className="text-xs text-muted-foreground">{tr({ en: 'Last 3 Months', fr: '3 derniers mois', ar: 'الأشهر الثلاثة الماضية' })}</div>
                             </div>
                             <ConsistencyGraph data={stats.consistency} />
                             <div className="flex items-center gap-2 text-xs text-muted-foreground mt-2">
-                                <span>{tr({ en: 'Less', fr: 'Moins' })}</span>
+                                <span>{tr({ en: 'Less', fr: 'Moins', ar: 'أقل' })}</span>
                                 <div className="flex gap-1">
                                     <div className="w-3 h-3 rounded-sm bg-secondary/20" />
                                     <div className="w-3 h-3 rounded-sm bg-primary/40" />
                                     <div className="w-3 h-3 rounded-sm bg-primary/70" />
                                     <div className="w-3 h-3 rounded-sm bg-primary" />
                                 </div>
-                                <span>{tr({ en: 'More', fr: 'Plus' })}</span>
+                                <span>{tr({ en: 'More', fr: 'Plus', ar: 'أكثر' })}</span>
                             </div>
                         </div>
 

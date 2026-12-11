@@ -41,12 +41,12 @@ const MADHAB_KEY = 'XamSaDine-madhab';
 const LEGACY_MADHAB_KEY = 'GëstuSaDine-madhab';
 const VALID_MADHABS = ['general', 'hanafi', 'maliki', 'shafii', 'hanbali'] as const;
 type Madhab = (typeof VALID_MADHABS)[number];
-const MADHAB_OPTIONS: { value: Madhab; en: string; fr: string }[] = [
-  { value: 'general', en: 'General', fr: 'Général' },
-  { value: 'hanafi', en: 'Hanafi', fr: 'Hanafite' },
-  { value: 'maliki', en: 'Maliki', fr: 'Malikite' },
-  { value: 'shafii', en: "Shafi'i", fr: "Chafiite" },
-  { value: 'hanbali', en: 'Hanbali', fr: 'Hanbalite' },
+const MADHAB_OPTIONS: { value: Madhab; en: string; fr: string; ar: string }[] = [
+  { value: 'general', en: 'General', fr: 'Général', ar: 'عام' },
+  { value: 'hanafi', en: 'Hanafi', fr: 'Hanafite', ar: 'حنفي' },
+  { value: 'maliki', en: 'Maliki', fr: 'Malikite', ar: 'مالكي' },
+  { value: 'shafii', en: "Shafi'i", fr: "Chafiite", ar: 'شافعي' },
+  { value: 'hanbali', en: 'Hanbali', fr: 'Hanbalite', ar: 'حنبلي' },
 ];
 
 // Location for inline prayer answers (#81): only coordinates the user already
@@ -277,8 +277,8 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
       setMessages([]);
     }
     toast({
-      title: tr({ en: 'Conversation deleted', fr: 'Conversation supprimée' }),
-      description: tr({ en: 'The conversation has been removed.', fr: 'La conversation a été supprimée.' }),
+      title: tr({ en: 'Conversation deleted', fr: 'Conversation supprimée', ar: 'تم حذف المحادثة' }),
+      description: tr({ en: 'The conversation has been removed.', fr: 'La conversation a été supprimée.', ar: 'تم حذف المحادثة.' }),
     });
   }, [activeConversationId, deleteConversation, toast, tr]);
 
@@ -310,15 +310,15 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
         excerpt: message.content,
       });
       toast({
-        title: tr({ en: 'Thank you — report sent', fr: 'Merci — signalement envoyé' }),
+        title: tr({ en: 'Thank you — report sent', fr: 'Merci — signalement envoyé', ar: 'شكرًا — تم إرسال البلاغ' }),
         description: tr({
           en: 'A scholar-facing review queue will check this answer.',
-          fr: 'Une file de relecture examinera cette réponse.',
+          fr: 'Une file de relecture examinera cette réponse.', ar: 'ستتحقق قائمة مراجعة موجهة للعلماء من هذه الإجابة.',
         }),
       });
     } catch {
       toast({
-        title: tr({ en: 'Could not send report', fr: 'Signalement impossible' }),
+        title: tr({ en: 'Could not send report', fr: 'Signalement impossible', ar: 'تعذر إرسال البلاغ' }),
         variant: 'destructive',
       });
     }
@@ -336,11 +336,11 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
         await navigator.clipboard.writeText(url);
       } catch { /* clipboard unavailable — show the URL in the toast */ }
       toast({
-        title: tr({ en: 'Share link ready', fr: 'Lien de partage prêt' }),
+        title: tr({ en: 'Share link ready', fr: 'Lien de partage prêt', ar: 'رابط المشاركة جاهز' }),
         description: url,
       });
     } catch {
-      toast({ title: tr({ en: 'Could not create share link', fr: 'Lien de partage impossible' }), variant: 'destructive' });
+      toast({ title: tr({ en: 'Could not create share link', fr: 'Lien de partage impossible', ar: 'تعذر إنشاء رابط المشاركة' }), variant: 'destructive' });
     }
   };
 
@@ -349,14 +349,14 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
     try {
       await revokeShareLink({ conversationId: activeConversationId });
       toast({
-        title: tr({ en: 'Share link revoked', fr: 'Lien de partage révoqué' }),
+        title: tr({ en: 'Share link revoked', fr: 'Lien de partage révoqué', ar: 'تم إلغاء رابط المشاركة' }),
         description: tr({
           en: 'Anyone with the old link can no longer view this conversation.',
-          fr: 'Les détenteurs de l’ancien lien ne peuvent plus voir cette conversation.',
+          fr: 'Les détenteurs de l’ancien lien ne peuvent plus voir cette conversation.', ar: 'لم يعد بإمكان أي شخص لديه الرابط القديم عرض هذه المحادثة.',
         }),
       });
     } catch {
-      toast({ title: tr({ en: 'Could not revoke link', fr: 'Révocation impossible' }), variant: 'destructive' });
+      toast({ title: tr({ en: 'Could not revoke link', fr: 'Révocation impossible', ar: 'تعذر إلغاء الرابط' }), variant: 'destructive' });
     }
   };
 
@@ -366,10 +366,10 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
 
     if (!canAskCouncil) {
       toast({
-        title: tr({ en: 'Monthly limit reached', fr: 'Limite mensuelle atteinte' }),
+        title: tr({ en: 'Monthly limit reached', fr: 'Limite mensuelle atteinte', ar: 'تم الوصول إلى الحد الشهري' }),
         description: tr({
           en: "You've used all your questions this month. Upgrade for more.",
-          fr: 'Vous avez utilisé toutes vos questions ce mois-ci. Passez à une offre supérieure.',
+          fr: 'Vous avez utilisé toutes vos questions ce mois-ci. Passez à une offre supérieure.', ar: 'لقد استخدمت جميع أسئلتك هذا الشهر. رقِّ حسابك للحصول على المزيد.',
         }),
         variant: 'destructive',
       });
@@ -437,7 +437,7 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
       logger.error('Chat error:', { error, message: userInput });
       const displayMsg = getErrorMessage(
         error,
-        tr({ en: 'Sorry, something went wrong. Please try again.', fr: 'Désolé, une erreur est survenue. Veuillez réessayer.' })
+        tr({ en: 'Sorry, something went wrong. Please try again.', fr: 'Désolé, une erreur est survenue. Veuillez réessayer.', ar: 'عذرًا، حدث خطأ ما. يرجى المحاولة مرة أخرى.' })
       );
       setMessages((prev) => [
         ...prev.filter((msg) => msg.id !== userMessage.id),
@@ -460,13 +460,13 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
           <div className="p-3 border-b border-border/60">
             <Button variant="outline" size="sm" className="w-full" onClick={handleNewConversation}>
               <Plus className="h-4 w-4 mr-2" />
-              {tr({ en: 'New conversation', fr: 'Nouvelle conversation' })}
+              {tr({ en: 'New conversation', fr: 'Nouvelle conversation', ar: 'محادثة جديدة' })}
             </Button>
           </div>
           <div className="flex-1 overflow-y-auto custom-scrollbar p-2 space-y-1">
             {conversations && conversations.length === 0 && (
               <p className="text-xs text-muted-foreground text-center py-8 px-4">
-                {tr({ en: 'No conversations yet. Start one below.', fr: 'Aucune conversation. Commencez-en une.' })}
+                {tr({ en: 'No conversations yet. Start one below.', fr: 'Aucune conversation. Commencez-en une.', ar: 'لا توجد محادثات بعد. ابدأ واحدة أدناه.' })}
               </p>
             )}
             {conversations?.map((conv) => (
@@ -518,7 +518,7 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
             type="button"
             onClick={toggleIncognito}
             aria-pressed={incognito}
-            title={tr({ en: 'Incognito — this chat won’t appear in history', fr: 'Navigation privée — cette discussion ne sera pas enregistrée' })}
+            title={tr({ en: 'Incognito — this chat won’t appear in history', fr: 'Navigation privée — cette discussion ne sera pas enregistrée', ar: 'وضع التصفح الخفي — لن تظهر هذه المحادثة في السجل' })}
             className={`inline-flex h-8 w-8 items-center justify-center rounded-md border transition-colors ${incognito ? 'border-primary/60 bg-primary/10 text-primary' : 'border-border text-muted-foreground hover:text-foreground'}`}
           >
             {incognito ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -526,12 +526,12 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
           <select
             value={madhab}
             onChange={(e) => changeMadhab(e.target.value as Madhab)}
-            aria-label={tr({ en: 'Madhab (school of fiqh)', fr: 'Madhab (école de fiqh)' })}
+            aria-label={tr({ en: 'Madhab (school of fiqh)', fr: 'Madhab (école de fiqh)', ar: 'المذهب (مدرسة الفقه)' })}
             className="h-8 rounded-md border border-border bg-background px-2 text-xs text-foreground focus:outline-none focus:border-primary/50"
           >
             {MADHAB_OPTIONS.map((o) => (
               <option key={o.value} value={o.value}>
-                {language === 'fr' ? o.fr : o.en}
+                {tr(o)}
               </option>
             ))}
           </select>
@@ -544,19 +544,19 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
                 disabled={incognito}
                 title={tr({
                   en: 'Copy a read-only link anyone can open (no account needed)',
-                  fr: 'Copier un lien en lecture seule, ouvrable sans compte',
+                  fr: 'Copier un lien en lecture seule, ouvrable sans compte', ar: 'انسخ رابطًا للقراءة فقط يمكن لأي شخص فتحه (دون الحاجة إلى حساب)',
                 })}
                 className="text-muted-foreground hover:text-foreground text-xs"
               >
                 <Share2 className="h-3.5 w-3.5 mr-1.5" />
-                {tr({ en: 'Share', fr: 'Partager' })}
+                {tr({ en: 'Share', fr: 'Partager', ar: 'مشاركة' })}
               </Button>
               {conversations?.find((c) => c._id === activeConversationId)?.sharedToken && (
                 <Button
                   variant="ghost"
                   size="sm"
                   onClick={handleRevokeShare}
-                  title={tr({ en: 'Revoke share link', fr: 'Révoquer le lien de partage' })}
+                  title={tr({ en: 'Revoke share link', fr: 'Révoquer le lien de partage', ar: 'إلغاء رابط المشاركة' })}
                   className="text-muted-foreground hover:text-destructive text-xs"
                 >
                   <X className="h-3.5 w-3.5" />
@@ -569,7 +569,7 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
                 className="text-muted-foreground hover:text-destructive text-xs"
               >
                 <Trash2 className="h-3.5 w-3.5 mr-1.5" />
-                {tr({ en: 'Delete', fr: 'Supprimer' })}
+                {tr({ en: 'Delete', fr: 'Supprimer', ar: 'حذف' })}
               </Button>
             </>
           )}
@@ -579,7 +579,7 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
           <div className="border-b border-border/60 bg-primary/5 px-4 py-2 text-center text-xs text-muted-foreground">
             {tr({
               en: 'Incognito mode — this chat won’t appear in your history or be saved.',
-              fr: 'Mode navigation privée — cette discussion ne sera ni enregistrée ni conservée dans l’historique.',
+              fr: 'Mode navigation privée — cette discussion ne sera ni enregistrée ni conservée dans l’historique.', ar: 'وضع التصفح الخفي — لن تظهر هذه المحادثة في سجلك ولن تُحفظ.',
             })}
           </div>
         )}
@@ -592,27 +592,27 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
                   <img src="/logofinal.png" alt="Logo" className="w-full h-full object-contain" />
                 </div>
                 <h1 className="text-2xl font-semibold text-foreground mb-2">
-                  {tr({ en: 'What can I help you with?', fr: 'En quoi puis-je vous aider ?' })}
+                  {tr({ en: 'What can I help you with?', fr: 'En quoi puis-je vous aider ?', ar: 'كيف يمكنني مساعدتك؟' })}
                 </h1>
                 <p className="text-sm text-muted-foreground text-center max-w-md">
                   {tr({
                     en: "Ask any question about Islam — creed, jurisprudence, spirituality, or daily life.",
-                    fr: "Posez toute question sur l'islam — croyance, jurisprudence, spiritualité ou vie quotidienne.",
+                    fr: "Posez toute question sur l'islam — croyance, jurisprudence, spiritualité ou vie quotidienne.", ar: 'اسأل أي سؤال عن الإسلام — العقيدة أو الفقه أو الروحانيات أو الحياة اليومية.',
                   })}
                 </p>
                 <div className="flex flex-wrap gap-2 mt-6 max-w-md justify-center">
                   {[
-                    { en: 'What is the ruling on music?', fr: 'Quel est l\'avis sur la musique ?' },
-                    { en: 'Quote Ayat al-Kursi', fr: 'Cite Ayat al-Kursi' },
-                    { en: 'Du\'a for entering the mosque', fr: 'Du\'a pour entrer à la mosquée' },
+                    { en: 'What is the ruling on music?', fr: 'Quel est l\'avis sur la musique ?', ar: 'ما حكم الموسيقى؟' },
+                    { en: 'Quote Ayat al-Kursi', fr: 'Cite Ayat al-Kursi', ar: 'اقتبس آية الكرسي' },
+                    { en: 'Du\'a for entering the mosque', fr: 'Du\'a pour entrer à la mosquée', ar: 'دعاء دخول المسجد' },
                   ].map((q) => (
                     <button
                       key={q.en}
                       type="button"
-                      onClick={() => { setInput(q[language === 'fr' ? 'fr' : 'en']); inputRef.current?.focus(); }}
+                      onClick={() => { setInput(tr(q)); inputRef.current?.focus(); }}
                       className="px-3 py-1.5 text-xs rounded-full border border-border bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
                     >
-                      {q[language === 'fr' ? 'fr' : 'en']}
+                      {tr(q)}
                     </button>
                   ))}
                 </div>
@@ -651,9 +651,9 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
                               const { before, divergence } = splitDivergence(parsed.body);
                               const confidence = sourceConfidence(sources, message.citationWarnings?.length ?? 0);
                               const confidenceLabel = {
-                                high: { en: 'High', fr: 'Élevée' },
-                                medium: { en: 'Medium', fr: 'Moyenne' },
-                                low: { en: 'Low', fr: 'Faible' },
+                                high: { en: 'High', fr: 'Élevée', ar: 'عالية' },
+                                medium: { en: 'Medium', fr: 'Moyenne', ar: 'متوسطة' },
+                                low: { en: 'Low', fr: 'Faible', ar: 'منخفضة' },
                               }[confidence];
                               return (
                                 <>
@@ -664,7 +664,7 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
                                     <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50/70 dark:border-amber-900/50 dark:bg-amber-900/10 px-3 py-2">
                                       <div className="mb-1 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-amber-800 dark:text-amber-200">
                                         <Scale className="h-3.5 w-3.5" />
-                                        {tr({ en: 'Scholars differ', fr: 'Les savants divergent' })}
+                                        {tr({ en: 'Scholars differ', fr: 'Les savants divergent', ar: 'اختلاف العلماء' })}
                                       </div>
                                       <div className="prose prose-sm max-w-none prose-p:leading-relaxed">
                                         <CitedMarkdown content={divergence.replace(/^#{2,3}\s*(Scholars differ|Les savants divergent|اختلاف العلماء).*$/m, '')} sources={sources} onOpen={setCitedSource} />
@@ -686,7 +686,7 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
                                       <span className="ml-1 text-[11px] text-muted-foreground">
                                         {tr({
                                           en: `Source confidence: ${confidenceLabel.en}`,
-                                          fr: `Confiance des sources : ${confidenceLabel.fr}`,
+                                          fr: `Confiance des sources : ${confidenceLabel.fr}`, ar: `ثقة المصادر: ${confidenceLabel.ar}`,
                                         })}
                                       </span>
                                     </div>
@@ -697,13 +697,13 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
                             <button
                               type="button"
                               onClick={() => handleSpeak(message)}
-                              aria-label={tr({ en: 'Read aloud', fr: 'Écouter' })}
+                              aria-label={tr({ en: 'Read aloud', fr: 'Écouter', ar: 'قراءة بصوتٍ عالٍ' })}
                               className={`mt-2 inline-flex items-center gap-1 text-[11px] transition-colors ${speakingId === message.id ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`}
                             >
                               <Volume2 className="h-3 w-3" />
                               {speakingId === message.id
-                                ? tr({ en: 'Stop', fr: 'Arrêter' })
-                                : tr({ en: 'Listen', fr: 'Écouter' })}
+                                ? tr({ en: 'Stop', fr: 'Arrêter', ar: 'إيقاف' })
+                                : tr({ en: 'Listen', fr: 'Écouter', ar: 'استمع' })}
                             </button>
                             {!guest && (
                               <button
@@ -712,7 +712,7 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
                                 className="mt-2 inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-amber-700 transition-colors"
                               >
                                 <Flag className="h-3 w-3" />
-                                {tr({ en: 'Report an error', fr: 'Signaler une erreur' })}
+                                {tr({ en: 'Report an error', fr: 'Signaler une erreur', ar: 'الإبلاغ عن خطأ' })}
                               </button>
                             )}
                           </>
@@ -725,7 +725,7 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
                         <div className="mt-2 rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-900/20 dark:border-amber-700 px-3 py-2 text-xs space-y-1.5">
                           <div className="flex items-center gap-1.5 font-semibold text-amber-800 dark:text-amber-200">
                             <AlertTriangle className="w-3.5 h-3.5" />
-                            <span>{tr({ en: 'Unverified citation warning', fr: 'Citation non vérifiée' })}</span>
+                            <span>{tr({ en: 'Unverified citation warning', fr: 'Citation non vérifiée', ar: 'تحذير من مرجعٍ غير موثّق' })}</span>
                           </div>
                           {message.citationWarnings.map((w, i) => (
                             <div key={i} className="text-amber-700 dark:text-amber-300">
@@ -781,14 +781,15 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
                 {guest
                   ? tr({
                       en: 'Free guest questions — a few per day. Create a free account for more.',
-                      fr: 'Questions gratuites invité — quelques-unes par jour. Créez un compte gratuit pour continuer.',
+                      fr: 'Questions gratuites invité — quelques-unes par jour. Créez un compte gratuit pour continuer.', ar: 'أسئلة مجانية للضيوف — بضع أسئلة يوميًا. أنشئ حسابًا مجانيًا للحصول على المزيد.',
                     })
                   : canAskCouncil
                     ? tr({
                         en: monthlyLimit ? `${hourlyRemaining}/${hourlyLimit} this hour · ${dailyRemaining}/${dailyLimit} today · ${monthlyRemaining}/${monthlyLimit} this month` : `${hourlyRemaining}/${hourlyLimit} this hour · ${dailyRemaining}/${dailyLimit} today`,
                         fr: monthlyLimit ? `${hourlyRemaining}/${hourlyLimit} cette heure · ${dailyRemaining}/${dailyLimit} aujourd'hui · ${monthlyRemaining}/${monthlyLimit} ce mois-ci` : `${hourlyRemaining}/${hourlyLimit} cette heure · ${dailyRemaining}/${dailyLimit} aujourd'hui`,
+                        ar: monthlyLimit ? `${hourlyRemaining}/${hourlyLimit} في هذه الساعة · ${dailyRemaining}/${dailyLimit} اليوم · ${monthlyRemaining}/${monthlyLimit} هذا الشهر` : `${hourlyRemaining}/${hourlyLimit} في هذه الساعة · ${dailyRemaining}/${dailyLimit} اليوم`,
                       })
-                    : tr({ en: 'Rate limit reached. Please wait a moment.', fr: 'Limite atteinte. Veuillez patienter.' })}
+                    : tr({ en: 'Rate limit reached. Please wait a moment.', fr: 'Limite atteinte. Veuillez patienter.', ar: 'تم الوصول إلى حد الاستخدام. يرجى الانتظار قليلًا.' })}
               </span>
             </div>
 
@@ -797,14 +798,14 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
                 <p className="text-sm font-medium text-emerald-900 dark:text-emerald-100">
                   {tr({
                     en: 'Enjoying the Council? Create a free account to save and sync your conversations — and ask many more questions.',
-                    fr: 'Le Conseil vous plaît ? Créez un compte gratuit pour sauvegarder et synchroniser vos conversations — et poser bien plus de questions.',
+                    fr: 'Le Conseil vous plaît ? Créez un compte gratuit pour sauvegarder et synchroniser vos conversations — et poser bien plus de questions.', ar: 'هل أعجبك المجلس؟ أنشئ حسابًا مجانيًا لحفظ محادثاتك ومزامنتها — واطرح أسئلة أكثر بكثير.',
                   })}
                 </p>
                 <Link
                   to="/signup"
                   className="mt-2 inline-block rounded-full bg-emerald-900 px-5 py-1.5 text-xs font-semibold text-[#FAF7F0] hover:bg-emerald-800"
                 >
-                  {tr({ en: 'Create free account', fr: 'Créer un compte gratuit' })}
+                  {tr({ en: 'Create free account', fr: 'Créer un compte gratuit', ar: 'إنشاء حساب مجاني' })}
                 </Link>
               </div>
             )}
@@ -812,7 +813,7 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
             <p className="mb-3 text-center text-[11px] leading-relaxed text-muted-foreground">
               {tr({
                 en: 'The Council can make mistakes — verify important rulings with a qualified scholar before acting on them.',
-                fr: 'Le Conseil peut se tromper — vérifiez les avis importants auprès d’un savant qualifié avant de les appliquer.',
+                fr: 'Le Conseil peut se tromper — vérifiez les avis importants auprès d’un savant qualifié avant de les appliquer.', ar: 'قد يخطئ المجلس — تحقق من الفتاوى المهمة مع عالمٍ مؤهل قبل العمل بها.',
               })}
             </p>
 
@@ -824,7 +825,7 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
                   ref={inputRef}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder={tr({ en: 'Ask a question...', fr: 'Posez une question...' })}
+                  placeholder={tr({ en: 'Ask a question...', fr: 'Posez une question...', ar: 'اطرح سؤالاً...' })}
                   rows={1}
                   className="flex-1 bg-transparent border-0 focus:ring-0 resize-none py-1 text-base text-foreground placeholder:text-muted-foreground min-h-[24px] max-h-[200px] outline-none"
                   disabled={isLoading}
@@ -860,7 +861,7 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
             <DialogDescription>
               {tr({
                 en: 'Retrieved source passage used for this answer. Verify important rulings with a qualified scholar.',
-                fr: 'Passage source utilisé pour cette réponse. Vérifiez les avis importants auprès d’un savant qualifié.',
+                fr: 'Passage source utilisé pour cette réponse. Vérifiez les avis importants auprès d’un savant qualifié.', ar: 'المقطع المصدر الذي استُخدم لهذه الإجابة. تحقق من الفتاوى المهمة مع عالمٍ مؤهل.',
               })}
             </DialogDescription>
           </DialogHeader>
