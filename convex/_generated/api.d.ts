@@ -30,6 +30,7 @@ import type * as journal from "../journal.js";
 import type * as lib_password from "../lib/password.js";
 import type * as library from "../library.js";
 import type * as llm from "../llm.js";
+import type * as mcp from "../mcp.js";
 import type * as messageReports from "../messageReports.js";
 import type * as notifications from "../notifications.js";
 import type * as outputFilter from "../outputFilter.js";
@@ -54,6 +55,7 @@ import type * as tools from "../tools.js";
 import type * as users from "../users.js";
 import type * as videos from "../videos.js";
 import type * as webPush from "../webPush.js";
+import type * as whatsapp from "../whatsapp.js";
 
 import type {
   ApiFromModules,
@@ -84,6 +86,7 @@ declare const fullApi: ApiFromModules<{
   "lib/password": typeof lib_password;
   library: typeof library;
   llm: typeof llm;
+  mcp: typeof mcp;
   messageReports: typeof messageReports;
   notifications: typeof notifications;
   outputFilter: typeof outputFilter;
@@ -108,6 +111,7 @@ declare const fullApi: ApiFromModules<{
   users: typeof users;
   videos: typeof videos;
   webPush: typeof webPush;
+  whatsapp: typeof whatsapp;
 }>;
 
 /**

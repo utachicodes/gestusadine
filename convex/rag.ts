@@ -1,4 +1,4 @@
-import { action, mutation, query } from "./_generated/server";
+import { action, internalAction, internalQuery, mutation, query } from "./_generated/server";
 import { v, ConvexError } from "convex/values";
 import { internal } from "./_generated/api";
 import { getCurrentUserOrThrow, requireStaff } from "./authz";
@@ -130,16 +130,7 @@ function countWord(haystack: string, term: string): number {
   return n;
 }
 
-export const search = action({
-  args: {
-    query: v.string(),
-    category: v.optional(v.string()),
-    topK: v.optional(v.number()),
-  },
-  handler: async (ctx, args) => {
-    const identity = await ctx.auth.getUserIdentity();
-    if (!identity) throw new ConvexError("Please sign in to use search.");
-
+async function doSearch(ctx: any, args: { query: string; category?: string; topK?: number }) {
     const topK = args.topK ?? 5;
     const qNorm = normalize(args.query);
     const qWords = qNorm
@@ -190,21 +181,55 @@ export const search = action({
       .map(({ coverage, ...rest }: any) => rest);
 
     return scored;
+}
+
+export const search = action({
+  args: {
+    query: v.string(),
+    category: v.optional(v.string()),
+    topK: v.optional(v.number()),
+  },
+  handler: async (ctx, args) => {
+    const identity = await ctx.auth.getUserIdentity();
+    if (!identity) throw new ConvexError("Please sign in to use search.");
+    return doSearch(ctx, args);
   },
 });
+
+// Trusted-caller search for MCP/WhatsApp (convex/mcp.ts, convex/whatsapp.ts):
+// those handlers authenticate BEFORE invoking (MCP bearer key, Twilio
+// signature) and then call this internal variant. Never expose directly.
+export const searchInternal = internalAction({
+  args: {
+    query: v.string(),
+    category: v.optional(v.string()),
+    topK: v.optional(v.number()),
+  },
+  handler: async (ctx, args) => doSearch(ctx, args),
+});
+
+async function doListDocuments(ctx: any, category?: string) {
+  if (category) {
+    return ctx.db.query("ragDocuments")
+      .withIndex("category", (idx: any) => idx.eq("category", category))
+      .order("desc")
+      .take(50);
+  }
+  return ctx.db.query("ragDocuments").order("desc").take(50);
+}
 
 export const listDocuments = query({
   args: { category: v.optional(v.string()) },
   handler: async (ctx, args) => {
     await getCurrentUserOrThrow(ctx);
-    if (args.category) {
-      return ctx.db.query("ragDocuments")
-        .withIndex("category", (idx) => idx.eq("category", args.category!))
-        .order("desc")
-        .take(50);
-    }
-    return ctx.db.query("ragDocuments").order("desc").take(50);
+    return doListDocuments(ctx, args.category);
   },
+});
+
+// Trusted-caller variants for MCP (see searchInternal note above).
+export const listDocumentsInternal = internalQuery({
+  args: { category: v.optional(v.string()) },
+  handler: async (ctx, args) => doListDocuments(ctx, args.category),
 });
 
 export const getDocumentById = query({
@@ -213,6 +238,11 @@ export const getDocumentById = query({
     await getCurrentUserOrThrow(ctx);
     return ctx.db.get(args.id);
   },
+});
+
+export const getDocumentByIdInternal = internalQuery({
+  args: { id: v.id("ragDocuments") },
+  handler: async (ctx, args) => ctx.db.get(args.id),
 });
 
 export const deleteDocument = mutation({
