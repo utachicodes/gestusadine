@@ -11,6 +11,7 @@ import {
   DEFAULT_LOCATION_FR,
   LS_METHOD_KEY,
   LS_SCHOOL_KEY,
+  LS_COORDS_KEY,
   CALC_METHODS,
   SCHOOLS,
   FARD_PRAYERS,
@@ -90,6 +91,11 @@ const PrayerTimes: React.FC = () => {
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         setCoords({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+        // Persist granted coordinates so chat can answer prayer times inline
+        // (#81) without re-prompting location there.
+        try {
+          localStorage.setItem(LS_COORDS_KEY, JSON.stringify({ lat: pos.coords.latitude, lng: pos.coords.longitude }));
+        } catch { /* private mode */ }
         setLocationLabel(
           tr({ en: "Your location", fr: "Votre position" })
         );

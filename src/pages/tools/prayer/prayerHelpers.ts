@@ -36,6 +36,7 @@ export const DEFAULT_LOCATION_EN = "Mbour, Senegal";
 export const DEFAULT_LOCATION_FR = "Mbour, Sénégal";
 
 export const LS_METHOD_KEY = "prayerTimes_method";
+export const LS_COORDS_KEY = "prayerTimes_coords";
 export const LS_SCHOOL_KEY = "prayerTimes_school";
 
 export const CALC_METHODS: { value: number; label: Loc }[] = [

@@ -7,6 +7,8 @@
  */
 
 import type { IntentType } from "./intentClassifier";
+import { formatMoney, GOLD_NISAB_GRAMS, SILVER_NISAB_GRAMS, type Nisab } from "./nisab";
+import type { InlinePrayerTime } from "./prayerInline";
 
 // ── Tool response types ────────────────────────────────────────────────────────
 
@@ -214,6 +216,81 @@ The system is not fully certain about this query. Apply the Silence Rule aggress
   return { kind: "llm", systemPrompt, useRag: true };
 }
 
+// ── Qur'an explain prompt builder (#81) ────────────────────────────────────────
+// Dedicated handler for verse questions: previously quran_retrieval fell back
+// to the generic prompt with no verse-identification or tafsir structure.
+
+function buildQuranPrompt(language?: string, confidence?: number): LLMRequired {
+  const lang = (language || "en").toLowerCase();
+  const langName = lang.startsWith("fr") ? "French" : lang.startsWith("ar") ? "Arabic" : "English";
+
+  let systemPrompt = `You are XamSaDine's Qur'an specialist. The user is asking about a verse of the Qur'an (they may name it as Surah:Ayah, e.g. 2:255, by surah name, or by a famous phrase like "Ayat al-Kursi").
+
+# How to answer
+1. Identify the exact verse reference (Surah name + number : Ayah number). If the reference is ambiguous, present the most likely candidate(s) and say so.
+2. Give a faithful translation/explanation of the verse in the user's language.
+3. Explain the meaning verse-by-verse or phrase-by-phrase: key terms, context (including occasion of revelation ONLY if well-established and supported by the retrieved sources), and the main lesson(s).
+4. Quote the Arabic text ONLY when it appears in the retrieved reference material below or you are completely certain of the wording and vowelization — never fabricate or approximate Arabic wording, and never invent an ayah number.
+
+# The Silence Rule
+If you are not certain of the verse reference or wording, say so ("I don't know" / "please verify with a scholar") rather than guessing. A wrong verse number is worse than no answer.
+
+# Citation format
+Use [CITE:N] tags for each source passage you rely on. After the response, list all citations:
+[CITE:1] Source name — reference
+[CITE:2] Source name — reference
+
+Reply in ${langName}.`;
+
+  if (typeof confidence === "number" && confidence < 0.6) {
+    systemPrompt += `\n\n# LOW CONFIDENCE — extra caution required
+The system is not fully certain this query references a specific verse. Apply the Silence Rule aggressively: do not guess a Surah:Ayah reference, an Arabic wording, or a tafsir attribution.`;
+  }
+
+  return { kind: "llm", systemPrompt, useRag: true };
+}
+
+// ── Inline deterministic replies (#81) ─────────────────────────────────────────
+// Prayer times and zakat nisab are computed (not generated) in convex/llm.ts
+// and formatted here so wording stays trilingual in one place.
+
+const PRAYER_NAMES_AR: Record<string, string> = {
+  Fajr: "الفجر",
+  Sunrise: "الشروق",
+  Dhuhr: "الظهر",
+  Asr: "العصر",
+  Maghrib: "المغرب",
+  Isha: "العشاء",
+};
+
+export function formatPrayerTimesReply(language: string | undefined, times: InlinePrayerTime[]): string {
+  const lang = (language || "en").toLowerCase();
+  if (lang.startsWith("fr")) {
+    const lines = times.map((t) => `- **${t.name} :** ${t.time}`).join("\n");
+    return `Voici les horaires de prière du jour pour votre localisation :\n\n${lines}\n\nSuivez vos prières sur la page [Prières](/prayer-times).`;
+  }
+  if (lang.startsWith("ar")) {
+    const lines = times.map((t) => `- **${PRAYER_NAMES_AR[t.name] ?? t.name} :** ${t.time}`).join("\n");
+    return `إليك أوقات الصلاة لليوم حسب موقعك:\n\n${lines}\n\nتابع صلواتك في صفحة [أوقات الصلاة](/prayer-times).`;
+  }
+  const lines = times.map((t) => `- **${t.name}:** ${t.time}`).join("\n");
+  return `Here are today's prayer times for your location:\n\n${lines}\n\nTrack them on the [Prayer Times](/prayer-times) page.`;
+}
+
+export function formatNisabReply(language: string | undefined, nisab: Nisab | null): string {
+  if (!nisab) return handleZakatCalculation(language).content;
+  const lang = (language || "en").toLowerCase();
+  const goldXof = nisab.goldXof !== null ? ` (≈ ${formatMoney(nisab.goldXof)} XOF)` : "";
+  const silverXof = nisab.silverXof !== null ? ` (≈ ${formatMoney(nisab.silverXof)} XOF)` : "";
+  if (lang.startsWith("fr")) {
+    return `Seuils du nisab de la zakat aujourd'hui, aux cours actuels des métaux précieux :\n\n- **Nisab en or (${GOLD_NISAB_GRAMS} g) :** ${formatMoney(nisab.goldUsd)} USD${goldXof}\n- **Nisab en argent (${SILVER_NISAB_GRAMS} g) :** ${formatMoney(nisab.silverUsd)} USD${silverXof}\n\nSi vos biens zakatables atteignent le nisab pendant une année lunaire complète, la zakat est de 2,5 % de ces biens. Calculez précisément avec la [Calculatrice de Zakat](/zakat).`;
+  }
+  if (lang.startsWith("ar")) {
+    return `حدود نصاب الزكاة اليوم بأسعار المعادن الحالية:\n\n- **نصاب الذهب (${GOLD_NISAB_GRAMS} غ):** ${formatMoney(nisab.goldUsd)} USD${goldXof}\n- **نصاب الفضة (${SILVER_NISAB_GRAMS} غ):** ${formatMoney(nisab.silverUsd)} USD${silverXof}\n\nإذا بلغ مالك الزكوي النصاب وحال عليه الحول، فالزكاة 2.5% منه. احسب بدقة عبر [حاسبة الزكاة](/zakat).`;
+  }
+  return `Today's zakat nisab thresholds at current precious-metal prices:\n\n- **Gold nisab (${GOLD_NISAB_GRAMS} g):** ${formatMoney(nisab.goldUsd)} USD${goldXof}\n- **Silver nisab (${SILVER_NISAB_GRAMS} g):** ${formatMoney(nisab.silverUsd)} USD${silverXof}\n\nIf your zakatable wealth reaches the nisab for a full lunar year, zakat is 2.5% of it. Calculate precisely with the [Zakat Calculator](/zakat).`;
+}
+
 // ── Main dispatcher ────────────────────────────────────────────────────────────
 
 export function dispatchTool(
@@ -236,7 +313,7 @@ export function dispatchTool(
     case "fiqh_ruling":
       return buildFiqhPrompt(language, madhab, confidence);
     case "quran_retrieval":
-      return buildGeneralIslamicPrompt(language, madhab, confidence);
+      return buildQuranPrompt(language, confidence);
     case "dua_lookup":
       return buildGeneralIslamicPrompt(language, madhab, confidence);
     case "general_islamic":

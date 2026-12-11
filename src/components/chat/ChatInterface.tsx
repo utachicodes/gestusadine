@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Send, Trash2, AlertTriangle, Plus, MessageSquare, X, PanelLeftClose, PanelLeft, Flag, EyeOff, Eye } from 'lucide-react';
+import { Send, Trash2, AlertTriangle, Plus, MessageSquare, X, PanelLeftClose, PanelLeft, Flag, EyeOff, Eye, Share2 } from 'lucide-react';
 import { recordCouncilAnswer } from '@/lib/valueMoments';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -46,6 +46,28 @@ const MADHAB_OPTIONS: { value: Madhab; en: string; fr: string }[] = [
   { value: 'shafii', en: "Shafi'i", fr: "Chafiite" },
   { value: 'hanbali', en: 'Hanbali', fr: 'Hanbalite' },
 ];
+
+// Location for inline prayer answers (#81): only coordinates the user already
+// granted on the Prayer Times page (persisted there), never a fresh prompt.
+function readStoredLocation():
+  | { lat: number; lng: number; method?: number; timezone?: string }
+  | undefined {
+  try {
+    const raw = localStorage.getItem('prayerTimes_coords');
+    if (!raw) return undefined;
+    const c = JSON.parse(raw) as { lat?: unknown; lng?: unknown };
+    if (typeof c.lat !== 'number' || typeof c.lng !== 'number') return undefined;
+    const method = Number.parseInt(localStorage.getItem('prayerTimes_method') ?? '', 10);
+    return {
+      lat: c.lat,
+      lng: c.lng,
+      method: Number.isFinite(method) ? method : undefined,
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    };
+  } catch {
+    return undefined;
+  }
+}
 
 function readStoredMadhab(): Madhab {
   if (typeof window === 'undefined') return 'general';
@@ -187,6 +209,8 @@ export const ChatInterface = () => {
   const createConversation = useMutation(api.conversations.create);
   const addMessage = useMutation(api.conversations.addMessage);
   const deleteConversation = useMutation(api.conversations.remove);
+  const createShareLink = useMutation(api.conversations.createShareLink);
+  const revokeShareLink = useMutation(api.conversations.revokeShareLink);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -248,6 +272,42 @@ export const ChatInterface = () => {
     }
   };
 
+  // Shareable read-only link (#83): reuses the existing token if the
+  // conversation is already shared; anyone with the link can view it.
+  const handleShare = async () => {
+    if (!activeConversationId) return;
+    try {
+      const existing = conversations?.find((c) => c._id === activeConversationId)?.sharedToken;
+      const token = existing ?? (await createShareLink({ conversationId: activeConversationId }));
+      const url = `${window.location.origin}/s/${token}`;
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch { /* clipboard unavailable — show the URL in the toast */ }
+      toast({
+        title: tr({ en: 'Share link ready', fr: 'Lien de partage prêt' }),
+        description: url,
+      });
+    } catch {
+      toast({ title: tr({ en: 'Could not create share link', fr: 'Lien de partage impossible' }), variant: 'destructive' });
+    }
+  };
+
+  const handleRevokeShare = async () => {
+    if (!activeConversationId) return;
+    try {
+      await revokeShareLink({ conversationId: activeConversationId });
+      toast({
+        title: tr({ en: 'Share link revoked', fr: 'Lien de partage révoqué' }),
+        description: tr({
+          en: 'Anyone with the old link can no longer view this conversation.',
+          fr: 'Les détenteurs de l’ancien lien ne peuvent plus voir cette conversation.',
+        }),
+      });
+    } catch {
+      toast({ title: tr({ en: 'Could not revoke link', fr: 'Révocation impossible' }), variant: 'destructive' });
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!input.trim() || isLoading) return;
@@ -282,6 +342,7 @@ export const ChatInterface = () => {
         messages: [...history, { role: 'user', content: userInput }],
         language,
         madhab,
+        location: readStoredLocation(),
       });
 
       const finalContent = leaksIdentity(response) ? IDENTITY_FALLBACK : response;
@@ -412,15 +473,42 @@ export const ChatInterface = () => {
             ))}
           </select>
           {activeConversationId && (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => handleDeleteConversation(activeConversationId)}
-              className="text-muted-foreground hover:text-destructive text-xs"
-            >
-              <Trash2 className="h-3.5 w-3.5 mr-1.5" />
-              {tr({ en: 'Delete', fr: 'Supprimer' })}
-            </Button>
+            <>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={handleShare}
+                disabled={incognito}
+                title={tr({
+                  en: 'Copy a read-only link anyone can open (no account needed)',
+                  fr: 'Copier un lien en lecture seule, ouvrable sans compte',
+                })}
+                className="text-muted-foreground hover:text-foreground text-xs"
+              >
+                <Share2 className="h-3.5 w-3.5 mr-1.5" />
+                {tr({ en: 'Share', fr: 'Partager' })}
+              </Button>
+              {conversations?.find((c) => c._id === activeConversationId)?.sharedToken && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={handleRevokeShare}
+                  title={tr({ en: 'Revoke share link', fr: 'Révoquer le lien de partage' })}
+                  className="text-muted-foreground hover:text-destructive text-xs"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </Button>
+              )}
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => handleDeleteConversation(activeConversationId)}
+                className="text-muted-foreground hover:text-destructive text-xs"
+              >
+                <Trash2 className="h-3.5 w-3.5 mr-1.5" />
+                {tr({ en: 'Delete', fr: 'Supprimer' })}
+              </Button>
+            </>
           )}
         </div>
 

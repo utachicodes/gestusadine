@@ -175,7 +175,10 @@ const schema = defineSchema({
     title: v.string(),
     createdAt: v.number(),
     updatedAt: v.number(),
-  }).index("userId", ["userId"]),
+    // Capability token for shareable read-only links (#83); anyone with the
+    // link can read this conversation. Revoking clears the field.
+    sharedToken: v.optional(v.string()),
+  }).index("userId", ["userId"]).index("sharedToken", ["sharedToken"]),
 
   messages: defineTable({
     conversationId: v.id("conversations"),
