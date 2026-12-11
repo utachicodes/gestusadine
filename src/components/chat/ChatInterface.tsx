@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Send, Trash2, AlertTriangle, Plus, MessageSquare, X, PanelLeftClose, PanelLeft, Flag, EyeOff, Eye, Share2, Volume2 } from 'lucide-react';
+import { Send, Trash2, AlertTriangle, Plus, MessageSquare, X, PanelLeftClose, PanelLeft, Flag, EyeOff, Eye, Share2, Volume2, Scale } from 'lucide-react';
 import { recordCouncilAnswer } from '@/lib/valueMoments';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -25,6 +25,7 @@ interface LocalMessage {
   role: 'user' | 'assistant';
   timestamp: Date;
   citationWarnings?: CitationWarning[];
+  citations?: ParsedSource[];
 }
 
 const IDENTITY_LEAK_PATTERNS = [
@@ -111,6 +112,32 @@ export function parseSources(content: string): { body: string; sources: Map<numb
     });
   }
   return { body, sources };
+}
+
+// ── Divergence split + source confidence (#86) ──────────────────────────────
+// Split an answer at its "Scholars differ" heading so the client can render
+// the disagreement as a distinct card instead of flattened prose.
+// eslint-disable-next-line react-refresh/only-export-components
+export function splitDivergence(body: string): { before: string; divergence: string | null } {
+  const m = body.match(/^#{2,3}\s*(Scholars differ|Les savants divergent|اختلاف العلماء).*$/m);
+  if (!m || m.index === undefined) return { before: body, divergence: null };
+  return {
+    before: body.slice(0, m.index).trimEnd(),
+    divergence: body.slice(m.index),
+  };
+}
+
+// Categorical confidence from REAL signals only (#86): how many citations
+// actually resolved, penalized by unverified-citation warnings. Never a fake %.
+// eslint-disable-next-line react-refresh/only-export-components
+export function sourceConfidence(
+  sources: Map<number, ParsedSource> | number,
+  warningCount: number,
+): 'high' | 'medium' | 'low' {
+  const count = typeof sources === 'number' ? sources : sources.size;
+  if (count >= 2 && warningCount === 0) return 'high';
+  if (count >= 1) return 'medium';
+  return 'low';
 }
 
 const CitedMarkdown = ({
@@ -227,6 +254,7 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
           content: m.content,
           role: m.role,
           timestamp: new Date(m.createdAt),
+          citations: m.citations,
         }))
       );
     }
@@ -394,7 +422,13 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
         }
 
         await addMessage({ conversationId, role: 'user', content: userInput });
-        await addMessage({ conversationId, role: 'assistant', content: finalContent });
+        const parsedCitations = [...parseSources(finalContent).sources.values()];
+        await addMessage({
+          conversationId,
+          role: 'assistant',
+          content: finalContent,
+          citations: parsedCitations.length > 0 ? parsedCitations : undefined,
+        });
       }
     } catch (error) {
       logger.error('Chat error:', { error, message: userInput });
@@ -606,14 +640,36 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
                         {message.role === 'assistant' ? (
                           <>
                             {(() => {
-                              const { body, sources } = parseSources(message.content);
+                              const parsed = parseSources(message.content);
+                              // Stored structured citations (#82) win over re-parsing; legacy messages parse from content.
+                              const sources = message.citations?.length
+                                ? new Map(message.citations.map((c) => [c.n, c]))
+                                : parsed.sources;
+                              const { before, divergence } = splitDivergence(parsed.body);
+                              const confidence = sourceConfidence(sources, message.citationWarnings?.length ?? 0);
+                              const confidenceLabel = {
+                                high: { en: 'High', fr: 'Élevée' },
+                                medium: { en: 'Medium', fr: 'Moyenne' },
+                                low: { en: 'Low', fr: 'Faible' },
+                              }[confidence];
                               return (
                                 <>
                                   <div className="prose prose-sm max-w-none prose-p:leading-relaxed prose-strong:font-semibold prose-em:italic">
-                                    <CitedMarkdown content={body} sources={sources} onOpen={setCitedSource} />
+                                    <CitedMarkdown content={before} sources={sources} onOpen={setCitedSource} />
                                   </div>
+                                  {divergence && (
+                                    <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50/70 dark:border-amber-900/50 dark:bg-amber-900/10 px-3 py-2">
+                                      <div className="mb-1 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-amber-800 dark:text-amber-200">
+                                        <Scale className="h-3.5 w-3.5" />
+                                        {tr({ en: 'Scholars differ', fr: 'Les savants divergent' })}
+                                      </div>
+                                      <div className="prose prose-sm max-w-none prose-p:leading-relaxed">
+                                        <CitedMarkdown content={divergence.replace(/^#{2,3}\s*(Scholars differ|Les savants divergent|اختلاف العلماء).*$/m, '')} sources={sources} onOpen={setCitedSource} />
+                                      </div>
+                                    </div>
+                                  )}
                                   {sources.size > 0 && (
-                                    <div className="mt-2 flex flex-wrap gap-1.5">
+                                    <div className="mt-2 flex flex-wrap items-center gap-1.5">
                                       {[...sources.values()].map((s) => (
                                         <button
                                           key={s.n}
@@ -624,6 +680,12 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
                                           {s.n}. {s.label}
                                         </button>
                                       ))}
+                                      <span className="ml-1 text-[11px] text-muted-foreground">
+                                        {tr({
+                                          en: `Source confidence: ${confidenceLabel.en}`,
+                                          fr: `Confiance des sources : ${confidenceLabel.fr}`,
+                                        })}
+                                      </span>
                                     </div>
                                   )}
                                 </>

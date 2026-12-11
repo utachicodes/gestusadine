@@ -153,6 +153,9 @@ function buildFiqhPrompt(language?: string, madhab?: string, confidence?: number
 4. Note any genuine scholarly disagreement with its evidence.
 5. Present the position of the user's madhab (if specified) prominently.
 
+# When scholars differ (ikhtilaf)
+If there is genuine scholarly disagreement on this question, add a dedicated section headed exactly "### Scholars differ" (write the heading in the reply language: "### Scholars differ" / "### Les savants divergent" / "### اختلاف العلماء"). Inside it, list each significant view as its own bullet with its key evidence, then state which position is the majority (jumhur). Do not present a single flattening answer when recognized disagreement exists, and do not default to any regional school unless the user specified a madhab.
+
 # Hierarchy of evidence
 1. The Holy Quran — quote Arabic + Surah:Ayah + translation
 2. Sahih & Hasan Hadith — name collection, number, grade
