@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { councilAnswerCount } from "@/lib/valueMoments";
 import { X, Download } from "lucide-react";
 
 interface BeforeInstallPromptEvent extends Event {
@@ -8,6 +9,21 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 const DISMISS_KEY = "xsd-install-dismissed";
+const DISMISS_COOLDOWN_MS = 30 * 24 * 60 * 60 * 1000; // 30 days (#88)
+const VALUE_THRESHOLD = 2; // show only after the 2nd Council answer
+
+function dismissedRecently(): boolean {
+  try {
+    const ts = Number.parseInt(localStorage.getItem(DISMISS_KEY) ?? "", 10);
+    return Number.isFinite(ts) && Date.now() - ts < DISMISS_COOLDOWN_MS;
+  } catch {
+    return false;
+  }
+}
+
+function isIOSDevice(): boolean {
+  return /iphone|ipad|ipod/i.test(navigator.userAgent);
+}
 
 export const InstallPrompt = () => {
   const { language } = useLanguage();
@@ -16,19 +32,26 @@ export const InstallPrompt = () => {
 
   useEffect(() => {
     if (window.matchMedia("(display-mode: standalone)").matches) return;
-    if (localStorage.getItem(DISMISS_KEY)) return;
+    if (dismissedRecently()) return;
+
+    // Value-triggered (#88): never on a timer — only after the user has
+    // received at least VALUE_THRESHOLD Council answers.
+    const maybeShow = () => {
+      if (councilAnswerCount() >= VALUE_THRESHOLD) setVisible(true);
+    };
 
     function onPrompt(e: Event) {
       e.preventDefault();
       setDeferred(e as BeforeInstallPromptEvent);
+      maybeShow();
     }
     window.addEventListener("beforeinstallprompt", onPrompt);
+    window.addEventListener("xsd-value-moment", maybeShow);
+    maybeShow(); // returning user who already passed the threshold
 
-    // Soft ask: give the user time to experience the app first.
-    const t = setTimeout(() => setVisible(true), 12_000);
     return () => {
       window.removeEventListener("beforeinstallprompt", onPrompt);
-      clearTimeout(t);
+      window.removeEventListener("xsd-value-moment", maybeShow);
     };
   }, []);
 
@@ -41,7 +64,8 @@ export const InstallPrompt = () => {
     return () => window.removeEventListener("appinstalled", onInstalled);
   }, []);
 
-  if (!visible || !deferred) return null;
+  const ios = isIOSDevice();
+  if (!visible || (!deferred && !ios)) return null;
 
   const dismiss = () => {
     setVisible(false);
@@ -49,6 +73,7 @@ export const InstallPrompt = () => {
   };
 
   const install = async () => {
+    if (!deferred) return;
     await deferred.prompt();
     await deferred.userChoice;
     setDeferred(null);
@@ -70,13 +95,22 @@ export const InstallPrompt = () => {
               ? "Ajoute l'app à ton écran d'accueil — plus rapide, et fonctionne hors ligne."
               : "Add it to your home screen — faster, and works offline."}
           </p>
+          {ios && !deferred ? (
+            <p className="text-xs text-stone-500 mt-3 leading-relaxed">
+              {language === "fr"
+                ? "Sur iOS : touchez Partager, puis « Sur l’écran d’accueil »."
+                : "On iOS: tap Share, then “Add to Home Screen”."}
+            </p>
+          ) : null}
           <div className="flex items-center gap-2 mt-3">
-            <button
-              onClick={install}
-              className="text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-1.5 rounded-full transition-colors"
-            >
-              {language === "fr" ? "Installer" : "Install"}
-            </button>
+            {(!ios || deferred) && (
+              <button
+                onClick={install}
+                className="text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-1.5 rounded-full transition-colors"
+              >
+                {language === "fr" ? "Installer" : "Install"}
+              </button>
+            )}
             <button
               onClick={dismiss}
               className="text-xs text-stone-400 hover:text-stone-600 px-2 py-1.5"
