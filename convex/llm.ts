@@ -228,7 +228,16 @@ export const generate = action({
     }
 
     // ── Build system prompt ───────────────────────────────────────────────────
-    const systemPrompt = toolResponse.systemPrompt + ragContext;
+    // Council core (methodology, Silence Rule, hierarchy of evidence) as the
+    // base, then the per-intent specialist prompt, then retrieved context.
+    // Previously buildCouncilSystemPrompt was imported but never used, so the
+    // core methodology never reached the model (#74).
+    const councilPrompt = buildCouncilSystemPrompt({
+      language: args.language,
+      madhab: args.madhab && args.madhab !== "general" ? args.madhab : undefined,
+      confidence: classification.confidence,
+    });
+    const systemPrompt = councilPrompt + "\n\n" + toolResponse.systemPrompt + ragContext;
 
     // ── Call Fanar LLM ────────────────────────────────────────────────────────
     const data = await fanarFetch("/chat/completions", apiKey, {

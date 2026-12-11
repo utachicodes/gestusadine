@@ -25,6 +25,9 @@ export function useSubscription() {
       dailyUsed,
       dailyLimit,
       dailyRemaining: sub?.dailyRemaining ?? 20,
+      monthlyUsed: sub?.monthlyUsed ?? 0,
+      monthlyLimit: sub?.monthlyLimit ?? null,
+      monthlyRemaining: sub?.monthlyRemaining ?? null,
       canAskCouncil: sub?.canAskCouncil ?? true,
     };
   }, [sub]);

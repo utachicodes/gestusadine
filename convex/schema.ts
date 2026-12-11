@@ -186,6 +186,14 @@ const schema = defineSchema({
     createdAt: v.number(),
   }).index("conversationId", ["conversationId"]),
 
+  // User-reported wrong answers from chat (#76) — review queue for admins.
+  messageReports: defineTable({
+    userId: v.id("users"),
+    conversationId: v.optional(v.id("conversations")),
+    excerpt: v.string(),
+    createdAt: v.number(),
+  }).index("userId", ["userId"]),
+
   userActivity: defineTable({
     userId: v.id("users"),
     activityType: v.string(),
