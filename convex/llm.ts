@@ -41,6 +41,42 @@ async function fanarFetch(
  * Normalize RAG results into citation-tagged references.
  * Each source gets a [CITE:N] tag so the LLM can reference them precisely.
  */
+// Prompt-language + intent logging (#91): best-effort PostHog capture so the
+// FR/EN/AR/Wolof demand distribution is measured before any locale investment.
+// Requires POSTHOG_PROJECT_KEY in Convex env; silently no-ops without it and
+// can never break or noticeably slow chat (1.5s timeout, errors swallowed).
+async function captureCouncilQuestion(input: {
+  distinctId: string;
+  intent: string;
+  uiLanguage?: string;
+  promptLanguage: string;
+  guest: boolean;
+}): Promise<void> {
+  const key = process.env.POSTHOG_PROJECT_KEY;
+  if (!key) return;
+  try {
+    await fetch("https://us.i.posthog.com/capture/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal: AbortSignal.timeout(1500),
+      body: JSON.stringify({
+        api_key: key,
+        event: "council_question",
+        distinct_id: input.distinctId,
+        properties: {
+          intent: input.intent,
+          ui_language: input.uiLanguage ?? null,
+          prompt_language: input.promptLanguage,
+          guest: input.guest,
+          app: "xamsadine",
+        },
+      }),
+    });
+  } catch {
+    /* analytics must never break chat */
+  }
+}
+
 // Live spot prices for the inline nisab answer (#81). All best-effort: any
 // failure degrades to the calculator link reply instead of breaking chat.
 async function fetchSpotUsd(symbol: "XAU" | "XAG"): Promise<number | null> {
@@ -265,6 +301,14 @@ export const generate = action({
       confidence: classification.confidence,
       tier: classification.tier,
       requiresRetrieval: classification.requiresRetrieval,
+    });
+
+    await captureCouncilQuestion({
+      distinctId: identity?.subject ?? args.guestKey ?? "anonymous",
+      intent: classification.intent,
+      uiLanguage: args.language,
+      promptLanguage: classification.language,
+      guest: isGuest,
     });
 
     // ── Inline deterministic tools (#81, no LLM call, no quota charged) ──────

@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Send, BookOpen, ShieldCheck, Coins, MoonStar, type LucideIcon } from 'lucide-react';
+import { Send, BookOpen, ShieldCheck, Coins, MoonStar, Mic, type LucideIcon } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
 import { useTr, type Loc } from '@/lib/i18n';
 import { useAuth } from '@/auth/AuthContext';
 
@@ -46,6 +47,28 @@ const HeroSection = () => {
   const navigate = useNavigate();
   const tr = useTr();
   const [prompt, setPrompt] = useState('');
+  const [listening, setListening] = useState(false);
+  const { language } = useLanguage();
+
+  // Voice input (#91): Web Speech where available (FR/EN; Wolof ASR is not
+  // offered by browsers — French input with Wolof code-switching is accepted
+  // by the Council prompt). Transcript lands in the prompt box for editing.
+  const startVoice = () => {
+    const SR = (window as unknown as { SpeechRecognition?: any; webkitSpeechRecognition?: any }).SpeechRecognition
+      ?? (window as unknown as { webkitSpeechRecognition?: any }).webkitSpeechRecognition;
+    if (!SR || listening) return;
+    const rec = new SR();
+    rec.lang = language === 'fr' ? 'fr-FR' : 'en-US';
+    rec.interimResults = false;
+    rec.onresult = (e: any) => {
+      const transcript = e.results?.[0]?.[0]?.transcript;
+      if (typeof transcript === 'string' && transcript.trim()) setPrompt(transcript.trim());
+    };
+    rec.onend = () => setListening(false);
+    rec.onerror = () => setListening(false);
+    setListening(true);
+    try { rec.start(); } catch { setListening(false); }
+  };
 
   const { isAuthenticated } = useAuth();
   const ask = (question: string) => {
@@ -140,6 +163,15 @@ const HeroSection = () => {
                 })}
                 className="min-w-0 flex-1 bg-transparent text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none"
               />
+              <button
+                type="button"
+                onClick={startVoice}
+                aria-label={tr({ en: 'Ask by voice', fr: 'Demander par la voix' })}
+                aria-pressed={listening}
+                className={`inline-flex shrink-0 items-center justify-center rounded-full border border-stone-300/80 bg-white/60 p-2.5 text-stone-600 hover:text-emerald-800 hover:border-emerald-800/30 transition-colors ${listening ? 'animate-pulse text-emerald-800 border-emerald-800/40' : ''}`}
+              >
+                <Mic className="h-4 w-4" />
+              </button>
               <button
                 type="submit"
                 className="inline-flex shrink-0 items-center gap-2 rounded-full bg-emerald-900 px-5 py-2.5 text-sm font-semibold text-[#FAF7F0] shadow-md shadow-emerald-900/10 hover:bg-emerald-800 transition-colors"
