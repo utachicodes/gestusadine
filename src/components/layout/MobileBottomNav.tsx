@@ -8,25 +8,27 @@ import {
   BookMarked,
 } from 'lucide-react';
 import { useIsMobile } from '@/hooks/use-mobile';
+import { useTr, type Loc } from '@/lib/i18n';
 
 interface NavItem {
   icon: React.ElementType;
-  label: string;
+  label: Loc;
   path: string;
   tourId?: string;
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { icon: LayoutDashboard, label: 'Home', path: '/dashboard', tourId: 'nav-dashboard' },
-  { icon: MessageSquare, label: 'Council', path: '/chat', tourId: 'nav-council' },
-  { icon: BookOpenText, label: 'Quran', path: '/quran', tourId: 'nav-quran' },
-  { icon: Clock, label: 'Prayer', path: '/prayer-times', tourId: 'nav-prayer' },
-  { icon: BookMarked, label: 'Journal', path: '/journal', tourId: 'nav-journal' },
+  { icon: LayoutDashboard, label: { en: 'Home', fr: 'Accueil', ar: 'الرئيسية' }, path: '/dashboard', tourId: 'nav-dashboard' },
+  { icon: MessageSquare, label: { en: 'Council', fr: 'Conseil', ar: 'المجلس' }, path: '/chat', tourId: 'nav-council' },
+  { icon: BookOpenText, label: { en: 'Quran', fr: 'Coran', ar: 'القرآن' }, path: '/quran', tourId: 'nav-quran' },
+  { icon: Clock, label: { en: 'Prayer', fr: 'Prière', ar: 'الصلاة' }, path: '/prayer-times', tourId: 'nav-prayer' },
+  { icon: BookMarked, label: { en: 'Journal', fr: 'Journal', ar: 'اليوميات' }, path: '/journal', tourId: 'nav-journal' },
 ];
 
 export const MobileBottomNav: React.FC = () => {
   const isMobile = useIsMobile();
   const location = useLocation();
+  const tr = useTr();
 
   if (!isMobile) return null;
 
@@ -37,7 +39,7 @@ export const MobileBottomNav: React.FC = () => {
     <nav
       className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-background/90 backdrop-blur-xl border-t border-border pb-safe"
       role="navigation"
-      aria-label="Mobile navigation"
+      aria-label={tr({ en: 'Mobile navigation', fr: 'Navigation mobile', ar: 'التنقّل على الجوال' })}
     >
       <div className="flex items-center justify-around h-14">
         {NAV_ITEMS.map((item) => {
@@ -56,7 +58,7 @@ export const MobileBottomNav: React.FC = () => {
               }`}
             >
               <Icon className="w-5 h-5" />
-              <span className="text-[10px] font-medium leading-none">{item.label}</span>
+              <span className="text-[10px] font-medium leading-none">{tr(item.label)}</span>
             </Link>
           );
         })}

@@ -17,34 +17,34 @@ type Topic = { n: string; title: Loc; body: Loc };
 const TOPICS: Topic[] = [
   {
     n: '01',
-    title: { en: 'Grounded in Sources', fr: 'Ancré dans les sources' },
+    title: { en: 'Grounded in Sources', fr: 'Ancré dans les sources', ar: 'مؤسَّسة على المصادر' },
     body: {
       en: 'Every answer is tied to authentic texts and scholarly consensus, with references you can verify yourself. Nothing is asserted that cannot be traced back to a source.',
-      fr: 'Chaque réponse s’appuie sur des textes authentiques et le consensus des savants, avec des références que vous pouvez vérifier. Rien n’est affirmé qui ne puisse être retracé jusqu’à sa source.',
+      fr: 'Chaque réponse s’appuie sur des textes authentiques et le consensus des savants, avec des références que vous pouvez vérifier. Rien n’est affirmé qui ne puisse être retracé jusqu’à sa source.', ar: 'كل إجابة مرتبطة بنصوص موثوقة وإجماع العلماء، مع مراجع يمكنك التحقق منها بنفسك. ولا يُقال شيء لا يمكن تتبّعه إلى مصدره.',
     },
   },
   {
     n: '02',
-    title: { en: 'Made for the Region', fr: 'Pensé pour la région' },
+    title: { en: 'Made for the Region', fr: 'Pensé pour la région', ar: 'مصممة للمنطقة' },
     body: {
       en: 'French and English first, built for West Africa, and ready for mobile-money. Knowledge that meets you where you are, in the language you think in.',
-      fr: 'Français et anglais d’abord, conçu pour l’Afrique de l’Ouest et prêt pour le mobile money. Un savoir qui vient à vous, dans la langue qui est la vôtre.',
+      fr: 'Français et anglais d’abord, conçu pour l’Afrique de l’Ouest et prêt pour le mobile money. Un savoir qui vient à vous, dans la langue qui est la vôtre.', ar: 'الفرنسية والإنجليزية أولًا، مصممة لغرب أفريقيا، وجاهزة للنقد عبر الهاتف. معرفةٌ تلقاك حيث أنت، وباللغة التي تفكر بها.',
     },
   },
   {
     n: '03',
-    title: { en: 'Quietly Rigorous', fr: 'Rigoureux, sans bruit' },
+    title: { en: 'Quietly Rigorous', fr: 'Rigoureux, sans bruit', ar: 'دقّةٌ هادئة' },
     body: {
       en: 'The Council reasons only over vetted, reviewed knowledge  never the open web. And it tells you plainly when a matter is contested or not certain.',
-      fr: 'Le Conseil ne raisonne que sur un savoir vérifié et relu  jamais sur le web ouvert. Et il vous dit clairement lorsqu’une question est débattue ou incertaine.',
+      fr: 'Le Conseil ne raisonne que sur un savoir vérifié et relu  jamais sur le web ouvert. Et il vous dit clairement lorsqu’une question est débattue ou incertaine.', ar: 'يستند المجلس فقط إلى معرفة موثّقة ومُراجَعة، لا إلى الإنترنت المفتوح أبدًا. ويُعلمك بوضوح عندما تكون مسألةٌ محلّ خلاف أو غير مؤكدة.',
     },
   },
   {
     n: '04',
-    title: { en: 'Open to All', fr: 'Ouvert à tous' },
+    title: { en: 'Open to All', fr: 'Ouvert à tous', ar: 'مفتوحة للجميع' },
     body: {
       en: 'Core knowledge stays accessible to everyone, free of charge. You go deeper only when you choose to  never because a paywall demands it.',
-      fr: 'Le savoir essentiel reste accessible à tous, gratuitement. Vous allez plus loin seulement si vous le choisissez  jamais sous la contrainte d’un péage.',
+      fr: 'Le savoir essentiel reste accessible à tous, gratuitement. Vous allez plus loin seulement si vous le choisissez  jamais sous la contrainte d’un péage.', ar: 'تبقى المعرفة الأساسية في متناول الجميع، مجانًا. ولا تتعمق إلا عندما تختار ذلك، لا لأنّ حاجزًا مدفوعًا يفرضه عليك.',
     },
   },
 ];
@@ -62,7 +62,7 @@ const WhyDifferent = () => {
           <div className="hidden lg:block">
             <div className="sticky top-0 flex h-screen flex-col justify-center">
               <p className="mb-8 text-[11px] font-semibold uppercase tracking-[0.3em] text-emerald-800/70">
-                {tr({ en: 'Why it’s different', fr: 'Ce qui change' })}
+                {tr({ en: 'Why it’s different', fr: 'Ce qui change', ar: 'ما الذي يجعله مختلفًا' })}
               </p>
               <div className="relative h-[20rem]">
                 <AnimatePresence mode="wait">

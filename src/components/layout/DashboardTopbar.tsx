@@ -35,7 +35,7 @@ import {
   DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
 
-type Label = { en: string; fr: string };
+type Label = { en: string; fr: string; ar?: string };
 
 interface RouteMeta {
   icon: LucideIcon;
@@ -46,26 +46,26 @@ interface RouteMeta {
 
 // Single source of route titles for the breadcrumb + quick-search.
 const ROUTE_META: Record<string, RouteMeta> = {
-  '/dashboard': { icon: LayoutDashboard, title: { en: 'Dashboard', fr: 'Tableau de bord' }, section: { en: 'Workspace', fr: 'Espace de travail' }, keywords: 'home daily accueil' },
-  '/chat': { icon: MessageSquare, title: { en: 'The Council', fr: 'Le Conseil' }, section: { en: 'Workspace', fr: 'Espace de travail' }, keywords: 'ask ai conseil fatwa' },
-  '/profile': { icon: UserCircle, title: { en: 'Profile', fr: 'Profil' }, section: { en: 'Workspace', fr: 'Espace de travail' }, keywords: 'account badges xp' },
-  '/library': { icon: BookOpen, title: { en: 'Library', fr: 'Bibliothèque' }, section: { en: 'Knowledge', fr: 'Savoir' }, keywords: 'books read livres' },
-  '/media': { icon: Video, title: { en: 'Media', fr: 'Médias' }, section: { en: 'Knowledge', fr: 'Savoir' }, keywords: 'videos studio' },
-  '/events': { icon: Calendar, title: { en: 'Events', fr: 'Événements' }, section: { en: 'Knowledge', fr: 'Savoir' }, keywords: 'meetups circles' },
-  '/classes': { icon: GraduationCap, title: { en: 'Classes', fr: 'Cours' }, section: { en: 'Knowledge', fr: 'Savoir' }, keywords: 'courses learn cours' },
-  '/settings': { icon: Settings, title: { en: 'Settings', fr: 'Paramètres' }, section: { en: 'Account', fr: 'Compte' }, keywords: 'theme language preferences' },
-  '/admin': { icon: Users, title: { en: 'Admin', fr: 'Admin' }, section: { en: 'Administration', fr: 'Administration' }, keywords: 'manage' },
-  '/admin/config': { icon: Settings, title: { en: 'Agent Config', fr: 'Config des agents' }, section: { en: 'Administration', fr: 'Administration' } },
-  '/admin/events': { icon: Calendar, title: { en: 'Manage Events', fr: 'Gérer les événements' }, section: { en: 'Administration', fr: 'Administration' } },
-  '/admin/videos': { icon: Video, title: { en: 'Manage Videos', fr: 'Gérer les vidéos' }, section: { en: 'Administration', fr: 'Administration' } },
-  '/admin/daily': { icon: Sparkles, title: { en: 'Manage Daily', fr: 'Gérer le quotidien' }, section: { en: 'Administration', fr: 'Administration' } },
-  '/admin/library': { icon: BookOpen, title: { en: 'Manage Library', fr: 'Gérer la bibliothèque' }, section: { en: 'Administration', fr: 'Administration' } },
-  '/admin/rag': { icon: FileText, title: { en: 'Islamic References', fr: 'Références islamiques' }, section: { en: 'Administration', fr: 'Administration' } },
+  '/dashboard': { icon: LayoutDashboard, title: { en: 'Dashboard', fr: 'Tableau de bord', ar: 'لوحة التحكم' }, section: { en: 'Workspace', fr: 'Espace de travail', ar: 'مساحة العمل' }, keywords: 'home daily accueil' },
+  '/chat': { icon: MessageSquare, title: { en: 'The Council', fr: 'Le Conseil', ar: 'المجلس' }, section: { en: 'Workspace', fr: 'Espace de travail', ar: 'مساحة العمل' }, keywords: 'ask ai conseil fatwa' },
+  '/profile': { icon: UserCircle, title: { en: 'Profile', fr: 'Profil', ar: 'الملف الشخصي' }, section: { en: 'Workspace', fr: 'Espace de travail', ar: 'مساحة العمل' }, keywords: 'account badges xp' },
+  '/library': { icon: BookOpen, title: { en: 'Library', fr: 'Bibliothèque', ar: 'المكتبة' }, section: { en: 'Knowledge', fr: 'Savoir', ar: 'المعرفة' }, keywords: 'books read livres' },
+  '/media': { icon: Video, title: { en: 'Media', fr: 'Médias', ar: 'الوسائط' }, section: { en: 'Knowledge', fr: 'Savoir', ar: 'المعرفة' }, keywords: 'videos studio' },
+  '/events': { icon: Calendar, title: { en: 'Events', fr: 'Événements', ar: 'الفعاليات' }, section: { en: 'Knowledge', fr: 'Savoir', ar: 'المعرفة' }, keywords: 'meetups circles' },
+  '/classes': { icon: GraduationCap, title: { en: 'Classes', fr: 'Cours', ar: 'الحصص' }, section: { en: 'Knowledge', fr: 'Savoir', ar: 'المعرفة' }, keywords: 'courses learn cours' },
+  '/settings': { icon: Settings, title: { en: 'Settings', fr: 'Paramètres', ar: 'الإعدادات' }, section: { en: 'Account', fr: 'Compte', ar: 'الحساب' }, keywords: 'theme language preferences' },
+  '/admin': { icon: Users, title: { en: 'Admin', fr: 'Admin', ar: 'الإدارة' }, section: { en: 'Administration', fr: 'Administration', ar: 'الإدارة' }, keywords: 'manage' },
+  '/admin/config': { icon: Settings, title: { en: 'Agent Config', fr: 'Config des agents', ar: 'إعدادات الوكلاء' }, section: { en: 'Administration', fr: 'Administration', ar: 'الإدارة' } },
+  '/admin/events': { icon: Calendar, title: { en: 'Manage Events', fr: 'Gérer les événements', ar: 'إدارة الفعاليات' }, section: { en: 'Administration', fr: 'Administration', ar: 'الإدارة' } },
+  '/admin/videos': { icon: Video, title: { en: 'Manage Videos', fr: 'Gérer les vidéos', ar: 'إدارة مقاطع الفيديو' }, section: { en: 'Administration', fr: 'Administration', ar: 'الإدارة' } },
+  '/admin/daily': { icon: Sparkles, title: { en: 'Manage Daily', fr: 'Gérer le quotidien', ar: 'إدارة المحتوى اليومي' }, section: { en: 'Administration', fr: 'Administration', ar: 'الإدارة' } },
+  '/admin/library': { icon: BookOpen, title: { en: 'Manage Library', fr: 'Gérer la bibliothèque', ar: 'إدارة المكتبة' }, section: { en: 'Administration', fr: 'Administration', ar: 'الإدارة' } },
+  '/admin/rag': { icon: FileText, title: { en: 'Islamic References', fr: 'Références islamiques', ar: 'المراجع الإسلامية' }, section: { en: 'Administration', fr: 'Administration', ar: 'الإدارة' } },
 
-  '/duas': { icon: BookOpenText, title: { en: 'Du\'as', fr: 'Du\'as' }, section: { en: 'Tools', fr: 'Outils' }, keywords: 'supplication dua prayer' },
-  '/azkar': { icon: BookMarked, title: { en: 'Adhkar', fr: 'Adhkar' }, section: { en: 'Tools', fr: 'Outils' }, keywords: 'remembrance dhikr azkar' },
+  '/duas': { icon: BookOpenText, title: { en: 'Du\'as', fr: 'Du\'as', ar: 'الأدعية' }, section: { en: 'Tools', fr: 'Outils', ar: 'الأدوات' }, keywords: 'supplication dua prayer' },
+  '/azkar': { icon: BookMarked, title: { en: 'Adhkar', fr: 'Adhkar', ar: 'الأذكار' }, section: { en: 'Tools', fr: 'Outils', ar: 'الأدوات' }, keywords: 'remembrance dhikr azkar' },
 
-  '/language': { icon: Settings, title: { en: 'Language', fr: 'Langue' }, section: { en: 'Account', fr: 'Compte' } },
+  '/language': { icon: Settings, title: { en: 'Language', fr: 'Langue', ar: 'اللغة' }, section: { en: 'Account', fr: 'Compte', ar: 'الحساب' } },
 };
 
 // Routes offered in quick-search (only the user-reachable, titled ones).
@@ -93,7 +93,7 @@ export const DashboardTopbar: React.FC<DashboardTopbarProps> = ({ onOpenMobileSi
     ROUTE_META[location.pathname] ??
     // fall back to the closest parent match for nested paths
     ROUTE_META[Object.keys(ROUTE_META).filter((p) => location.pathname.startsWith(p)).sort((a, b) => b.length - a.length)[0]] ??
-    { icon: LayoutDashboard, title: { en: 'Dashboard', fr: 'Tableau de bord' }, section: { en: 'Workspace', fr: 'Espace de travail' } };
+    { icon: LayoutDashboard, title: { en: 'Dashboard', fr: 'Tableau de bord', ar: 'لوحة التحكم' }, section: { en: 'Workspace', fr: 'Espace de travail', ar: 'مساحة العمل' } };
 
   const results = React.useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -156,7 +156,7 @@ export const DashboardTopbar: React.FC<DashboardTopbarProps> = ({ onOpenMobileSi
       <button
         type="button"
         onClick={onOpenMobileSidebar}
-        aria-label={language === 'fr' ? 'Ouvrir le menu' : 'Open menu'}
+        aria-label={tr({ en: 'Open menu', fr: 'Ouvrir le menu', ar: 'فتح القائمة' })}
         className="md:hidden flex items-center justify-center w-11 h-11 rounded-xl text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
       >
         <Menu className="w-5 h-5" />
@@ -180,8 +180,8 @@ export const DashboardTopbar: React.FC<DashboardTopbarProps> = ({ onOpenMobileSi
           onChange={(e) => { setQuery(e.target.value); setOpen(true); }}
           onFocus={() => setOpen(true)}
           onKeyDown={onSearchKeyDown}
-          placeholder={language === 'fr' ? 'Recherche rapide' : 'Quick search'}
-          aria-label={language === 'fr' ? 'Recherche rapide' : 'Quick search'}
+          placeholder={tr({ en: 'Quick search', fr: 'Recherche rapide', ar: 'بحث سريع' })}
+          aria-label={tr({ en: 'Quick search', fr: 'Recherche rapide', ar: 'بحث سريع' })}
           className="w-full h-10 pl-9 pr-12 rounded-xl bg-secondary border border-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-ring focus:bg-card transition-colors"
         />
         <kbd className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-medium text-muted-foreground border border-border rounded px-1.5 py-0.5 pointer-events-none">
@@ -209,7 +209,7 @@ export const DashboardTopbar: React.FC<DashboardTopbarProps> = ({ onOpenMobileSi
         )}
         {open && query.trim() && results.length === 0 && (
           <div className="absolute top-12 left-0 right-0 rounded-xl border border-border bg-popover shadow-lg px-3 py-3 text-sm text-muted-foreground z-50">
-            {language === 'fr' ? 'Aucun résultat' : 'No results'}
+            {tr({ en: 'No results', fr: 'Aucun résultat', ar: 'لا توجد نتائج' })}
           </div>
         )}
       </div>
@@ -218,7 +218,7 @@ export const DashboardTopbar: React.FC<DashboardTopbarProps> = ({ onOpenMobileSi
       <button
         type="button"
         onClick={() => { setSearchOpen(true); setTimeout(() => mobileSearchRef.current?.focus(), 100); }}
-        aria-label={language === 'fr' ? 'Rechercher' : 'Search'}
+        aria-label={tr({ en: 'Search', fr: 'Rechercher', ar: 'بحث' })}
         className="md:hidden flex items-center justify-center w-11 h-11 rounded-xl text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors ml-auto"
       >
         <Search className="w-5 h-5" />
@@ -232,12 +232,12 @@ export const DashboardTopbar: React.FC<DashboardTopbarProps> = ({ onOpenMobileSi
           className="hidden sm:inline-flex items-center gap-2 h-10 px-5 rounded-full bg-primary text-primary-foreground text-sm font-semibold shadow-sm shadow-primary/20 hover:bg-primary/90 transition-colors"
         >
           <Sparkles className="w-4 h-4" />
-          {language === 'fr' ? 'Le Conseil' : 'Ask the Council'}
+          {tr({ en: 'Ask the Council', fr: 'Le Conseil', ar: 'اسأل المجلس' })}
         </button>
 
         <Link
           to="/help"
-          aria-label={language === 'fr' ? 'Aide' : 'Help'}
+          aria-label={tr({ en: 'Help', fr: 'Aide', ar: 'مساعدة' })}
           className="flex items-center justify-center w-10 h-10 rounded-xl text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
         >
           <HelpCircle className="w-[18px] h-[18px]" />
@@ -276,7 +276,7 @@ export const DashboardTopbar: React.FC<DashboardTopbarProps> = ({ onOpenMobileSi
             <button
               type="button"
               className="flex items-center gap-2 rounded-xl pl-1 pr-1 md:pr-2 py-1 hover:bg-secondary transition-colors"
-              aria-label={language === 'fr' ? 'Menu du compte' : 'Account menu'}
+              aria-label={tr({ en: 'Account menu', fr: 'Menu du compte', ar: 'قائمة الحساب' })}
             >
               <Avatar className="h-8 w-8">
                 {profile?.avatar_url || user?.photoURL ? (
@@ -297,11 +297,11 @@ export const DashboardTopbar: React.FC<DashboardTopbarProps> = ({ onOpenMobileSi
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={() => navigate('/profile')}>
               <UserCircle className="w-4 h-4 mr-2" />
-              {language === 'fr' ? 'Profil' : 'Profile'}
+              {tr({ en: 'Profile', fr: 'Profil', ar: 'الملف الشخصي' })}
             </DropdownMenuItem>
             <DropdownMenuItem onClick={() => navigate('/settings')}>
               <Settings className="w-4 h-4 mr-2" />
-              {language === 'fr' ? 'Paramètres' : 'Settings'}
+              {tr({ en: 'Settings', fr: 'Paramètres', ar: 'الإعدادات' })}
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem
@@ -309,7 +309,7 @@ export const DashboardTopbar: React.FC<DashboardTopbarProps> = ({ onOpenMobileSi
               className="text-destructive focus:text-destructive"
             >
               <LogOut className="w-4 h-4 mr-2" />
-              {language === 'fr' ? 'Déconnexion' : 'Sign out'}
+              {tr({ en: 'Sign out', fr: 'Déconnexion', ar: 'تسجيل الخروج' })}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -333,7 +333,7 @@ export const DashboardTopbar: React.FC<DashboardTopbarProps> = ({ onOpenMobileSi
                 value={query}
                 onChange={(e) => { setQuery(e.target.value); setOpen(true); }}
                 onKeyDown={(e) => { if (e.key === 'Enter' && results.length > 0) { go(results[0][0]); setSearchOpen(false); setQuery(''); } }}
-                placeholder={language === 'fr' ? 'Rechercher...' : 'Search...'}
+                placeholder={tr({ en: 'Search...', fr: 'Rechercher...', ar: 'بحث...' })}
                 className="w-full h-12 pl-10 pr-4 rounded-xl bg-secondary border border-transparent text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-ring focus:bg-card"
               />
             </div>
@@ -361,7 +361,7 @@ export const DashboardTopbar: React.FC<DashboardTopbarProps> = ({ onOpenMobileSi
           )}
           {query.trim() && results.length === 0 && (
             <div className="flex-1 flex items-center justify-center text-sm text-muted-foreground">
-              {language === 'fr' ? 'Aucun résultat' : 'No results'}
+              {tr({ en: 'No results', fr: 'Aucun résultat', ar: 'لا توجد نتائج' })}
             </div>
           )}
         </div>

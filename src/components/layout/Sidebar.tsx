@@ -27,7 +27,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useTheme } from '@/contexts/ThemeContext';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 
-type Label = { en: string; fr: string };
+type Label = { en: string; fr: string; ar?: string };
 
 interface NavItem {
   icon: LucideIcon;
@@ -46,43 +46,43 @@ interface NavSection {
 
 const ALL_SECTIONS: NavSection[] = [
   {
-    label: { en: 'Workspace', fr: 'Espace de travail' },
+    label: { en: 'Workspace', fr: 'Espace de travail', ar: 'مساحة العمل' },
     items: [
-      { icon: LayoutDashboard, label: { en: 'Dashboard', fr: 'Tableau de bord' }, path: '/dashboard', tourId: 'nav-dashboard' },
-      { icon: MessageSquare, label: { en: 'The Council', fr: 'Le Conseil' }, path: '/chat', tourId: 'nav-council' },
+      { icon: LayoutDashboard, label: { en: 'Dashboard', fr: 'Tableau de bord', ar: 'لوحة التحكم' }, path: '/dashboard', tourId: 'nav-dashboard' },
+      { icon: MessageSquare, label: { en: 'The Council', fr: 'Le Conseil', ar: 'المجلس' }, path: '/chat', tourId: 'nav-council' },
     ],
   },
   {
-    label: { en: 'Knowledge', fr: 'Savoir' },
+    label: { en: 'Knowledge', fr: 'Savoir', ar: 'المعرفة' },
     items: [
-      { icon: BookOpenText, label: { en: 'Quran', fr: 'Coran' }, path: '/quran', tourId: 'nav-quran' },
-      { icon: BookOpen, label: { en: 'Library', fr: 'Bibliothèque' }, path: '/library' },
-      { icon: Calendar, label: { en: 'Events', fr: 'Événements' }, path: '/events' },
-      { icon: GraduationCap, label: { en: 'Classes', fr: 'Cours' }, path: '/classes' },
+      { icon: BookOpenText, label: { en: 'Quran', fr: 'Coran', ar: 'القرآن' }, path: '/quran', tourId: 'nav-quran' },
+      { icon: BookOpen, label: { en: 'Library', fr: 'Bibliothèque', ar: 'المكتبة' }, path: '/library' },
+      { icon: Calendar, label: { en: 'Events', fr: 'Événements', ar: 'الفعاليات' }, path: '/events' },
+      { icon: GraduationCap, label: { en: 'Classes', fr: 'Cours', ar: 'الحصص' }, path: '/classes' },
     ],
   },
   {
-    label: { en: 'Tools', fr: 'Outils' },
+    label: { en: 'Tools', fr: 'Outils', ar: 'الأدوات' },
     items: [
-      { icon: Clock, label: { en: 'Prayer Times', fr: 'Horaires de prière' }, path: '/prayer-times', tourId: 'nav-prayer' },
-      { icon: Compass, label: { en: 'Qibla', fr: 'Qibla' }, path: '/qibla' },
-      { icon: CalendarDays, label: { en: 'Calendar', fr: 'Calendrier' }, path: '/calendar' },
-      { icon: Calculator, label: { en: 'Zakat', fr: 'Zakât' }, path: '/zakat' },
-      { icon: BookOpenText, label: { en: 'Du\'as', fr: 'Du\'as' }, path: '/duas' },
-      { icon: HandHeart, label: { en: 'Adhkar', fr: 'Adhkar' }, path: '/azkar' },
+      { icon: Clock, label: { en: 'Prayer Times', fr: 'Horaires de prière', ar: 'مواقيت الصلاة' }, path: '/prayer-times', tourId: 'nav-prayer' },
+      { icon: Compass, label: { en: 'Qibla', fr: 'Qibla', ar: 'القبلة' }, path: '/qibla' },
+      { icon: CalendarDays, label: { en: 'Calendar', fr: 'Calendrier', ar: 'التقويم' }, path: '/calendar' },
+      { icon: Calculator, label: { en: 'Zakat', fr: 'Zakât', ar: 'الزكاة' }, path: '/zakat' },
+      { icon: BookOpenText, label: { en: 'Du\'as', fr: 'Du\'as', ar: 'الأدعية' }, path: '/duas' },
+      { icon: HandHeart, label: { en: 'Adhkar', fr: 'Adhkar', ar: 'الأذكار' }, path: '/azkar' },
     ],
   },
   {
-    label: { en: 'Wellness', fr: 'Bien-être' },
+    label: { en: 'Wellness', fr: 'Bien-être', ar: 'العافية' },
     items: [
-      { icon: BookMarked, label: { en: 'Journal', fr: 'Journal' }, path: '/journal', tourId: 'nav-journal' },
-      { icon: Heart, label: { en: 'Cycle Tracker', fr: 'Suivi du cycle' }, path: '/period-tracker', femaleOnly: true, tourId: 'nav-period' },
+      { icon: BookMarked, label: { en: 'Journal', fr: 'Journal', ar: 'اليوميات' }, path: '/journal', tourId: 'nav-journal' },
+      { icon: Heart, label: { en: 'Cycle Tracker', fr: 'Suivi du cycle', ar: 'تتبّع الدورة' }, path: '/period-tracker', femaleOnly: true, tourId: 'nav-period' },
     ],
   },
   {
-    label: { en: 'Administration', fr: 'Administration' },
+    label: { en: 'Administration', fr: 'Administration', ar: 'الإدارة' },
     items: [
-      { icon: Users, label: { en: 'Admin', fr: 'Admin' }, path: '/admin', permission: 'admin.access' },
+      { icon: Users, label: { en: 'Admin', fr: 'Admin', ar: 'الإدارة' }, path: '/admin', permission: 'admin.access' },
     ],
   },
 ];
@@ -214,13 +214,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggleCollapsed, 
               <button
                 type="button"
                 onClick={handleSignOut}
-                aria-label={language === 'fr' ? 'Déconnexion' : 'Sign out'}
+                aria-label={tr({ en: 'Sign out', fr: 'Déconnexion', ar: 'تسجيل الخروج' })}
                 className="flex items-center justify-center mx-auto w-11 h-11 rounded-xl text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-colors"
               >
                 <LogOut className="w-[18px] h-[18px]" />
               </button>
             </TooltipTrigger>
-            <TooltipContent side="right">{language === 'fr' ? 'Déconnexion' : 'Sign out'}</TooltipContent>
+            <TooltipContent side="right">{tr({ en: 'Sign out', fr: 'Déconnexion', ar: 'تسجيل الخروج' })}</TooltipContent>
           </Tooltip>
         ) : (
           <div className="pt-2 flex justify-center">
@@ -228,12 +228,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggleCollapsed, 
               type="button"
               onClick={handleSignOut}
               className="btn-logout"
-              aria-label={language === 'fr' ? 'Déconnexion' : 'Sign out'}
+              aria-label={tr({ en: 'Sign out', fr: 'Déconnexion', ar: 'تسجيل الخروج' })}
             >
               <span className="btn-logout__sign">
                 <LogOut className="w-[17px] h-[17px]" />
               </span>
-              <span className="btn-logout__text">{language === 'fr' ? 'Déconnexion' : 'Logout'}</span>
+              <span className="btn-logout__text">{tr({ en: 'Logout', fr: 'Déconnexion', ar: 'تسجيل الخروج' })}</span>
             </button>
           </div>
         )}

@@ -22,61 +22,61 @@ type Node = { key: string; label: Loc; count: Loc; desc: Loc; x: number; y: numb
 const NODES: Node[] = [
   {
     key: 'quran',
-    label: { en: 'Qur’an', fr: 'Coran' },
-    count: { en: '114 sūrah · 6,236 āyāt', fr: '114 sourates · 6 236 āyāt' },
+    label: { en: 'Qur’an', fr: 'Coran', ar: 'القرآن' },
+    count: { en: '114 sūrah · 6,236 āyāt', fr: '114 sourates · 6 236 āyāt', ar: '114 سورة · 6,236 آية' },
     desc: {
       en: 'The revealed word  the first and final reference for every ruling.',
-      fr: 'La parole révélée  la première et la dernière référence de tout avis.',
+      fr: 'La parole révélée  la première et la dernière référence de tout avis.', ar: 'الكلام المُنزَّل، المرجع الأول والأخير لكل حكم.',
     },
     x: 500, y: 100,
   },
   {
     key: 'hadith',
-    label: { en: 'Hadith', fr: 'Hadith' },
-    count: { en: 'Kutub al-Sittah', fr: 'Kutub al-Sittah' },
+    label: { en: 'Hadith', fr: 'Hadith', ar: 'الحديث' },
+    count: { en: 'Kutub al-Sittah', fr: 'Kutub al-Sittah', ar: 'الكتب الستة' },
     desc: {
       en: 'Authenticated prophetic traditions, graded by chain and by text.',
-      fr: 'Traditions prophétiques authentifiées, classées par chaîne et par texte.',
+      fr: 'Traditions prophétiques authentifiées, classées par chaîne et par texte.', ar: 'أحاديث نبوية موثّقة، مصنّفة بحسب السند والمتن.',
     },
     x: 820, y: 250,
   },
   {
     key: 'fiqh',
-    label: { en: 'Fiqh', fr: 'Fiqh' },
-    count: { en: '4 madhāhib', fr: '4 madhāhib' },
+    label: { en: 'Fiqh', fr: 'Fiqh', ar: 'الفقه' },
+    count: { en: '4 madhāhib', fr: '4 madhāhib', ar: '4 مذاهب' },
     desc: {
       en: 'Jurisprudence across the Ḥanafī, Mālikī, Shāfiʿī and Ḥanbalī schools.',
-      fr: 'La jurisprudence des écoles ḥanafite, mālikite, shāfiʿite et ḥanbalite.',
+      fr: 'La jurisprudence des écoles ḥanafite, mālikite, shāfiʿite et ḥanbalite.', ar: 'الفقه عبر المدارس الحنفية والمالكية والشافعية والحنبلية.',
     },
     x: 820, y: 550,
   },
   {
     key: 'aqeedah',
-    label: { en: 'Aqeedah', fr: 'Aqīda' },
-    count: { en: 'Sunni consensus', fr: 'Consensus sunnite' },
+    label: { en: 'Aqeedah', fr: 'Aqīda', ar: 'العقيدة' },
+    count: { en: 'Sunni consensus', fr: 'Consensus sunnite', ar: 'إجماع أهل السنة' },
     desc: {
       en: 'Creed  the boundaries of belief, and the Council’s guard against error.',
-      fr: 'Le credo  les limites de la croyance, et le garde-fou du Conseil contre l’erreur.',
+      fr: 'Le credo  les limites de la croyance, et le garde-fou du Conseil contre l’erreur.', ar: 'العقيدة، حدود الإيمان، وحارس المجلس ضد الخطأ.',
     },
     x: 500, y: 700,
   },
   {
     key: 'usul',
-    label: { en: 'Uṣūl', fr: 'Uṣūl' },
-    count: { en: 'Uṣūl al-fiqh', fr: 'Uṣūl al-fiqh' },
+    label: { en: 'Uṣūl', fr: 'Uṣūl', ar: 'الأصول' },
+    count: { en: 'Uṣūl al-fiqh', fr: 'Uṣūl al-fiqh', ar: 'أصول الفقه' },
     desc: {
       en: 'The methodology by which rulings are derived from the sources.',
-      fr: 'La méthodologie par laquelle les avis sont dérivés des sources.',
+      fr: 'La méthodologie par laquelle les avis sont dérivés des sources.', ar: 'المنهجية التي تُشتق بها الأحكام من المصادر.',
     },
     x: 180, y: 550,
   },
   {
     key: 'tafsir',
-    label: { en: 'Tafsīr', fr: 'Tafsīr' },
-    count: { en: 'Classical works', fr: 'Œuvres classiques' },
+    label: { en: 'Tafsīr', fr: 'Tafsīr', ar: 'التفسير' },
+    count: { en: 'Classical works', fr: 'Œuvres classiques', ar: 'المؤلفات الكلاسيكية' },
     desc: {
       en: 'Exegesis of the Qur’an drawn from the recognised mufassirūn.',
-      fr: 'L’exégèse du Coran issue des mufassirūn reconnus.',
+      fr: 'L’exégèse du Coran issue des mufassirūn reconnus.', ar: 'تفسير القرآن مأخوذٌ من المفسّرين المعتمدين.',
     },
     x: 180, y: 250,
   },
@@ -104,10 +104,10 @@ const CouncilDiagram = () => {
           className="mx-auto max-w-2xl text-center"
         >
           <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-emerald-800/70">
-            {tr({ en: 'The Council', fr: 'Le Conseil' })}
+            {tr({ en: 'The Council', fr: 'Le Conseil', ar: 'المجلس' })}
           </p>
           <h2 className="text-4xl leading-tight text-stone-900 sm:text-5xl">
-            {tr({ en: 'How an answer takes shape.', fr: 'Comment une réponse prend forme.' })}
+            {tr({ en: 'How an answer takes shape.', fr: 'Comment une réponse prend forme.', ar: 'كيف تتشكّل الإجابة.' })}
           </h2>
         </motion.header>
 
@@ -175,10 +175,10 @@ const CouncilDiagram = () => {
             }}
           >
             <span className="text-lg leading-none sm:text-2xl">
-              {tr({ en: 'The Council', fr: 'Le Conseil' })}
+              {tr({ en: 'The Council', fr: 'Le Conseil', ar: 'المجلس' })}
             </span>
             <span className="mt-1.5 text-[8px] font-semibold uppercase tracking-[0.25em] text-emerald-200/70 sm:text-[10px]">
-              {tr({ en: 'Synthesis', fr: 'Synthèse' })}
+              {tr({ en: 'Synthesis', fr: 'Synthèse', ar: 'التركيب' })}
             </span>
           </motion.div>
 
@@ -240,7 +240,7 @@ const CouncilDiagram = () => {
               >
                 {tr({
                   en: 'Every answer is synthesized from authenticated sources, scholarly opinions, and established methodology  never generated from the open web.',
-                  fr: 'Chaque réponse est synthétisée à partir de sources authentifiées, d’avis savants et d’une méthodologie établie  jamais générée depuis le web ouvert.',
+                  fr: 'Chaque réponse est synthétisée à partir de sources authentifiées, d’avis savants et d’une méthodologie établie  jamais générée depuis le web ouvert.', ar: 'تُركَّب كل إجابة من مصادر موثّقة وآراء علمية ومنهجية راسخة، ولا تُولَّد أبدًا من الإنترنت المفتوح.',
                 })}
               </motion.p>
             ) : (
