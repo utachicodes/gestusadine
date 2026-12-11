@@ -33,7 +33,7 @@ function distanceToKaaba(lat: number, lng: number): number {
 
 const QiblaFinder: React.FC = () => {
   const { language } = useLanguage();
-  const t = (en: string, fr: string) => (language === "fr" ? fr : en);
+  const t = (en: string, fr: string, ar?: string) => (language === "ar" && ar ? ar : language === "fr" ? fr : en);
 
   const [coords, setCoords] = React.useState<{ lat: number; lng: number } | null>(null);
   const [heading, setHeading] = React.useState<number | null>(null);
@@ -49,7 +49,7 @@ const QiblaFinder: React.FC = () => {
   // Get geolocation
   React.useEffect(() => {
     if (!navigator.geolocation) {
-      setError(t("Geolocation not supported", "Géolocalisation non supportée"));
+      setError(t("Geolocation not supported", "Géolocalisation non supportée", "تحديد الموقع الجغرافي غير مدعوم"));
       setLoading(false);
       return;
     }
@@ -60,7 +60,7 @@ const QiblaFinder: React.FC = () => {
       },
       () => {
         setCoords({ lat: DEFAULT_LAT, lng: DEFAULT_LNG });
-        setError(t("Location access denied. Showing default location (Dakar).", "Accès à la position refusé. Emplacement par défaut (Dakar)."));
+        setError(t("Location access denied. Showing default location (Dakar).", "Accès à la position refusé. Emplacement par défaut (Dakar).", "تم رفض الوصول إلى الموقع. يتم عرض الموقع الافتراضي (داكار)."));
         setLoading(false);
       },
       { enableHighAccuracy: true, timeout: 10000 }
@@ -131,7 +131,7 @@ const QiblaFinder: React.FC = () => {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4">
         <Loader2 className="w-8 h-8 animate-spin text-primary" />
-        <p className="text-sm text-muted-foreground">{t("Getting your location...", "Obtention de votre position...")}</p>
+        <p className="text-sm text-muted-foreground">{t("Getting your location...", "Obtention de votre position...", "جارٍ الحصول على موقعك...")}</p>
       </div>
     );
   }
@@ -143,9 +143,9 @@ const QiblaFinder: React.FC = () => {
         <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-primary/10 mx-auto">
           <Compass className="w-7 h-7 text-primary" />
         </div>
-        <h1 className="text-2xl font-bold text-foreground">{t("Qibla Finder", "Trouver la Qibla")}</h1>
+        <h1 className="text-2xl font-bold text-foreground">{t("Qibla Finder", "Trouver la Qibla", "محدد اتجاه القبلة")}</h1>
         <p className="text-sm text-muted-foreground">
-          {t("Face the direction of the Sacred Mosque in Makkah", "Facez la direction de la Mosquée Sacrée à La Mecque")}
+          {t("Face the direction of the Sacred Mosque in Makkah", "Facez la direction de la Mosquée Sacrée à La Mecque", "استقبل اتجاه المسجد الحرام في مكة")}
         </p>
       </div>
 
@@ -225,7 +225,8 @@ const QiblaFinder: React.FC = () => {
             <AlertCircle className="w-3.5 h-3.5" />
             {t(
               "Compass not available — showing calculated direction only",
-              "Boussole non disponible — direction calculée uniquement"
+              "Boussole non disponible — direction calculée uniquement",
+              "البوصلة غير متاحة — يتم عرض الاتجاه المحسوب فقط"
             )}
           </p>
         </div>
@@ -238,10 +239,10 @@ const QiblaFinder: React.FC = () => {
             onClick={requestPermission}
             className="btn-islamic"
           >
-            {t("Enable Compass", "Activer la boussole")}
+            {t("Enable Compass", "Activer la boussole", "تفعيل البوصلة")}
           </button>
           <p className="text-xs text-muted-foreground mt-2">
-            {t("iOS requires permission to access device orientation", "iOS nécessite l'autorisation d'accéder à l'orientation")}
+            {t("iOS requires permission to access device orientation", "iOS nécessite l'autorisation d'accéder à l'orientation", "يتطلب iOS إذنًا للوصول إلى اتجاه الجهاز")}
           </p>
         </div>
       )}
@@ -250,11 +251,11 @@ const QiblaFinder: React.FC = () => {
       <div className="grid grid-cols-2 gap-3">
         <div className="islamic-card p-4 text-center space-y-1">
           <p className="text-2xl font-bold text-primary">{Math.round(qiblaBearing)}°</p>
-          <p className="text-xs text-muted-foreground font-medium">{t("Bearing", "Direction")}</p>
+          <p className="text-xs text-muted-foreground font-medium">{t("Bearing", "Direction", "الاتجاه")}</p>
         </div>
         <div className="islamic-card p-4 text-center space-y-1">
           <p className="text-2xl font-bold text-primary">{Math.round(distance).toLocaleString()}</p>
-          <p className="text-xs text-muted-foreground font-medium">{t("km to Kaaba", "km vers la Kaaba")}</p>
+          <p className="text-xs text-muted-foreground font-medium">{t("km to Kaaba", "km vers la Kaaba", "كم إلى الكعبة")}</p>
         </div>
       </div>
 
@@ -275,27 +276,30 @@ const QiblaFinder: React.FC = () => {
 
       {/* Tips */}
       <div className="islamic-card p-4 space-y-2">
-        <h3 className="text-sm font-semibold text-foreground">{t("Tips", "Conseils")}</h3>
+        <h3 className="text-sm font-semibold text-foreground">{t("Tips", "Conseils", "نصائح")}</h3>
         <ul className="text-xs text-muted-foreground space-y-1.5">
           <li className="flex items-start gap-2">
             <span className="text-primary mt-0.5">•</span>
             {t(
               "Hold your phone flat in your palm for the most accurate reading.",
-              "Tenez votre téléphone à plat dans votre paume pour une lecture précise."
+              "Tenez votre téléphone à plat dans votre paume pour une lecture précise.",
+              "أمسك هاتفك مستويًا في راحة يدك للحصول على قراءة أدق."
             )}
           </li>
           <li className="flex items-start gap-2">
             <span className="text-primary mt-0.5">•</span>
             {t(
               "Wave your phone in a figure-8 pattern to calibrate the compass.",
-              "Agitez votre téléphone en forme de 8 pour calibrer la boussole."
+              "Agitez votre téléphone en forme de 8 pour calibrer la boussole.",
+              "حرّك هاتفك على شكل الرقم 8 لمعايرة البوصلة."
             )}
           </li>
           <li className="flex items-start gap-2">
             <span className="text-primary mt-0.5">•</span>
             {t(
               "The arrow always points toward the Kaaba in Makkah.",
-              "La flèche pointe toujours vers la Kaaba à La Mecque."
+              "La flèche pointe toujours vers la Kaaba à La Mecque.",
+              "يشير السهم دائمًا نحو الكعبة في مكة."
             )}
           </li>
         </ul>

@@ -84,18 +84,18 @@ export default function Duas() {
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            {language === 'fr' ? 'Retour aux du\'as' : 'Back to du\'as'}
+            {language === 'fr' ? 'Retour aux du\'as' : language === 'ar' ? 'عودة إلى الأدعية' : 'Back to du\'as'}
           </button>
 
           <PageHeader
-            eyebrow={tr({ en: 'Supplication', fr: 'Invocation' })}
+            eyebrow={tr({ en: 'Supplication', fr: 'Invocation', ar: 'دعاء' })}
             title={tr(selectedDua.title)}
             actions={
               <button
                 type="button"
                 onClick={() => handleFavorite(selectedDua._id)}
                 className="inline-flex items-center gap-2 rounded-full border border-border bg-background/50 px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-                aria-label={language === 'fr' ? 'Ajouter aux favoris' : 'Add to favorites'}
+                aria-label={language === 'fr' ? 'Ajouter aux favoris' : language === 'ar' ? 'إضافة إلى المفضلة' : 'Add to favorites'}
               >
                 <Heart
                   className={`w-4 h-4 transition-colors ${
@@ -105,8 +105,8 @@ export default function Duas() {
                   }`}
                 />
                 {isFavorited(selectedDua._id)
-                  ? language === 'fr' ? 'Enregistrée' : 'Saved'
-                  : language === 'fr' ? 'Enregistrer' : 'Save'}
+                  ? language === 'fr' ? 'Enregistrée' : language === 'ar' ? 'محفوظة' : 'Saved'
+                  : language === 'fr' ? 'Enregistrer' : language === 'ar' ? 'حفظ' : 'Save'}
               </button>
             }
           />
@@ -127,7 +127,7 @@ export default function Duas() {
               {selectedDua.transliteration && (
                 <div className="space-y-2">
                   <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    {language === 'fr' ? 'Translittération' : 'Transliteration'}
+                    {language === 'fr' ? 'Translittération' : language === 'ar' ? 'النقل الصوتي' : 'Transliteration'}
                   </p>
                   <p className="text-sm italic text-foreground/80 leading-relaxed">
                     {selectedDua.transliteration}
@@ -138,7 +138,7 @@ export default function Duas() {
               {/* Translation */}
               <div className="space-y-2">
                 <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  {language === 'fr' ? 'Traduction' : 'Translation'}
+                  {language === 'fr' ? 'Traduction' : language === 'ar' ? 'الترجمة' : 'Translation'}
                 </p>
                 <p className="text-sm text-foreground leading-relaxed">
                   {tr(selectedDua.translation)}
@@ -164,11 +164,12 @@ export default function Duas() {
     <div className="flex-1">
       <section className="container py-10 md:py-16 space-y-8">
         <PageHeader
-          eyebrow={tr({ en: 'Daily Practice', fr: 'Pratique quotidienne' })}
-          title={tr({ en: 'Du\'as', fr: 'Du\'as' })}
+          eyebrow={tr({ en: 'Daily Practice', fr: 'Pratique quotidienne', ar: 'الممارسة اليومية' })}
+          title={tr({ en: 'Du\'as', fr: 'Du\'as', ar: 'الأدعية' })}
           subtitle={tr({
             en: 'Authentic supplications from the Quran and Sunnah.',
             fr: 'Suppliques authentiques du Coran et de la Sunna.',
+            ar: 'أدعية أصيلة من القرآن والسنة.',
           })}
         />
 
@@ -184,7 +185,7 @@ export default function Duas() {
                   setShowFavorites(false);
                   setSelectedCat(null);
                 }}
-                placeholder={language === 'fr' ? 'Rechercher une dua...' : 'Search for a dua...'}
+                placeholder={language === 'fr' ? 'Rechercher une dua...' : language === 'ar' ? 'ابحث عن دعاء...' : 'Search for a dua...'}
                 className="pl-9"
               />
             </div>
@@ -202,7 +203,7 @@ export default function Duas() {
               }`}
             >
               <Heart className={`w-4 h-4 ${showFavorites ? 'fill-red-500' : ''}`} />
-              {language === 'fr' ? 'Favoris' : 'Favorites'}
+              {language === 'fr' ? 'Favoris' : language === 'ar' ? 'المفضلة' : 'Favorites'}
             </button>
           </div>
         </div>
@@ -256,7 +257,7 @@ export default function Duas() {
         <div className="flex items-center gap-3">
           <Heart className="w-5 h-5 text-red-500 fill-red-500" />
           <h2 className="text-lg font-semibold text-foreground">
-            {language === 'fr' ? 'Mes Du\'as favorites' : 'My Favorite Du\'as'}
+            {language === 'fr' ? 'Mes Du\'as favorites' : language === 'ar' ? 'أدعيتي المفضلة' : 'My Favorite Du\'as'}
           </h2>
         </div>
       )}
@@ -298,7 +299,7 @@ export default function Duas() {
                 type="button"
                 onClick={() => handleFavorite(dua._id)}
                 className="flex-shrink-0 p-2 rounded-xl hover:bg-secondary transition-colors"
-                aria-label={language === 'fr' ? 'Ajouter aux favoris' : 'Add to favorites'}
+                aria-label={language === 'fr' ? 'Ajouter aux favoris' : language === 'ar' ? 'إضافة إلى المفضلة' : 'Add to favorites'}
               >
                 <Heart
                   className={`w-4 h-4 transition-colors ${
@@ -316,7 +317,7 @@ export default function Duas() {
           <div className="islamic-card p-12 text-center">
             <Loader2 className="mx-auto mb-3 h-8 w-8 animate-spin text-primary" aria-hidden="true" />
             <p className="text-muted-foreground">
-              {language === 'fr' ? 'Chargement des du\'as...' : 'Loading duas...'}
+              {language === 'fr' ? 'Chargement des du\'as...' : language === 'ar' ? 'جارٍ تحميل الأدعية...' : 'Loading duas...'}
             </p>
           </div>
         )}
@@ -334,10 +335,14 @@ export default function Duas() {
               {showFavorites
                 ? language === 'fr'
                   ? 'Aucune dua favorite pour le moment. Appuyez sur le coeur pour ajouter!'
-                  : 'No favorite duas yet. Tap the heart to add one!'
+                  : language === 'ar'
+                    ? 'لا توجد أدعية مفضلة بعد. انقر على القلب لإضافة واحد!'
+                    : 'No favorite duas yet. Tap the heart to add one!'
                 : language === 'fr'
                   ? 'Aucune dua trouvée.'
-                  : 'No duas found.'}
+                  : language === 'ar'
+                    ? 'لم يتم العثور على أدعية.'
+                    : 'No duas found.'}
             </p>
           </div>
         )}

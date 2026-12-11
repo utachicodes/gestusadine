@@ -8,7 +8,7 @@ import { useProfileStats } from "@/data/profile";
 import { useMutation, useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 
-type LanguageCode = "fr" | "en";
+type LanguageCode = "fr" | "en" | "ar";
 
 
 interface DailyData {
@@ -115,14 +115,16 @@ const Dashboard: React.FC = () => {
                 <span>
                   {language === 'fr'
                     ? 'XamSaDine est en version bêta — certains bugs peuvent survenir.'
-                    : 'XamSaDine is in beta — some bugs may occur.'}
+                    : language === 'ar'
+                      ? 'XamSaDine في النسخة التجريبية — قد تحدث بعض الأخطاء.'
+                      : 'XamSaDine is in beta — some bugs may occur.'}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={dismissBeta}
                 className="flex-shrink-0 rounded-lg p-1 hover:bg-amber-100 transition-colors"
-                aria-label={language === 'fr' ? 'Fermer' : 'Dismiss'}
+                aria-label={language === 'fr' ? 'Fermer' : language === 'ar' ? 'إغلاق' : 'Dismiss'}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -145,9 +147,9 @@ const Dashboard: React.FC = () => {
         {/* At-a-glance stats (reference-inspired) */}
         <div className={`grid gap-4 grid-cols-1 sm:grid-cols-2 ${!isFree ? 'lg:grid-cols-3' : ''} flex-shrink-0`}>
           {[
-            { icon: Trophy, label: language === 'fr' ? 'Rang' : 'Rank', value: stats.rank, sub: `${stats.totalXp.toLocaleString()} XP`, color: 'text-amber-500', bg: 'bg-amber-500/10' },
-            { icon: Flame, label: language === 'fr' ? "Jours d'affilée" : 'Day streak', value: stats.streak, sub: language === 'fr' ? 'en cours' : 'in a row', color: 'text-orange-500', bg: 'bg-orange-500/10' },
-            ...(!isFree ? [{ icon: Target, label: 'Quiz', value: stats.quizzesTaken, sub: `${stats.perfectScores} ${language === 'fr' ? 'parfaits' : 'perfect'}`, color: 'text-emerald-500', bg: 'bg-emerald-500/10' }] : []),
+            { icon: Trophy, label: language === 'fr' ? 'Rang' : language === 'ar' ? 'الترتيب' : 'Rank', value: stats.rank, sub: `${stats.totalXp.toLocaleString()} XP`, color: 'text-amber-500', bg: 'bg-amber-500/10' },
+            { icon: Flame, label: language === 'fr' ? "Jours d'affilée" : language === 'ar' ? 'أيام متتالية' : 'Day streak', value: stats.streak, sub: language === 'fr' ? 'en cours' : language === 'ar' ? 'متتالية' : 'in a row', color: 'text-orange-500', bg: 'bg-orange-500/10' },
+            ...(!isFree ? [{ icon: Target, label: 'Quiz', value: stats.quizzesTaken, sub: `${stats.perfectScores} ${language === 'fr' ? 'parfaits' : language === 'ar' ? 'مثالية' : 'perfect'}`, color: 'text-emerald-500', bg: 'bg-emerald-500/10' }] : []),
           ].map(({ icon: Icon, label, value, sub, color, bg }) => (
             <motion.div
               key={label}
@@ -249,7 +251,7 @@ const Dashboard: React.FC = () => {
                       {t('dashboard.todayLabel')}
                     </p>
                     <p className="font-semibold text-foreground text-sm">
-                      {daily?.gregorianDate ? new Date(daily.gregorianDate).toLocaleDateString(language === 'fr' ? 'fr-FR' : 'en-US', {
+                      {daily?.gregorianDate ? new Date(daily.gregorianDate).toLocaleDateString(language === 'fr' ? 'fr-FR' : language === 'ar' ? 'ar-EG' : 'en-US', {
                         weekday: 'short',
                         year: 'numeric',
                         month: 'short',
@@ -292,7 +294,7 @@ const Dashboard: React.FC = () => {
             <div className="islamic-card p-6 max-w-2xl w-full max-h-[80vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-2xl font-semibold text-foreground">
-                  {language === 'fr' ? "Rappel du jour" : "Today's Reminder"}
+                  {language === 'fr' ? "Rappel du jour" : language === 'ar' ? "تذكير اليوم" : "Today's Reminder"}
                 </h2>
                 <button onClick={() => setShowReminder(false)} className="text-muted-foreground hover:text-foreground">
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -304,7 +306,7 @@ const Dashboard: React.FC = () => {
                 {/* Daily Action */}
                 <div className="p-4 bg-accent/5 rounded-lg border border-accent/20">
                   <p className="text-sm font-semibold text-muted-foreground mb-2">
-                    {language === 'fr' ? "Action du jour" : "Today's Action"}
+                    {language === 'fr' ? "Action du jour" : language === 'ar' ? "إجراء اليوم" : "Today's Action"}
                   </p>
                   <p className="text-base text-foreground/90 leading-relaxed">
                     {daily?.action ?? (loadingDaily ? "…" : "—")}
@@ -314,7 +316,7 @@ const Dashboard: React.FC = () => {
                 {/* Hadith */}
                 <div className="p-4 bg-secondary/5 rounded-lg border border-secondary/20">
                   <p className="text-sm font-semibold text-muted-foreground mb-2">
-                    {language === 'fr' ? "Hadith du jour" : "Hadith of the Day"}
+                    {language === 'fr' ? "Hadith du jour" : language === 'ar' ? "حديث اليوم" : "Hadith of the Day"}
                   </p>
                   <p className="font-arabic text-lg text-foreground mb-3 text-right leading-relaxed">
                     {daily?.hadith.arabic ?? (loadingDaily ? "…" : "—")}

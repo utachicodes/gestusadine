@@ -29,16 +29,16 @@ interface CurrencyDef {
 // Default Nisab values are rough silver-based estimates (~US$560 equivalent),
 // shown as a starting point. The UI tells the user to verify against live prices.
 const CURRENCIES: CurrencyDef[] = [
-  { code: "XOF", defaultNisab: 350000, label: { en: "West African CFA  XOF", fr: "Franc CFA  XOF" } },
-  { code: "USD", defaultNisab: 560, label: { en: "US Dollar  USD", fr: "Dollar US  USD" } },
-  { code: "EUR", defaultNisab: 520, label: { en: "Euro  EUR", fr: "Euro  EUR" } },
-  { code: "GBP", defaultNisab: 450, label: { en: "British Pound  GBP", fr: "Livre sterling  GBP" } },
-  { code: "NGN", defaultNisab: 900000, label: { en: "Nigerian Naira  NGN", fr: "Naira nigérian  NGN" } },
-  { code: "GHS", defaultNisab: 8500, label: { en: "Ghanaian Cedi  GHS", fr: "Cedi ghanéen  GHS" } },
-  { code: "GMD", defaultNisab: 40000, label: { en: "Gambian Dalasi  GMD", fr: "Dalasi gambien  GMD" } },
-  { code: "MAD", defaultNisab: 5600, label: { en: "Moroccan Dirham  MAD", fr: "Dirham marocain  MAD" } },
-  { code: "SAR", defaultNisab: 2100, label: { en: "Saudi Riyal  SAR", fr: "Riyal saoudien  SAR" } },
-  { code: "AED", defaultNisab: 2050, label: { en: "UAE Dirham  AED", fr: "Dirham des EAU  AED" } },
+  { code: "XOF", defaultNisab: 350000, label: { en: "West African CFA  XOF", fr: "Franc CFA  XOF", ar: 'فرنك غرب أفريقي  XOF' } },
+  { code: "USD", defaultNisab: 560, label: { en: "US Dollar  USD", fr: "Dollar US  USD", ar: 'دولار أمريكي  USD' } },
+  { code: "EUR", defaultNisab: 520, label: { en: "Euro  EUR", fr: "Euro  EUR", ar: 'يورو  EUR' } },
+  { code: "GBP", defaultNisab: 450, label: { en: "British Pound  GBP", fr: "Livre sterling  GBP", ar: 'جنيه إسترليني  GBP' } },
+  { code: "NGN", defaultNisab: 900000, label: { en: "Nigerian Naira  NGN", fr: "Naira nigérian  NGN", ar: 'نيرة نيجيرية  NGN' } },
+  { code: "GHS", defaultNisab: 8500, label: { en: "Ghanaian Cedi  GHS", fr: "Cedi ghanéen  GHS", ar: 'سيدي غاني  GHS' } },
+  { code: "GMD", defaultNisab: 40000, label: { en: "Gambian Dalasi  GMD", fr: "Dalasi gambien  GMD", ar: 'دالاسي غامبي  GMD' } },
+  { code: "MAD", defaultNisab: 5600, label: { en: "Moroccan Dirham  MAD", fr: "Dirham marocain  MAD", ar: 'درهم مغربي  MAD' } },
+  { code: "SAR", defaultNisab: 2100, label: { en: "Saudi Riyal  SAR", fr: "Riyal saoudien  SAR", ar: 'ريال سعودي  SAR' } },
+  { code: "AED", defaultNisab: 2050, label: { en: "UAE Dirham  AED", fr: "Dirham des EAU  AED", ar: 'درهم إماراتي  AED' } },
 ];
 
 const currencyDefFor = (code: string): CurrencyDef =>
@@ -215,38 +215,40 @@ const ZakatCalculator: React.FC = () => {
   const assetFields: FieldDef[] = [
     {
       icon: <Coins className="w-3.5 h-3.5" />,
-      label: { en: "Gold Value", fr: "Valeur de l'or" },
+      label: { en: "Gold Value", fr: "Valeur de l'or", ar: 'قيمة الذهب' },
       value: gold,
       setter: setGold,
     },
     {
       icon: <Coins className="w-3.5 h-3.5" />,
-      label: { en: "Silver Value", fr: "Valeur de l'argent" },
+      label: { en: "Silver Value", fr: "Valeur de l'argent", ar: 'قيمة الفضة' },
       value: silver,
       setter: setSilver,
     },
     {
       icon: <Wallet className="w-3.5 h-3.5" />,
-      label: { en: "Cash & Bank Savings", fr: "Espèces & épargne bancaire" },
+      label: { en: "Cash & Bank Savings", fr: "Espèces & épargne bancaire", ar: 'النقد والمدخرات البنكية' },
       value: cash,
       setter: setCash,
     },
     {
       icon: <TrendingUp className="w-3.5 h-3.5" />,
-      label: { en: "Investments", fr: "Investissements" },
+      label: { en: "Investments", fr: "Investissements", ar: 'الاستثمارات' },
       helper: {
         en: "Stocks, bonds, mutual funds, crypto, etc.",
         fr: "Actions, obligations, fonds, crypto, etc.",
+        ar: 'الأسهم والسندات والصناديق المشتركة والعملات الرقمية، إلخ.',
       },
       value: investments,
       setter: setInvestments,
     },
     {
       icon: <ShoppingBag className="w-3.5 h-3.5" />,
-      label: { en: "Business Assets", fr: "Actifs professionnels" },
+      label: { en: "Business Assets", fr: "Actifs professionnels", ar: 'الأصول التجارية' },
       helper: {
         en: "Value of inventory, receivables, business cash",
         fr: "Valeur des stocks, créances, trésorerie",
+        ar: 'قيمة المخزون والمستحقات ونقد العمل',
       },
       value: business,
       setter: setBusiness,
@@ -255,10 +257,11 @@ const ZakatCalculator: React.FC = () => {
 
   const debtField: FieldDef = {
     icon: <CreditCard className="w-3.5 h-3.5" />,
-    label: { en: "Debts Owed", fr: "Dettes" },
+    label: { en: "Debts Owed", fr: "Dettes", ar: 'الديون المستحقة' },
     helper: {
       en: "Short-term debts that are due within the year",
       fr: "Dettes à court terme dues dans l'année",
+      ar: 'ديون قصيرة الأجل مستحقة خلال العام',
     },
     value: debts,
     setter: setDebts,
@@ -275,15 +278,16 @@ const ZakatCalculator: React.FC = () => {
         {/* Page header */}
         <header>
           <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground mb-2">
-            {tr({ en: "Tools", fr: "Outils" })}
+            {tr({ en: "Tools", fr: "Outils", ar: 'الأدوات' })}
           </p>
           <h1 className="text-3xl md:text-4xl font-bold text-foreground">
-            {tr({ en: "Zakat Calculator", fr: "Calculateur de Zakât" })}
+            {tr({ en: "Zakat Calculator", fr: "Calculateur de Zakât", ar: 'حاسبة الزكاة' })}
           </h1>
           <p className="mt-2 text-muted-foreground max-w-xl">
             {tr({
               en: "Calculate your Zakat obligation based on your assets and liabilities.",
               fr: "Calculez votre obligation de Zakât à partir de vos actifs et de vos dettes.",
+              ar: 'احسب زكاة مالك بناءً على أصولك والتزاماتك.',
             })}
           </p>
         </header>
@@ -302,14 +306,14 @@ const ZakatCalculator: React.FC = () => {
                     <Calculator className="w-4 h-4" />
                   </span>
                   <h2 className="text-lg font-semibold text-foreground">
-                    {tr({ en: "Enter Your Assets", fr: "Saisissez vos actifs" })}
+                    {tr({ en: "Enter Your Assets", fr: "Saisissez vos actifs", ar: 'أدخل أصولك' })}
                   </h2>
                 </div>
 
                 {/* Currency selector */}
                 <div className="flex items-center gap-2">
                   <label htmlFor="currency-select" className="text-xs uppercase tracking-[0.16em] text-muted-foreground font-semibold">
-                    {tr({ en: "Currency", fr: "Devise" })}
+                    {tr({ en: "Currency", fr: "Devise", ar: 'العملة' })}
                   </label>
                   <select
                     id="currency-select"
@@ -331,6 +335,7 @@ const ZakatCalculator: React.FC = () => {
                 {tr({
                   en: `Enter all amounts in ${currency}.`,
                   fr: `Saisissez tous les montants en ${currency}.`,
+                  ar: `أدخل جميع المبالغ بـ${currency}.`,
                 })}
               </p>
 
@@ -351,7 +356,7 @@ const ZakatCalculator: React.FC = () => {
               <div className="border-t border-border pt-4">
                 <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground mb-3 flex items-center gap-1.5">
                   <Scale className="w-3.5 h-3.5" />
-                  {tr({ en: "Deduct Debts", fr: "Déduire les dettes" })}
+                  {tr({ en: "Deduct Debts", fr: "Déduire les dettes", ar: 'خصم الديون' })}
                 </p>
                 <InputRow
                   icon={debtField.icon}
@@ -367,7 +372,7 @@ const ZakatCalculator: React.FC = () => {
               <div className="border-t border-border pt-4">
                 <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground mb-3 flex items-center gap-1.5">
                   <Scale className="w-3.5 h-3.5" />
-                  {tr({ en: "Nisab Threshold", fr: "Seuil du Nisab" })}
+                  {tr({ en: "Nisab Threshold", fr: "Seuil du Nisab", ar: 'حدّ النصاب' })}
                 </p>
                 <div className="flex flex-col gap-1">
                   <div className="flex items-center gap-2 mb-0.5">
@@ -378,6 +383,7 @@ const ZakatCalculator: React.FC = () => {
                       {tr({
                         en: `Nisab threshold (${currency})`,
                         fr: `Seuil du Nisab (${currency})`,
+                        ar: `حدّ النصاب (${currency})`,
                       })}
                     </label>
                   </div>
@@ -386,6 +392,7 @@ const ZakatCalculator: React.FC = () => {
                     {tr({
                       en: "Nisab is based on 87.48g of gold or 612.36g of silver. Verify against current market prices in your currency before calculating.",
                       fr: "Le Nisab est basé sur 87,48 g d'or ou 612,36 g d'argent. Vérifiez les prix actuels du marché dans votre devise avant de calculer.",
+                      ar: 'يعتمد النصاب على 87.48 غرامًا من الذهب أو 612.36 غرامًا من الفضة. تحقّق من أسعار السوق الحالية بعملتك قبل الحساب.',
                     })}
                   </p>
                   <div className="pl-9">
@@ -411,7 +418,7 @@ const ZakatCalculator: React.FC = () => {
                 className="btn-islamic w-full mt-2"
               >
                 <Calculator className="w-4 h-4" />
-                {tr({ en: "Calculate Zakat", fr: "Calculer la Zakât" })}
+                {tr({ en: "Calculate Zakat", fr: "Calculer la Zakât", ar: 'احسب الزكاة' })}
               </button>
             </div>
 
@@ -432,7 +439,7 @@ const ZakatCalculator: React.FC = () => {
                     <Scale className="w-4 h-4" />
                   </span>
                   <h2 className="text-lg font-semibold text-foreground">
-                    {tr({ en: "Your Zakat Summary", fr: "Résumé de votre Zakât" })}
+                    {tr({ en: "Your Zakat Summary", fr: "Résumé de votre Zakât", ar: 'ملخص زكاتك' })}
                   </h2>
                 </div>
 
@@ -442,6 +449,7 @@ const ZakatCalculator: React.FC = () => {
                     label={tr({
                       en: "Total Zakatable Assets",
                       fr: "Total des actifs zakâtables",
+                      ar: 'إجمالي الأصول الخاضعة للزكاة',
                     })}
                     value={formatMoney(result.zakatableAssets)}
                   />
@@ -449,6 +457,7 @@ const ZakatCalculator: React.FC = () => {
                     label={tr({
                       en: "Less: Debts Owed",
                       fr: "Moins : Dettes",
+                      ar: 'ناقص: الديون المستحقة',
                     })}
                     value={`− ${formatMoney(debts)}`}
                     subtle
@@ -457,6 +466,7 @@ const ZakatCalculator: React.FC = () => {
                     label={tr({
                       en: "Net Zakatable Wealth",
                       fr: "Richesse nette zakâtable",
+                      ar: 'صافي الثروة الخاضعة للزكاة',
                     })}
                     value={formatMoney(result.net)}
                   />
@@ -485,14 +495,16 @@ const ZakatCalculator: React.FC = () => {
                         ? tr({
                             en: "Above Nisab threshold",
                             fr: "Au-dessus du seuil du Nisab",
+                            ar: 'فوق حدّ النصاب',
                           })
                         : tr({
                             en: "Below Nisab threshold",
                             fr: "En dessous du seuil du Nisab",
+                            ar: 'دون حدّ النصاب',
                           })}
                     </p>
                     <p className="text-xs text-muted-foreground mt-0.5">
-                      {tr({ en: "Nisab:", fr: "Nisab :" })}{" "}
+                      {tr({ en: "Nisab:", fr: "Nisab :", ar: 'النصاب:' })}{" "}
                       <span className="font-medium text-foreground">
                         {formatMoney(nisab)}
                       </span>
@@ -503,7 +515,7 @@ const ZakatCalculator: React.FC = () => {
                 {/* Zakat Due */}
                 <div className="rounded-2xl bg-primary/8 border-2 border-primary/20 p-5 text-center">
                   <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-1">
-                    {tr({ en: "Zakat Due (2.5%)", fr: "Zakât due (2,5 %)" })}
+                    {tr({ en: "Zakat Due (2.5%)", fr: "Zakât due (2,5 %)", ar: 'الزكاة المستحقة (2.5%)' })}
                   </p>
                   <p className="text-4xl font-bold text-primary">
                     {formatMoney(result.zakatDue)}
@@ -513,6 +525,7 @@ const ZakatCalculator: React.FC = () => {
                       {tr({
                         en: "No Zakat is due this year, as your net wealth is below the Nisab. However, you are encouraged to give voluntary Sadaqah.",
                         fr: "Aucune Zakât n'est due cette année, car votre richesse nette est inférieure au Nisab. Vous êtes néanmoins encouragé(e) à donner une Sadaqa volontaire.",
+                        ar: 'لا تجب الزكاة هذا العام، لأن صافي مالك أقل من النصاب. ومع ذلك يُستحسن التصدق بصدقة تطوعية.',
                       })}
                     </p>
                   )}
@@ -524,6 +537,7 @@ const ZakatCalculator: React.FC = () => {
                   {tr({
                     en: "This is an estimate for guidance. Consult a scholar for complex assets.",
                     fr: "Il s'agit d'une estimation indicative. Consultez un érudit pour les actifs complexes.",
+                    ar: 'هذا تقدير إرشادي. استشر عالمًا في الأصول المعقدة.',
                   })}
                 </p>
               </div>
@@ -541,7 +555,7 @@ const ZakatCalculator: React.FC = () => {
                   <BookOpen className="w-4 h-4" />
                 </span>
                 <h2 className="text-base font-semibold text-foreground">
-                  {tr({ en: "About Zakat", fr: "À propos de la Zakât" })}
+                  {tr({ en: "About Zakat", fr: "À propos de la Zakât", ar: 'حول الزكاة' })}
                 </h2>
               </div>
 
@@ -549,6 +563,7 @@ const ZakatCalculator: React.FC = () => {
                 {tr({
                   en: "Zakat is one of the Five Pillars of Islam. It is obligatory for every Muslim who meets the Nisab threshold to pay 2.5% of their qualifying wealth annually.",
                   fr: "La Zakât est l'un des cinq piliers de l'Islam. Il est obligatoire pour tout musulman atteignant le seuil du Nisab de verser 2,5 % de sa richesse qualifiante chaque année.",
+                  ar: 'الزكاة أحد أركان الإسلام الخمسة. تجب على كل مسلم بلغ ماله النصاب أن يدفع 2.5٪ من ماله الخاضع للزكاة سنويًا.',
                 })}
               </p>
 
@@ -559,12 +574,13 @@ const ZakatCalculator: React.FC = () => {
                     <Coins className="w-3.5 h-3.5" />
                   </div>
                   <p className="text-xs font-semibold text-foreground mb-0.5">
-                    {tr({ en: "Gold Nisab", fr: "Nisab Or" })}
+                    {tr({ en: "Gold Nisab", fr: "Nisab Or", ar: 'نصاب الذهب' })}
                   </p>
                   <p className="text-[11px] text-muted-foreground leading-snug">
                     {tr({
                       en: "87.48g of gold or its equivalent value",
                       fr: "87,48 g d'or ou sa valeur équivalente",
+                      ar: '87.48 غرامًا من الذهب أو قيمته المكافئة',
                     })}
                   </p>
                 </div>
@@ -574,12 +590,13 @@ const ZakatCalculator: React.FC = () => {
                     <Coins className="w-3.5 h-3.5" />
                   </div>
                   <p className="text-xs font-semibold text-foreground mb-0.5">
-                    {tr({ en: "Silver Nisab", fr: "Nisab Argent" })}
+                    {tr({ en: "Silver Nisab", fr: "Nisab Argent", ar: 'نصاب الفضة' })}
                   </p>
                   <p className="text-[11px] text-muted-foreground leading-snug">
                     {tr({
                       en: "612.36g of silver or its equivalent value",
                       fr: "612,36 g d'argent ou sa valeur équivalente",
+                      ar: '612.36 غرامًا من الفضة أو قيمتها المكافئة',
                     })}
                   </p>
                 </div>
@@ -603,6 +620,7 @@ const ZakatCalculator: React.FC = () => {
                 {tr({
                   en: '"Take from their wealth a charity to purify them and cleanse them thereby."',
                   fr: '« Prélève de leurs biens une aumône par laquelle tu les purifies et les bénis. »',
+                  ar: '«خذ من أموالهم صدقة تطهّرهم وتزكّيهم بها.»',
                 })}
               </p>
 
@@ -611,6 +629,7 @@ const ZakatCalculator: React.FC = () => {
                 {tr({
                   en: "(Surah At-Tawbah 9:103)",
                   fr: "(Sourate At-Tawba 9:103)",
+                  ar: '(سورة التوبة 9:103)',
                 })}
               </p>
             </div>
@@ -620,13 +639,14 @@ const ZakatCalculator: React.FC = () => {
               <div className="flex items-center gap-2">
                 <Info className="w-4 h-4 text-primary flex-shrink-0" />
                 <p className="text-xs font-semibold text-primary uppercase tracking-wide">
-                  {tr({ en: "Nisab Note", fr: "Note sur le Nisab" })}
+                  {tr({ en: "Nisab Note", fr: "Note sur le Nisab", ar: 'ملاحظة حول النصاب' })}
                 </p>
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed">
                 {tr({
                   en: "The default Nisab shown is an approximate silver-based estimate for your selected currency. Nisab fluctuates daily with gold and silver prices  always verify with a trusted source before paying Zakat.",
                   fr: "Le Nisab par défaut affiché est une estimation approximative basée sur l'argent pour la devise choisie. Il fluctue quotidiennement avec les cours de l'or et de l'argent  vérifiez toujours auprès d'une source fiable avant de payer la Zakât.",
+                  ar: 'النصاب الافتراضي المعروض تقدير تقريبي قائم على الفضة لعملتك المختارة. يتقلب النصاب يوميًا مع أسعار الذهب والفضة — تحقّق دائمًا من مصدر موثوق قبل دفع الزكاة.',
                 })}
               </p>
             </div>

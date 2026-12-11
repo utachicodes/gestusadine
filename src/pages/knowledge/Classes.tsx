@@ -8,9 +8,9 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { QuizWidget } from '@/components/knowledge/QuizWidget';
 
 const LEVEL_LABELS: Record<string, Loc> = {
-    Beginner: { en: 'Beginner', fr: 'Débutant' },
-    Intermediate: { en: 'Intermediate', fr: 'Intermédiaire' },
-    Advanced: { en: 'Advanced', fr: 'Avancé' },
+    Beginner: { en: 'Beginner', fr: 'Débutant', ar: 'مبتدئ' },
+    Intermediate: { en: 'Intermediate', fr: 'Intermédiaire', ar: 'متوسط' },
+    Advanced: { en: 'Advanced', fr: 'Avancé', ar: 'متقدم' },
 };
 
 const Classes = () => {
@@ -22,11 +22,12 @@ const Classes = () => {
         <div className="flex-1">
             <section className="container py-10 md:py-16 space-y-8">
                 <PageHeader
-                    eyebrow={tr({ en: 'Structured Learning', fr: 'Apprentissage structuré' })}
-                    title={tr({ en: 'Classes', fr: 'Cours' })}
+                    eyebrow={tr({ en: 'Structured Learning', fr: 'Apprentissage structuré', ar: 'التعلّم المنظم' })}
+                    title={tr({ en: 'Classes', fr: 'Cours', ar: 'الدروس' })}
                     subtitle={tr({
                         en: 'Structured courses designed to take you from a student of knowledge (Talib) to higher levels of understanding. Complete quizzes and assignments to earn Ilm Points.',
                         fr: 'Des parcours structurés pour vous mener de l’étudiant en quête de savoir (Talib) vers des niveaux de compréhension plus élevés. Terminez les quiz et les exercices pour gagner des points de savoir.',
+                        ar: 'دورات منظمة مصممة لنقلك من طالب علم إلى مستويات أعلى من الفهم. أكمل الاختبارات والواجبات لكسب نقاط العلم.',
                     })}
                 />
 
@@ -41,7 +42,7 @@ const Classes = () => {
                                 : 'bg-secondary/10 text-muted-foreground hover:bg-secondary/20'
                                 }`}
                         >
-                            {cat === 'All' ? tr({ en: 'All', fr: 'Tous' }) : cat}
+                            {cat === 'All' ? tr({ en: 'All', fr: 'Tous', ar: 'الكل' }) : cat}
                         </button>
                     ))}
                 </div>
@@ -64,18 +65,18 @@ const Classes = () => {
                           </div>
                           <h3 className="text-xl font-bold mb-2 text-foreground group-hover:text-islamic-gold-600 transition-colors duration-300">{item.title}</h3>
                           <div className="flex items-center gap-4 text-xs font-medium text-muted-foreground mb-6">
-                            <span className="flex items-center gap-1.5 p-1 px-2 rounded-md bg-secondary/50"><GraduationCap className="w-3.5 h-3.5" />{tr(LEVEL_LABELS[item.level] ?? { en: item.level, fr: item.level })}</span>
-                            <span className="flex items-center gap-1.5 p-1 px-2 rounded-md bg-secondary/50"><Book className="w-3.5 h-3.5" />{item.lessons} {tr({ en: 'Lessons', fr: 'leçons' })}</span>
+                            <span className="flex items-center gap-1.5 p-1 px-2 rounded-md bg-secondary/50"><GraduationCap className="w-3.5 h-3.5" />{tr(LEVEL_LABELS[item.level] ?? { en: item.level, fr: item.level, ar: item.level })}</span>
+                            <span className="flex items-center gap-1.5 p-1 px-2 rounded-md bg-secondary/50"><Book className="w-3.5 h-3.5" />{item.lessons} {tr({ en: 'Lessons', fr: 'leçons', ar: 'دروس' })}</span>
                           </div>
                           <p className="text-sm text-muted-foreground mt-auto leading-relaxed">
                             {item.locked
-                              ? tr({ en: 'Reach a higher rank to unlock this wisdom.', fr: 'Atteignez un rang supérieur pour débloquer ce savoir.' })
-                              : tr({ en: 'Begin this journey to increase your knowledge.', fr: 'Commencez ce parcours pour accroître votre savoir.' })}
+                              ? tr({ en: 'Reach a higher rank to unlock this wisdom.', fr: 'Atteignez un rang supérieur pour débloquer ce savoir.', ar: 'ارتقِ إلى رتبة أعلى لفتح هذا العلم.' })
+                              : tr({ en: 'Begin this journey to increase your knowledge.', fr: 'Commencez ce parcours pour accroître votre savoir.', ar: 'ابدأ هذه الرحلة لزيادة علمك.' })}
                           </p>
                         </div>
                         <div className="p-4 border-t border-border/50 bg-gradient-to-b from-transparent to-muted/20 backdrop-blur-sm">
-                          <button onClick={() => toast(tr({ en: `"${item.title}" course content is coming soon, inshā'Allāh.`, fr: `« ${item.title} » : le contenu du cours arrive bientôt, inshā'Allāh.` }))} className={`w-full py-3 rounded-full font-semibold text-sm transition-all duration-300 ${item.locked ? "bg-slate-100 text-slate-400 cursor-not-allowed border border-slate-200" : "btn-islamic text-white shadow-lg hover:shadow-islamic-gold/25"}`} disabled={item.locked}>
-                            {item.locked ? tr({ en: 'Currently Locked', fr: 'Verrouillé' }) : tr({ en: 'Start Learning', fr: 'Commencer' })}
+                          <button onClick={() => toast(tr({ en: `"${item.title}" course content is coming soon, inshā'Allāh.`, fr: `« ${item.title} » : le contenu du cours arrive bientôt, inshā'Allāh.`, ar: `سيأتي محتوى دورة "${item.title}" قريبًا، إن شاء الله.` }))} className={`w-full py-3 rounded-full font-semibold text-sm transition-all duration-300 ${item.locked ? "bg-slate-100 text-slate-400 cursor-not-allowed border border-slate-200" : "btn-islamic text-white shadow-lg hover:shadow-islamic-gold/25"}`} disabled={item.locked}>
+                            {item.locked ? tr({ en: 'Currently Locked', fr: 'Verrouillé', ar: 'مقفل حاليًا' }) : tr({ en: 'Start Learning', fr: 'Commencer', ar: 'ابدأ التعلم' })}
                           </button>
                         </div>
                       </div>

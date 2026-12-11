@@ -69,14 +69,14 @@ export default function Journal() {
   }, [todayEntries, tab, isDirty]);
 
   const handleSave = async () => {
-    if (!editorContent.trim()) { toast.error(tr({ en: 'Write something first.', fr: 'Écrivez quelque chose d\'abord.' })); return; }
+    if (!editorContent.trim()) { toast.error(tr({ en: 'Write something first.', fr: 'Écrivez quelque chose d\'abord.', ar: 'اكتب شيئًا أولًا.' })); return; }
     try {
       if (editingId) {
         await updateEntry({ id: editingId, title: editorTitle || undefined, content: editorContent, mood: editorMood, tags: editorTags });
       } else {
         await createEntry({ title: editorTitle || undefined, content: editorContent, mood: editorMood, tags: editorTags, template: editorTemplate === 'free' ? undefined : editorTemplate });
       }
-      toast.success(tr({ en: 'Entry saved.', fr: 'Entrée enregistrée.' }));
+      toast.success(tr({ en: 'Entry saved.', fr: 'Entrée enregistrée.', ar: 'تم حفظ الإدخال.' }));
       // Reset editor for a new entry
       setEditorTitle('');
       setEditorContent('');
@@ -86,17 +86,17 @@ export default function Journal() {
       setEditingId(null);
       setIsDirty(false);
     } catch {
-      toast.error(tr({ en: 'Could not save.', fr: 'Impossible d\'enregistrer.' }));
+      toast.error(tr({ en: 'Could not save.', fr: 'Impossible d\'enregistrer.', ar: 'تعذّر الحفظ.' }));
     }
   };
 
   const handleDelete = async (id: Id<'journalEntries'>) => {
     try {
       await deleteEntry({ id });
-      toast.success(tr({ en: 'Entry deleted.', fr: 'Entrée supprimée.' }));
+      toast.success(tr({ en: 'Entry deleted.', fr: 'Entrée supprimée.', ar: 'تم حذف الإدخال.' }));
       if (editingId === id) { setEditorTitle(''); setEditorContent(''); setEditorMood(undefined); setEditorTags([]); setEditingId(null); setIsDirty(false); }
     } catch {
-      toast.error(tr({ en: 'Could not delete.', fr: 'Impossible de supprimer.' }));
+      toast.error(tr({ en: 'Could not delete.', fr: 'Impossible de supprimer.', ar: 'تعذّر الحذف.' }));
     }
   };
 
@@ -119,11 +119,12 @@ export default function Journal() {
     <div className="flex-1">
     <section className="container py-8 md:py-10 space-y-6">
       <PageHeader
-        eyebrow={tr({ en: 'Wellness', fr: 'Bien-être' })}
-        title={tr({ en: 'Journal', fr: 'Journal' })}
+        eyebrow={tr({ en: 'Wellness', fr: 'Bien-être', ar: 'العافية' })}
+        title={tr({ en: 'Journal', fr: 'Journal', ar: 'اليوميات' })}
         subtitle={tr({
           en: 'Reflect, record, and track your inner journey every day.',
           fr: 'Réfléchissez, notez et suivez votre cheminement intérieur chaque jour.',
+          ar: 'تأمّل وسجّل وتتبّع رحلتك الداخلية كل يوم.',
         })}
       />
 
@@ -140,7 +141,7 @@ export default function Journal() {
             }`}
           >
             <t.icon className="w-3.5 h-3.5" />
-            <span>{tr({ en: t.en, fr: t.fr })}</span>
+            <span>{tr({ en: t.en, fr: t.fr, ar: t.ar })}</span>
           </button>
         ))}
       </div>

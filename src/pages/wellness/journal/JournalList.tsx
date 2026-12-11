@@ -8,7 +8,7 @@ interface JournalListProps {
   filteredEntries: any[];
   searchQuery: string;
   setSearchQuery: (v: string) => void;
-  tr: (obj: { en: string; fr: string }) => string;
+  tr: (obj: { en: string; fr: string; ar?: string }) => string;
   getMoodDef: (key?: string | null) => MoodDef | undefined;
   handleDelete: (id: Id<'journalEntries'>) => Promise<void>;
   setEditorTitle: (v: string) => void;
@@ -46,7 +46,7 @@ export function JournalList({
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder={tr({ en: 'Search entries…', fr: 'Rechercher des entrées…' })}
+          placeholder={tr({ en: 'Search entries…', fr: 'Rechercher des entrées…', ar: 'ابحث في الإدخالات…' })}
           className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all placeholder:text-muted-foreground/50"
         />
       </div>
@@ -56,8 +56,8 @@ export function JournalList({
           <BookOpen className="w-8 h-8 text-muted-foreground mx-auto mb-3" />
           <p className="text-sm text-muted-foreground">
             {searchQuery
-              ? tr({ en: 'No entries match your search.', fr: 'Aucune entrée ne correspond.' })
-              : tr({ en: 'No entries yet. Start writing today!', fr: "Pas encore d'entrées. Commencez aujourd'hui !" })}
+              ? tr({ en: 'No entries match your search.', fr: 'Aucune entrée ne correspond.', ar: 'لا توجد إدخالات مطابقة لبحثك.' })
+              : tr({ en: 'No entries yet. Start writing today!', fr: "Pas encore d'entrées. Commencez aujourd'hui !", ar: 'لا توجد إدخالات بعد. ابدأ الكتابة اليوم!' })}
           </p>
         </div>
       ) : (
@@ -76,7 +76,7 @@ export function JournalList({
                       {MoodIcon && <MoodIcon className="w-3.5 h-3.5 text-muted-foreground" />}
                       {isToday(new Date(entry.entryDate)) && (
                         <span className="text-xs font-medium text-primary px-2 py-0.5 rounded-full bg-primary/10">
-                          {tr({ en: 'Today', fr: "Aujourd'hui" })}
+                          {tr({ en: 'Today', fr: "Aujourd'hui", ar: 'اليوم' })}
                         </span>
                       )}
                     </div>

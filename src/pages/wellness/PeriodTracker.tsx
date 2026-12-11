@@ -108,18 +108,18 @@ export default function PeriodTracker() {
         notes: logNotes || undefined,
         temperature: logTemp ? parseFloat(logTemp) : undefined,
       });
-      toast.success(tr({ en: 'Day logged.', fr: 'Journée enregistrée.' }));
+      toast.success(tr({ en: 'Day logged.', fr: 'Journée enregistrée.', ar: 'تم تسجيل اليوم.' }));
     } catch {
-      toast.error(tr({ en: 'Could not save log.', fr: "Impossible d'enregistrer." }));
+      toast.error(tr({ en: 'Could not save log.', fr: "Impossible d'enregistrer.", ar: 'تعذّر حفظ التسجيل.' }));
     }
   };
 
   const handleStartCycle = async () => {
     try {
       await startCycle({});
-      toast.success(tr({ en: 'Cycle started.', fr: 'Cycle démarré.' }));
+      toast.success(tr({ en: 'Cycle started.', fr: 'Cycle démarré.', ar: 'بدأت الدورة.' }));
     } catch {
-      toast.error(tr({ en: 'Could not start cycle.', fr: 'Impossible de démarrer le cycle.' }));
+      toast.error(tr({ en: 'Could not start cycle.', fr: 'Impossible de démarrer le cycle.', ar: 'تعذّر بدء الدورة.' }));
     }
   };
 
@@ -127,9 +127,9 @@ export default function PeriodTracker() {
     if (!activeCycle) return;
     try {
       await endCycle({ cycleId: activeCycle._id });
-      toast.success(tr({ en: 'Cycle ended.', fr: 'Cycle terminé.' }));
+      toast.success(tr({ en: 'Cycle ended.', fr: 'Cycle terminé.', ar: 'انتهت الدورة.' }));
     } catch {
-      toast.error(tr({ en: 'Could not end cycle.', fr: 'Impossible de terminer le cycle.' }));
+      toast.error(tr({ en: 'Could not end cycle.', fr: 'Impossible de terminer le cycle.', ar: 'تعذّر إنهاء الدورة.' }));
     }
   };
 
@@ -141,9 +141,9 @@ export default function PeriodTracker() {
         notifications: settingNotifs,
         reminderDays: settingReminderDays,
       });
-      toast.success(tr({ en: 'Settings saved.', fr: 'Paramètres enregistrés.' }));
+      toast.success(tr({ en: 'Settings saved.', fr: 'Paramètres enregistrés.', ar: 'تم حفظ الإعدادات.' }));
     } catch {
-      toast.error(tr({ en: 'Could not save settings.', fr: "Impossible d'enregistrer." }));
+      toast.error(tr({ en: 'Could not save settings.', fr: "Impossible d'enregistrer.", ar: 'تعذّر حفظ الإعدادات.' }));
     }
   };
 
@@ -209,11 +209,12 @@ export default function PeriodTracker() {
     <div className="flex-1">
     <section className="container py-8 md:py-10 space-y-6">
       <PageHeader
-        eyebrow={tr({ en: 'Wellness', fr: 'Bien-être' })}
-        title={tr({ en: 'Cycle Tracker', fr: 'Suivi du cycle' })}
+        eyebrow={tr({ en: 'Wellness', fr: 'Bien-être', ar: 'العافية' })}
+        title={tr({ en: 'Cycle Tracker', fr: 'Suivi du cycle', ar: 'متتبع الدورة' })}
         subtitle={tr({
           en: 'Track your menstrual cycle, symptoms, and wellbeing.',
           fr: 'Suivez votre cycle menstruel, vos symptômes et votre bien-être.',
+          ar: 'تتبّعي دورتك الشهرية وأعراضك ورفاهيتك.',
         })}
       />
 
@@ -230,7 +231,7 @@ export default function PeriodTracker() {
             }`}
           >
             {t.icon}
-            <span>{tr({ en: t.en, fr: t.fr })}</span>
+            <span>{tr({ en: t.en, fr: t.fr, ar: t.ar })}</span>
           </button>
         ))}
       </div>

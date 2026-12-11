@@ -28,11 +28,11 @@ const TYPE_ICONS: Record<string, LucideIcon> = {
 };
 
 const TYPE_TABS = [
-  { key: 'all', en: 'All', fr: 'Tout' },
-  { key: 'morning', en: 'Morning', fr: 'Matin' },
-  { key: 'evening', en: 'Evening', fr: 'Soir' },
-  { key: 'sleep', en: 'Sleep', fr: 'Sommeil' },
-  { key: 'generic', en: 'Other', fr: 'Autre' },
+  { key: 'all', en: 'All', fr: 'Tout', ar: 'الكل' },
+  { key: 'morning', en: 'Morning', fr: 'Matin', ar: 'الصباح' },
+  { key: 'evening', en: 'Evening', fr: 'Soir', ar: 'المساء' },
+  { key: 'sleep', en: 'Sleep', fr: 'Sommeil', ar: 'النوم' },
+  { key: 'generic', en: 'Other', fr: 'Autre', ar: 'أخرى' },
 ];
 
 export default function Azkar() {
@@ -87,15 +87,16 @@ export default function Azkar() {
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            {language === 'fr' ? 'Retour aux adhkar' : 'Back to adhkar'}
+            {language === 'fr' ? 'Retour aux adhkar' : language === 'ar' ? 'عودة إلى الأذكار' : 'Back to adhkar'}
           </button>
 
           <PageHeader
-            eyebrow={tr({ en: 'Daily Remembrance', fr: 'Rappel quotidien' })}
-            title={selectedCategory ? tr(selectedCategory.name) : tr({ en: 'Adhkar', fr: 'Adhkar' })}
+            eyebrow={tr({ en: 'Daily Remembrance', fr: 'Rappel quotidien', ar: 'الذكر اليومي' })}
+            title={selectedCategory ? tr(selectedCategory.name) : tr({ en: 'Adhkar', fr: 'Adhkar', ar: 'الأذكار' })}
             subtitle={tr({
               en: 'Tap to count each dhikr.',
               fr: 'Appuyez pour compter chaque dhikr.',
+              ar: 'انقر لعدّ كل ذكر.',
             })}
           />
 
@@ -109,7 +110,7 @@ export default function Azkar() {
                 <div>
                   <p className="text-xl font-bold text-foreground">{stats.totalCompleted}</p>
                   <p className="text-xs text-muted-foreground">
-                    {language === 'fr' ? "Complétés aujourd'hui" : 'Completed today'}
+                    {language === 'fr' ? "Complétés aujourd'hui" : language === 'ar' ? 'مكتملة اليوم' : 'Completed today'}
                   </p>
                 </div>
               </div>
@@ -120,7 +121,7 @@ export default function Azkar() {
                 <div>
                   <p className="text-xl font-bold text-foreground">{stats.categoriesCompleted}</p>
                   <p className="text-xs text-muted-foreground">
-                    {language === 'fr' ? 'Catégories terminées' : 'Categories finished'}
+                    {language === 'fr' ? 'Catégories terminées' : language === 'ar' ? 'فئات مكتملة' : 'Categories finished'}
                   </p>
                 </div>
               </div>
@@ -196,7 +197,7 @@ export default function Azkar() {
                           type="button"
                           onClick={() => handleReset(item._id)}
                           className="flex items-center justify-center w-8 h-8 rounded-lg hover:bg-secondary transition-colors"
-                          aria-label={language === 'fr' ? 'Réinitialiser' : 'Reset'}
+                          aria-label={language === 'fr' ? 'Réinitialiser' : language === 'ar' ? 'إعادة تعيين' : 'Reset'}
                         >
                           <RotateCcw className="w-3.5 h-3.5 text-muted-foreground" />
                         </button>
@@ -212,8 +213,8 @@ export default function Azkar() {
                         }`}
                         aria-label={
                           completed
-                            ? language === 'fr' ? 'Terminé' : 'Completed'
-                            : language === 'fr' ? 'Compter' : 'Count'
+                            ? language === 'fr' ? 'Terminé' : language === 'ar' ? 'مكتمل' : 'Completed'
+                            : language === 'fr' ? 'Compter' : language === 'ar' ? 'عدّ' : 'Count'
                         }
                       >
                         {completed ? (
@@ -237,7 +238,9 @@ export default function Azkar() {
               <p className="text-muted-foreground">
                 {language === 'fr'
                   ? 'Aucun dhikr dans cette catégorie.'
-                  : 'No dhikr in this category.'}
+                  : language === 'ar'
+                    ? 'لا يوجد ذكر في هذه الفئة.'
+                    : 'No dhikr in this category.'}
               </p>
             </div>
           )}
@@ -252,11 +255,12 @@ export default function Azkar() {
     <div className="flex-1">
       <section className="container py-10 md:py-16 space-y-8">
         <PageHeader
-          eyebrow={tr({ en: 'Daily Practice', fr: 'Pratique quotidienne' })}
-          title={tr({ en: 'Adhkar', fr: 'Adhkar' })}
+          eyebrow={tr({ en: 'Daily Practice', fr: 'Pratique quotidienne', ar: 'الممارسة اليومية' })}
+          title={tr({ en: 'Adhkar', fr: 'Adhkar', ar: 'الأذكار' })}
           subtitle={tr({
             en: 'Daily remembrance to protect your faith and bring peace.',
             fr: 'Souvenirs quotidiens pour protéger votre foi et apporter la paix.',
+            ar: 'أذكار يومية لحماية إيمانك وجلب الطمأنينة.',
           })}
         />
 
@@ -269,7 +273,7 @@ export default function Azkar() {
             <div>
               <p className="text-lg font-bold text-foreground">{stats.totalCompleted}</p>
               <p className="text-xs text-muted-foreground">
-                {language === 'fr' ? "Dhikr complétés aujourd'hui" : 'Dhikr completed today'}
+                {language === 'fr' ? "Dhikr complétés aujourd'hui" : language === 'ar' ? 'أذكار مُنجزة اليوم' : 'Dhikr completed today'}
               </p>
             </div>
           </div>
@@ -336,7 +340,9 @@ export default function Azkar() {
             <p className="text-muted-foreground">
               {language === 'fr'
                 ? 'Aucune catégorie trouvée.'
-                : 'No categories found.'}
+                : language === 'ar'
+                  ? 'لم يتم العثور على فئات.'
+                  : 'No categories found.'}
             </p>
           </div>
         )}

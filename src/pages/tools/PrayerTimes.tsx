@@ -9,6 +9,7 @@ import {
   DEFAULT_LNG,
   DEFAULT_LOCATION_EN,
   DEFAULT_LOCATION_FR,
+  DEFAULT_LOCATION_AR,
   LS_METHOD_KEY,
   LS_SCHOOL_KEY,
   LS_COORDS_KEY,
@@ -97,7 +98,7 @@ const PrayerTimes: React.FC = () => {
           localStorage.setItem(LS_COORDS_KEY, JSON.stringify({ lat: pos.coords.latitude, lng: pos.coords.longitude }));
         } catch { /* private mode */ }
         setLocationLabel(
-          tr({ en: "Your location", fr: "Votre position" })
+          tr({ en: "Your location", fr: "Votre position", ar: 'موقعك' })
         );
       },
       () => {
@@ -139,6 +140,7 @@ const PrayerTimes: React.FC = () => {
           tr({
             en: "Could not load prayer times. Please check your connection and try again.",
             fr: "Impossible de charger les heures de prière. Vérifiez votre connexion et réessayez.",
+            ar: 'تعذّر تحميل أوقات الصلاة. يرجى التحقق من اتصالك والمحاولة مرة أخرى.',
           })
         );
       } finally {
@@ -204,13 +206,13 @@ const PrayerTimes: React.FC = () => {
 
   // Prayer name translations
   const prayerNameMap: Record<string, Loc> = {
-    Fajr: { en: "Fajr", fr: "Fajr" },
-    Sunrise: { en: "Sunrise", fr: "Lever du soleil" },
-    Dhuhr: { en: "Dhuhr", fr: "Dhuhr" },
-    Asr: { en: "Asr", fr: "Asr" },
-    Sunset: { en: "Sunset", fr: "Coucher du soleil" },
-    Maghrib: { en: "Maghrib", fr: "Maghrib" },
-    Isha: { en: "Isha", fr: "Isha" },
+    Fajr: { en: "Fajr", fr: "Fajr", ar: 'الفجر' },
+    Sunrise: { en: "Sunrise", fr: "Lever du soleil", ar: 'شروق الشمس' },
+    Dhuhr: { en: "Dhuhr", fr: "Dhuhr", ar: 'الظهر' },
+    Asr: { en: "Asr", fr: "Asr", ar: 'العصر' },
+    Sunset: { en: "Sunset", fr: "Coucher du soleil", ar: 'غروب الشمس' },
+    Maghrib: { en: "Maghrib", fr: "Maghrib", ar: 'المغرب' },
+    Isha: { en: "Isha", fr: "Isha", ar: 'العشاء' },
   };
 
   // ---------------------------------------------------------------------------
@@ -219,7 +221,7 @@ const PrayerTimes: React.FC = () => {
 
   const effectiveLabel =
     locationLabel ||
-    tr({ en: DEFAULT_LOCATION_EN, fr: DEFAULT_LOCATION_FR });
+    tr({ en: DEFAULT_LOCATION_EN, fr: DEFAULT_LOCATION_FR, ar: DEFAULT_LOCATION_AR });
 
   // ---------------------------------------------------------------------------
   // Nafl timings (computed from prayer times)
@@ -278,7 +280,7 @@ const PrayerTimes: React.FC = () => {
               </p>
               {!isFard && (
                 <p className="text-xs text-muted-foreground">
-                  {tr({ en: "Informational", fr: "Informatif" })}
+                  {tr({ en: "Informational", fr: "Informatif", ar: 'للعلم' })}
                 </p>
               )}
             </div>
@@ -286,7 +288,7 @@ const PrayerTimes: React.FC = () => {
           <div className="flex items-center gap-2">
             {isNext && (
               <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-primary text-primary-foreground">
-                {tr({ en: "Next", fr: "Suivant" })}
+                {tr({ en: "Next", fr: "Suivant", ar: 'التالية' })}
               </span>
             )}
             <span className={`text-base font-bold tabular-nums ${isNext ? "text-primary" : "text-foreground"}`}>
@@ -307,14 +309,15 @@ const PrayerTimes: React.FC = () => {
       <section className="container py-8 md:py-10 space-y-8">
         {/* Page header */}
         <header>
-          <SectionLabel>{tr({ en: "Daily Worship", fr: "Culte quotidien" })}</SectionLabel>
+          <SectionLabel>{tr({ en: "Daily Worship", fr: "Culte quotidien", ar: 'العبادة اليومية' })}</SectionLabel>
           <h1 className="text-3xl md:text-4xl font-bold text-foreground">
-            {tr({ en: "Prayer Times", fr: "Horaires de prière" })}
+            {tr({ en: "Prayer Times", fr: "Horaires de prière", ar: 'أوقات الصلاة' })}
           </h1>
           <p className="mt-2 text-muted-foreground text-base max-w-xl">
             {tr({
               en: "Accurate daily prayer times for your location, with countdown to the next prayer.",
               fr: "Horaires de prière quotidiens précis pour votre position, avec compte à rebours.",
+              ar: 'أوقات صلاة يومية دقيقة لموقعك، مع عدّ تنازلي للصلاة القادمة.',
             })}
           </p>
         </header>
@@ -326,7 +329,7 @@ const PrayerTimes: React.FC = () => {
               <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-y-20 translate-x-20 pointer-events-none" />
               <div className="text-center md:text-left">
                 <SectionLabel>
-                  {tr({ en: "Next Prayer", fr: "Prochaine prière" })}
+                  {tr({ en: "Next Prayer", fr: "Prochaine prière", ar: 'الصلاة القادمة' })}
                 </SectionLabel>
                 <p className="text-4xl md:text-5xl font-bold text-foreground mb-1">
                   {nextPrayer
@@ -334,7 +337,7 @@ const PrayerTimes: React.FC = () => {
                     : "—"}
                 </p>
                 <p className="text-muted-foreground text-sm">
-                  {tr({ en: "at", fr: "à" })}{" "}
+                  {tr({ en: "at", fr: "à", ar: 'في' })}{" "}
                   <span className="font-semibold text-foreground">
                     {nextPrayer ? to12h(nextPrayer.hhmm) : "—"}
                   </span>
@@ -348,13 +351,13 @@ const PrayerTimes: React.FC = () => {
               {/* Countdown */}
               <div className="text-center">
                 <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-1 font-semibold">
-                  {tr({ en: "Time remaining", fr: "Temps restant" })}
+                  {tr({ en: "Time remaining", fr: "Temps restant", ar: 'الوقت المتبقي' })}
                 </p>
                 <p className="font-mono text-4xl md:text-5xl font-bold text-primary tabular-nums leading-none tracking-tight">
                   {countdownStr}
                 </p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  {tr({ en: "HH : MM : SS", fr: "HH : MM : SS" })}
+                  {tr({ en: "HH : MM : SS", fr: "HH : MM : SS", ar: 'HH : MM : SS' })}
                 </p>
               </div>
             </div>
@@ -370,7 +373,7 @@ const PrayerTimes: React.FC = () => {
             {/* Location */}
             <div className="flex-1 min-w-[180px]">
               <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground mb-1 font-semibold">
-                {tr({ en: "Location", fr: "Localisation" })}
+                {tr({ en: "Location", fr: "Localisation", ar: 'الموقع' })}
               </p>
               <div className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-primary flex-shrink-0" />
@@ -381,10 +384,10 @@ const PrayerTimes: React.FC = () => {
                   type="button"
                   onClick={tryGeolocation}
                   className="btn-islamic-outlined text-xs py-1 px-3 flex items-center gap-1"
-                  title={tr({ en: "Use my location", fr: "Utiliser ma position" })}
+                  title={tr({ en: "Use my location", fr: "Utiliser ma position", ar: 'استخدام موقعي' })}
                 >
                   <MapPin className="w-3 h-3" />
-                  {tr({ en: "Use my location", fr: "Ma position" })}
+                  {tr({ en: "Use my location", fr: "Ma position", ar: 'استخدام موقعي' })}
                 </button>
               </div>
             </div>
@@ -395,7 +398,7 @@ const PrayerTimes: React.FC = () => {
                 htmlFor="school-select"
                 className="text-xs uppercase tracking-[0.16em] text-muted-foreground mb-1 font-semibold block"
               >
-                {tr({ en: "Madhab / School", fr: "Madhab / ├ëcole" })}
+                {tr({ en: "Madhab / School", fr: "Madhab / ├ëcole", ar: 'المذهب / المدرسة الفقهية' })}
               </label>
               <select
                 id="school-select"
@@ -417,7 +420,7 @@ const PrayerTimes: React.FC = () => {
                 htmlFor="method-select"
                 className="text-xs uppercase tracking-[0.16em] text-muted-foreground mb-1 font-semibold block"
               >
-                {tr({ en: "Calculation Method", fr: "Méthode de calcul" })}
+                {tr({ en: "Calculation Method", fr: "Méthode de calcul", ar: 'طريقة الحساب' })}
               </label>
               <select
                 id="method-select"
@@ -440,7 +443,7 @@ const PrayerTimes: React.FC = () => {
           <div className="islamic-card p-10 flex flex-col items-center justify-center gap-3 text-muted-foreground">
             <Loader2 className="w-8 h-8 animate-spin text-primary" />
             <p className="text-sm">
-              {tr({ en: "Fetching prayer timesΓÇª", fr: "Chargement des horairesΓÇª" })}
+              {tr({ en: "Fetching prayer timesΓÇª", fr: "Chargement des horairesΓÇª", ar: 'جارٍ جلب أوقات الصلاة…' })}
             </p>
           </div>
         )}
@@ -463,7 +466,7 @@ const PrayerTimes: React.FC = () => {
               className="btn-islamic gap-2"
             >
               <RefreshCw className="w-4 h-4" />
-              {tr({ en: "Retry", fr: "Réessayer" })}
+              {tr({ en: "Retry", fr: "Réessayer", ar: 'إعادة المحاولة' })}
             </button>
           </div>
         )}
@@ -479,10 +482,10 @@ const PrayerTimes: React.FC = () => {
                   <IconChip icon={<Clock className="w-4 h-4" />} />
                   <div>
                     <SectionLabel>
-                      {tr({ en: "Obligatory Prayers", fr: "Prières obligatoires" })}
+                      {tr({ en: "Obligatory Prayers", fr: "Prières obligatoires", ar: 'الصلوات المفروضة' })}
                     </SectionLabel>
                     <h2 className="text-lg font-bold text-foreground -mt-1">
-                      {tr({ en: "Fardh Prayer Times", fr: "Horaires Fardh" })}
+                      {tr({ en: "Fardh Prayer Times", fr: "Horaires Fardh", ar: 'أوقات الصلاة المفروضة' })}
                     </h2>
                   </div>
                 </div>
@@ -495,10 +498,10 @@ const PrayerTimes: React.FC = () => {
                   <IconChip icon={<Moon className="w-4 h-4" />} />
                   <div>
                     <SectionLabel>
-                      {tr({ en: "Fasting & Optional Prayers", fr: "Jeûne & prières surérogatoires" })}
+                      {tr({ en: "Fasting & Optional Prayers", fr: "Jeûne & prières surérogatoires", ar: 'الصيام والصلاة النافلة' })}
                     </SectionLabel>
                     <h2 className="text-lg font-bold text-foreground -mt-1">
-                      {tr({ en: "Suhur, Iftar & Nafl", fr: "Suhur, Iftar & Nafl" })}
+                      {tr({ en: "Suhur, Iftar & Nafl", fr: "Suhur, Iftar & Nafl", ar: 'السحور والإفطار والنافلة' })}
                     </h2>
                   </div>
                 </div>
@@ -507,35 +510,36 @@ const PrayerTimes: React.FC = () => {
                   {/* Suhur */}
                   <NaflRow
                     icon={<Moon className="w-4 h-4" />}
-                    title={tr({ en: "Suhur", fr: "Suhur" })}
-                    subtitle={tr({ en: "End of eating for fasting", fr: "Fin du repas avant le jeûne" })}
+                    title={tr({ en: "Suhur", fr: "Suhur", ar: 'السحور' })}
+                    subtitle={tr({ en: "End of eating for fasting", fr: "Fin du repas avant le jeûne", ar: 'نهاية الأكل قبل الصيام' })}
                     time={tr({
                       en: `Until ${to12h(timings.Fajr)}`,
                       fr: `Jusqu'à ${to12h(timings.Fajr)}`,
+                      ar: `حتى ${to12h(timings.Fajr)}`,
                     })}
                   />
 
                   {/* Imsak */}
                   <NaflRow
                     icon={<Clock className="w-4 h-4" />}
-                    title={tr({ en: "Imsak", fr: "Imsak" })}
-                    subtitle={tr({ en: "Precautionary end of suhoor", fr: "Fin préventive du suhoor" })}
+                    title={tr({ en: "Imsak", fr: "Imsak", ar: 'الإمساك' })}
+                    subtitle={tr({ en: "Precautionary end of suhoor", fr: "Fin préventive du suhoor", ar: 'نهاية احترازية للسحور' })}
                     time={to12h(timings.Imsak)}
                   />
 
                   {/* Iftar */}
                   <NaflRow
                     icon={<Sunset className="w-4 h-4" />}
-                    title={tr({ en: "Iftar", fr: "Iftar" })}
-                    subtitle={tr({ en: "Break your fast", fr: "Rompez votre jeûne" })}
+                    title={tr({ en: "Iftar", fr: "Iftar", ar: 'الإفطار' })}
+                    subtitle={tr({ en: "Break your fast", fr: "Rompez votre jeûne", ar: 'حان وقت إفطارك' })}
                     time={to12h(timings.Maghrib)}
                   />
 
                   {/* Tahajjud */}
                   <NaflRow
                     icon={<Moon className="w-4 h-4" />}
-                    title={tr({ en: "Tahajjud", fr: "Tahajjud" })}
-                    subtitle={tr({ en: "Last third of night — most blessed", fr: "Dernier tiers de la nuit — le plus béni" })}
+                    title={tr({ en: "Tahajjud", fr: "Tahajjud", ar: 'التهجد' })}
+                    subtitle={tr({ en: "Last third of night — most blessed", fr: "Dernier tiers de la nuit — le plus béni", ar: 'الثلث الأخير من الليل — الأكثر بركة' })}
                     time={`${to12h(timings.Lastthird)} – ${to12h(timings.Fajr)}`}
                   />
 
@@ -543,8 +547,8 @@ const PrayerTimes: React.FC = () => {
                   {naflTimings && (
                     <NaflRow
                       icon={<Sunrise className="w-4 h-4" />}
-                      title={tr({ en: "Ishraq", fr: "Ishraq" })}
-                      subtitle={tr({ en: "15–20 min after sunrise", fr: "15–20 min après le lever du soleil" })}
+                      title={tr({ en: "Ishraq", fr: "Ishraq", ar: 'الإشراق' })}
+                      subtitle={tr({ en: "15–20 min after sunrise", fr: "15–20 min après le lever du soleil", ar: 'بعد 15–20 دقيقة من شروق الشمس' })}
                       time={to12h(naflTimings.ishraq)}
                     />
                   )}
@@ -553,8 +557,8 @@ const PrayerTimes: React.FC = () => {
                   {naflTimings && (
                     <NaflRow
                       icon={<Sunrise className="w-4 h-4" />}
-                      title={tr({ en: "Chasht (Duha)", fr: "Chasht (Duha)" })}
-                      subtitle={tr({ en: "Mid-morning prayer", fr: "Prière du milieu de matinée" })}
+                      title={tr({ en: "Chasht (Duha)", fr: "Chasht (Duha)", ar: 'صلاة الضحى' })}
+                      subtitle={tr({ en: "Mid-morning prayer", fr: "Prière du milieu de matinée", ar: 'صلاة منتصف الصباح' })}
                       time={to12h(naflTimings.chasht)}
                     />
                   )}
@@ -563,8 +567,8 @@ const PrayerTimes: React.FC = () => {
                   {naflTimings && (
                     <NaflRow
                       icon={<Clock className="w-4 h-4" />}
-                      title={tr({ en: "Zawal (Forbidden)", fr: "Zawal (Interdit)" })}
-                      subtitle={tr({ en: "Avoid prayer during this time", fr: "Évitez de prier pendant cette période" })}
+                      title={tr({ en: "Zawal (Forbidden)", fr: "Zawal (Interdit)", ar: 'الزوال (ممنوع)' })}
+                      subtitle={tr({ en: "Avoid prayer during this time", fr: "Évitez de prier pendant cette période", ar: 'تجنّب الصلاة خلال هذا الوقت' })}
                       time={`${to12h(naflTimings.zawalStart)} – ${to12h(timings.Dhuhr)}`}
                       highlight="destructive"
                     />
@@ -573,8 +577,8 @@ const PrayerTimes: React.FC = () => {
                   {/* Midnight */}
                   <NaflRow
                     icon={<Moon className="w-4 h-4" />}
-                    title={tr({ en: "Islamic Midnight", fr: "Minuit islamique" })}
-                    subtitle={tr({ en: "Midpoint between Maghrib and Fajr", fr: "Mi-chemin entre Maghrib et Fajr" })}
+                    title={tr({ en: "Islamic Midnight", fr: "Minuit islamique", ar: 'منتصف الليل الشرعي' })}
+                    subtitle={tr({ en: "Midpoint between Maghrib and Fajr", fr: "Mi-chemin entre Maghrib et Fajr", ar: 'المنتصف بين المغرب والفجر' })}
                     time={to12h(timings.Midnight)}
                   />
                 </div>
@@ -583,7 +587,7 @@ const PrayerTimes: React.FC = () => {
 
             {/* Date row */}
             <p className="text-center text-xs text-muted-foreground">
-              {tr({ en: "Times for", fr: "Horaires pour" })}{" "}
+              {tr({ en: "Times for", fr: "Horaires pour", ar: 'أوقات الصلاة في' })}{" "}
               <span className="font-semibold text-foreground">{effectiveLabel}</span>
               {" · "}
               {new Date().toLocaleDateString(undefined, {

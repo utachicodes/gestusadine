@@ -24,7 +24,7 @@ interface JournalEditorProps {
   setIsDirty: (v: boolean) => void;
   todayEntries: any;
   handleSave: () => Promise<void>;
-  tr: (obj: { en: string; fr: string }) => string;
+  tr: (obj: { en: string; fr: string; ar?: string }) => string;
   getMoodDef: (key?: string | null) => MoodDef | undefined;
 }
 
@@ -69,7 +69,7 @@ export function JournalEditor({
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-              {tr({ en: 'Today\'s entries', fr: "Entrées d'aujourd'hui" })} ({todayEntries.length})
+              {tr({ en: 'Today\'s entries', fr: "Entrées d'aujourd'hui", ar: 'إدخالات اليوم' })} ({todayEntries.length})
             </p>
             <button
               onClick={() => {
@@ -83,7 +83,7 @@ export function JournalEditor({
               }}
               className="text-xs font-medium text-primary hover:text-primary/80 transition-colors"
             >
-              + {tr({ en: 'New entry', fr: 'Nouvelle entrée' })}
+              + {tr({ en: 'New entry', fr: 'Nouvelle entrée', ar: 'إدخال جديد' })}
             </button>
           </div>
           {todayEntries.map((entry: any) => (
@@ -124,7 +124,7 @@ export function JournalEditor({
       {/* Template picker */}
       <div className="islamic-card p-4 sm:p-5">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground mb-3">
-          {tr({ en: 'Template', fr: 'Modèle' })}
+          {tr({ en: 'Template', fr: 'Modèle', ar: 'القالب' })}
         </p>
         <div className="flex flex-wrap gap-2">
           {TEMPLATES.map((t) => {
@@ -140,7 +140,7 @@ export function JournalEditor({
                 }`}
               >
                 <Icon className="w-3.5 h-3.5 flex-shrink-0" />
-                {tr({ en: t.en, fr: t.fr })}
+                {tr({ en: t.en, fr: t.fr, ar: t.ar })}
               </button>
             );
           })}
@@ -153,13 +153,13 @@ export function JournalEditor({
           type="text"
           value={editorTitle}
           onChange={(e) => { setEditorTitle(e.target.value); setIsDirty(true); }}
-          placeholder={tr({ en: 'Title (optional)', fr: 'Titre (facultatif)' })}
+          placeholder={tr({ en: 'Title (optional)', fr: 'Titre (facultatif)', ar: 'العنوان (اختياري)' })}
           className="w-full px-4 py-2.5 rounded-xl border border-border bg-background text-foreground text-base focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all placeholder:text-muted-foreground/50"
         />
         <textarea
           value={editorContent}
           onChange={(e) => { setEditorContent(e.target.value); setIsDirty(true); }}
-          placeholder={tr({ en: 'Write your thoughts…', fr: 'Écrivez vos pensées…' })}
+          placeholder={tr({ en: 'Write your thoughts…', fr: 'Écrivez vos pensées…', ar: 'اكتب أفكارك…' })}
           rows={10}
           className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground text-base focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all resize-none placeholder:text-muted-foreground/50"
         />
@@ -167,7 +167,7 @@ export function JournalEditor({
         {/* Mood */}
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground mb-2">
-            {tr({ en: 'Mood', fr: 'Humeur' })}
+            {tr({ en: 'Mood', fr: 'Humeur', ar: 'المزاج' })}
           </p>
           <div className="flex flex-wrap gap-2">
             {MOODS.map((m) => {
@@ -183,7 +183,7 @@ export function JournalEditor({
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5 flex-shrink-0" />
-                  <span>{tr({ en: m.en, fr: m.fr })}</span>
+                  <span>{tr({ en: m.en, fr: m.fr, ar: m.ar })}</span>
                 </button>
               );
             })}
@@ -193,7 +193,7 @@ export function JournalEditor({
         {/* Tags */}
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground mb-2">
-            {tr({ en: 'Tags', fr: 'Étiquettes' })}
+            {tr({ en: 'Tags', fr: 'Étiquettes', ar: 'الوسوم' })}
           </p>
           <div className="flex flex-wrap gap-1.5 mb-2">
             {editorTags.map((tag) => (
@@ -211,7 +211,7 @@ export function JournalEditor({
               value={tagInput}
               onChange={(e) => setTagInput(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addTag())}
-              placeholder={tr({ en: 'Add tag…', fr: 'Ajouter une étiquette…' })}
+              placeholder={tr({ en: 'Add tag…', fr: 'Ajouter une étiquette…', ar: 'أضف وسمًا…' })}
               className="flex-1 px-3 py-2 rounded-xl border border-border bg-background text-foreground text-base focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all placeholder:text-muted-foreground/50"
             />
             <button onClick={addTag} className="px-3 py-2 rounded-xl bg-muted/40 border border-border text-muted-foreground hover:text-foreground transition-colors">
@@ -222,8 +222,8 @@ export function JournalEditor({
 
         <button onClick={handleSave} className="btn-islamic w-full sm:w-auto">
           {editingId
-            ? tr({ en: 'Update entry', fr: "Mettre à jour l'entrée" })
-            : tr({ en: 'Save entry', fr: "Enregistrer l'entrée" })}
+            ? tr({ en: 'Update entry', fr: "Mettre à jour l'entrée", ar: 'تحديث الإدخال' })
+            : tr({ en: 'Save entry', fr: "Enregistrer l'entrée", ar: 'حفظ الإدخال' })}
         </button>
       </div>
     </div>

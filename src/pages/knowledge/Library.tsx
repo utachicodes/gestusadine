@@ -63,12 +63,12 @@ export default function Library() {
     try {
       await updateBook({ id: book._id, downloads: (book.downloads || 0) + 1 });
       window.open(book.fileUrl, '_blank');
-      toast.success(tr({ en: `Downloading: ${book.title}`, fr: `Téléchargement : ${book.title}` }), {
-        description: tr({ en: `Format: ${book.format.toUpperCase()} | Size: ${book.fileSizeMb || "?"} MB`, fr: `Format : ${book.format.toUpperCase()} | Taille : ${book.fileSizeMb || "?"} Mo` })
+      toast.success(tr({ en: `Downloading: ${book.title}`, fr: `Téléchargement : ${book.title}`, ar: `جارٍ تنزيل: ${book.title}` }), {
+        description: tr({ en: `Format: ${book.format.toUpperCase()} | Size: ${book.fileSizeMb || "?"} MB`, fr: `Format : ${book.format.toUpperCase()} | Taille : ${book.fileSizeMb || "?"} Mo`, ar: `الصيغة: ${book.format.toUpperCase()} | الحجم: ${book.fileSizeMb || "?"} ميغابايت` })
       });
     } catch (error: any) {
       logger.error('Download error:', { error });
-      toast.error(tr({ en: 'Failed to download book', fr: 'Échec du téléchargement du livre' }));
+      toast.error(tr({ en: 'Failed to download book', fr: 'Échec du téléchargement du livre', ar: 'فشل تنزيل الكتاب' }));
     }
   };
 
@@ -91,8 +91,8 @@ export default function Library() {
 
         <Tabs defaultValue="books" className="space-y-10">
           <TabsList>
-            <TabsTrigger value="books">{tr({ en: 'Books', fr: 'Livres' })}</TabsTrigger>
-            <TabsTrigger value="videos">{tr({ en: 'Videos', fr: 'Vidéos' })}</TabsTrigger>
+            <TabsTrigger value="books">{tr({ en: 'Books', fr: 'Livres', ar: 'الكتب' })}</TabsTrigger>
+            <TabsTrigger value="videos">{tr({ en: 'Videos', fr: 'Vidéos', ar: 'مقاطع الفيديو' })}</TabsTrigger>
           </TabsList>
 
           <TabsContent value="books" className="space-y-10">
@@ -164,7 +164,7 @@ export default function Library() {
         </div>
 
         <div className="mb-6 text-muted-foreground font-medium">
-          {filteredBooks.length} {filteredBooks.length === 1 ? tr({ en: 'book found', fr: 'livre trouvé' }) : tr({ en: 'books found', fr: 'livres trouvés' })}
+          {filteredBooks.length} {filteredBooks.length === 1 ? tr({ en: 'book found', fr: 'livre trouvé', ar: 'كتاب تم العثور عليه' }) : tr({ en: 'books found', fr: 'livres trouvés', ar: 'كتب تم العثور عليها' })}
         </div>
 
         {!books ? (
@@ -194,7 +194,7 @@ export default function Library() {
                     {book.premium && (
                       <Badge className="absolute top-2 left-2 bg-gradient-to-r from-emerald-800 to-emerald-700 text-white border-none shadow-md">
                         <Lock className="h-3 w-3 mr-1" />
-                        {tr({ en: 'Student', fr: 'Étudiant' })}
+                        {tr({ en: 'Student', fr: 'Étudiant', ar: 'طالب' })}
                       </Badge>
                     )}
                     {book.featured && (
@@ -249,7 +249,7 @@ export default function Library() {
                       onClick={() => navigate('/pricing')}
                     >
                       <Lock className="h-4 w-4 mr-2" />
-                      {tr({ en: 'Upgrade to unlock', fr: 'Débloquer' })}
+                      {tr({ en: 'Upgrade to unlock', fr: 'Débloquer', ar: 'الترقية للفتح' })}
                     </Button>
                   ) : (
                     <Button

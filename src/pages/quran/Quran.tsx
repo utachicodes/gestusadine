@@ -154,11 +154,11 @@ export default function Quran() {
 
   const revelationLabel = (rev: 'Meccan' | 'Medinan'): string =>
     rev === 'Meccan'
-      ? tr({ en: 'Meccan', fr: 'Mecquoise' })
-      : tr({ en: 'Medinan', fr: 'Médinoise' });
+      ? tr({ en: 'Meccan', fr: 'Mecquoise', ar: 'مكية' })
+      : tr({ en: 'Medinan', fr: 'Médinoise', ar: 'مدنية' });
 
-  const header: Loc = { en: 'The Noble Quran', fr: 'Le Noble Coran' };
-  const subtitle: Loc = { en: 'Read, Understand & Reflect', fr: 'Lire, comprendre et méditer' };
+  const header: Loc = { en: 'The Noble Quran', fr: 'Le Noble Coran', ar: 'القرآن الكريم' };
+  const subtitle: Loc = { en: 'Read, Understand & Reflect', fr: 'Lire, comprendre et méditer', ar: 'اقرأ وافهم وتدبّر' };
 
   return (
     <div>
@@ -166,7 +166,7 @@ export default function Quran() {
         {/* Header */}
         <header>
           <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground mb-2">
-            {tr({ en: 'Recitation & Study', fr: 'Récitation et étude' })}
+            {tr({ en: 'Recitation & Study', fr: 'Récitation et étude', ar: 'التلاوة والدراسة' })}
           </p>
           <h1 className="text-3xl md:text-4xl font-bold text-foreground">{tr(header)}</h1>
           <p className="mt-2 text-muted-foreground max-w-xl">{tr(subtitle)}</p>
@@ -185,6 +185,7 @@ export default function Quran() {
                 placeholder={tr({
                   en: 'Search by name, number, or meaning...',
                   fr: 'Rechercher par nom, numéro ou sens...',
+                  ar: 'ابحث بالاسم أو الرقم أو المعنى...',
                 })}
                 className="pl-10"
               />
@@ -192,7 +193,7 @@ export default function Quran() {
 
             {/* Translation selector */}
             <Select value={translation} onValueChange={handleTranslationChange}>
-              <SelectTrigger aria-label={tr({ en: 'Translation', fr: 'Traduction' })}>
+              <SelectTrigger aria-label={tr({ en: 'Translation', fr: 'Traduction', ar: 'الترجمة' })}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -215,10 +216,10 @@ export default function Quran() {
               }`}
             >
               <Bookmark className="h-4 w-4" />
-              {tr({ en: 'Saved', fr: 'Enregistrés' })} ({saved.length})
+              {tr({ en: 'Saved', fr: 'Enregistrés', ar: 'المحفوظة' })} ({saved.length})
               {showSavedOnly && (
                 <span className="text-xs opacity-70">
-                  ({tr({ en: 'click to show all', fr: 'cliquer pour tout voir' })})
+                  ({tr({ en: 'click to show all', fr: 'cliquer pour tout voir', ar: 'انقر لإظهار الكل' })})
                 </span>
               )}
             </button>
@@ -229,30 +230,30 @@ export default function Quran() {
         <div className="islamic-card p-4 md:p-5">
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-sm font-semibold text-foreground">
-              {tr({ en: 'Your reading progress', fr: 'Votre progression de lecture' })}
+              {tr({ en: 'Your reading progress', fr: 'Votre progression de lecture', ar: 'تقدّمك في القراءة' })}
             </h2>
             <span className="text-[11px] text-muted-foreground">
-              {tr({ en: 'Auto-tracked as you read', fr: 'Suivi automatique pendant la lecture' })}
+              {tr({ en: 'Auto-tracked as you read', fr: 'Suivi automatique pendant la lecture', ar: 'يُتتبَّع تلقائيًا أثناء القراءة' })}
             </span>
           </div>
           <div className="grid grid-cols-3 gap-3 mb-4">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground mb-1">{tr({ en: 'Completion', fr: 'Achèvement' })}</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground mb-1">{tr({ en: 'Completion', fr: 'Achèvement', ar: 'الإنجاز' })}</p>
               <p className="text-2xl font-bold text-foreground leading-none">{readPercent}%</p>
-              <p className="text-[11px] text-muted-foreground mt-1">{tr({ en: 'of the Quran', fr: 'du Coran' })}</p>
+              <p className="text-[11px] text-muted-foreground mt-1">{tr({ en: 'of the Quran', fr: 'du Coran', ar: 'من القرآن' })}</p>
             </div>
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground mb-1">{tr({ en: 'Surahs read', fr: 'Sourates lues' })}</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground mb-1">{tr({ en: 'Surahs read', fr: 'Sourates lues', ar: 'سور مقروءة' })}</p>
               <p className="text-2xl font-bold text-foreground leading-none">
                 {progress?.completedSurahCount ?? 0}<span className="text-base text-muted-foreground">/114</span>
               </p>
             </div>
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground mb-1">{tr({ en: 'Streak', fr: 'Série' })}</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground mb-1">{tr({ en: 'Streak', fr: 'Série', ar: 'سلسلة الأيام' })}</p>
               <p className="text-2xl font-bold text-foreground leading-none inline-flex items-center gap-1">
                 <Flame className="w-5 h-5 text-primary" />{progress?.streak ?? 0}
               </p>
-              <p className="text-[11px] text-muted-foreground mt-1">{tr({ en: 'days', fr: 'jours' })}</p>
+              <p className="text-[11px] text-muted-foreground mt-1">{tr({ en: 'days', fr: 'jours', ar: 'أيام' })}</p>
             </div>
           </div>
           <div className="h-2.5 rounded-full bg-muted/50 overflow-hidden mb-4">
@@ -272,6 +273,7 @@ export default function Quran() {
               {tr({
                 en: `Continue reading — Surah ${Math.min((Math.max(...progress.completedSurahs) + 1), 114)}`,
                 fr: `Continuer la lecture — Sourate ${Math.min((Math.max(...progress.completedSurahs) + 1), 114)}`,
+                ar: `متابعة القراءة — سورة ${Math.min((Math.max(...progress.completedSurahs) + 1), 114)}`,
               })}
             </button>
           )}
@@ -281,8 +283,8 @@ export default function Quran() {
         <p className="text-sm text-muted-foreground">
           {filtered.length}{' '}
           {filtered.length === 1
-            ? tr({ en: 'surah', fr: 'sourate' })
-            : tr({ en: 'surahs', fr: 'sourates' })}
+            ? tr({ en: 'surah', fr: 'sourate', ar: 'سورة' })
+            : tr({ en: 'surahs', fr: 'sourates', ar: 'سور' })}
         </p>
 
         {/* Surah grid */}
@@ -290,7 +292,7 @@ export default function Quran() {
           <div className="text-center py-16">
             <BookOpen className="h-14 w-14 mx-auto text-muted-foreground/30 mb-4" />
             <p className="text-lg text-muted-foreground">
-              {tr({ en: 'No surah matches your search.', fr: 'Aucune sourate ne correspond à votre recherche.' })}
+              {tr({ en: 'No surah matches your search.', fr: 'Aucune sourate ne correspond à votre recherche.', ar: 'لا توجد سورة مطابقة لبحثك.' })}
             </p>
           </div>
         ) : (
@@ -330,11 +332,11 @@ export default function Quran() {
                     </div>
                   </div>
                   <div className="mt-4 pt-3 border-t border-border text-xs text-muted-foreground flex items-center justify-between">
-                    <span>{surah.verses} {tr({ en: 'verses', fr: 'versets' })} · {revelationLabel(surah.revelation)}</span>
+                    <span>{surah.verses} {tr({ en: 'verses', fr: 'versets', ar: 'آيات' })} · {revelationLabel(surah.revelation)}</span>
                     {isRead && (
                       <span className="inline-flex items-center gap-1 text-emerald-600 font-medium">
                         <CheckCircle2 className="h-3.5 w-3.5" />
-                        {tr({ en: 'Read', fr: 'Lu' })}
+                        {tr({ en: 'Read', fr: 'Lu', ar: 'تمت القراءة' })}
                       </span>
                     )}
                   </div>
