@@ -4,6 +4,7 @@ import remarkGfm from 'remark-gfm';
 import { Send, Trash2, AlertTriangle, Plus, MessageSquare, X, PanelLeftClose, PanelLeft, Flag, EyeOff, Eye } from 'lucide-react';
 import { recordCouncilAnswer } from '@/lib/valueMoments';
 import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useAuth } from '@/auth/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -60,6 +61,85 @@ function truncate(text: string, max: number): string {
   return text.length > max ? text.slice(0, max) + '...' : text;
 }
 
+// ── Citation chips (#82) ────────────────────────────────────────────────────
+// Server appends "**Sources:**\n[CITE:n] label | excerpt" and the model cites
+// inline as [CITE:n]. Parse the block out of the rendered body, turn inline
+// tokens that resolve into chips, and open a source sheet on click. Tokens
+// without a matching source are left as plain text (never fake a citation).
+interface ParsedSource { n: number; label: string; excerpt: string }
+
+// eslint-disable-next-line react-refresh/only-export-components -- exported for unit tests (#82)
+export function parseSources(content: string): { body: string; sources: Map<number, ParsedSource> } {
+  const marker = '\n---\n**Sources:**\n';
+  const idx = content.indexOf(marker);
+  const sources = new Map<number, ParsedSource>();
+  if (idx === -1) return { body: content, sources };
+  const body = content.slice(0, idx);
+  for (const line of content.slice(idx + marker.length).split('\n')) {
+    const m = line.match(/^\[CITE:(\d+)\]\s*(.+)$/);
+    if (!m) continue;
+    const rest = m[2];
+    const sep = rest.indexOf(' | ');
+    const n = Number(m[1]);
+    sources.set(n, {
+      n,
+      label: sep === -1 ? rest : rest.slice(0, sep),
+      excerpt: sep === -1 ? '' : rest.slice(sep + 3),
+    });
+  }
+  return { body, sources };
+}
+
+const CitedMarkdown = ({
+  content,
+  sources,
+  onOpen,
+}: {
+  content: string;
+  sources: Map<number, ParsedSource>;
+  onOpen: (s: ParsedSource) => void;
+}) => {
+  const transform = (node: React.ReactNode): React.ReactNode => {
+    if (typeof node === 'string') {
+      return node.split(/\[CITE:(\d+)\]/g).map((part, i) => {
+        if (i % 2 === 0) return part;
+        const src = sources.get(Number(part));
+        if (!src) return `[CITE:${part}]`;
+        return (
+          <button
+            key={i}
+            type="button"
+            title={src.label}
+            onClick={() => onOpen(src)}
+            className="mx-0.5 inline-flex -translate-y-1 items-center rounded-full bg-primary/15 px-1.5 py-px text-[10px] font-semibold text-primary transition-colors hover:bg-primary/30"
+          >
+            {src.n}
+          </button>
+        );
+      });
+    }
+    if (Array.isArray(node)) {
+      return node.map((child, i) => <React.Fragment key={i}>{transform(child)}</React.Fragment>);
+    }
+    if (React.isValidElement(node)) {
+      return React.cloneElement(node as React.ReactElement<{ children?: React.ReactNode }>, {}, transform((node.props as { children?: React.ReactNode }).children));
+    }
+    return node;
+  };
+
+  return (
+    <ReactMarkdown
+      remarkPlugins={[remarkGfm]}
+      components={{
+        p: ({ children }) => <p>{transform(children)}</p>,
+        li: ({ children }) => <li>{transform(children)}</li>,
+      }}
+    >
+      {content}
+    </ReactMarkdown>
+  );
+};
+
 export const ChatInterface = () => {
   const [searchParams] = useSearchParams();
   // Deep-link target from the Cmd-K palette (?c=<conversationId>).
@@ -67,6 +147,7 @@ export const ChatInterface = () => {
     () => (searchParams.get('c') as Id<'conversations'> | null) ?? null,
   );
   const [incognito, setIncognito] = useState(false);
+  const [citedSource, setCitedSource] = useState<ParsedSource | null>(null);
   const [messages, setMessages] = useState<LocalMessage[]>([]);
   // Prefill from the landing hero (?q=...) so a visitor's first question survives the login wall.
   const [input, setInput] = useState(() => searchParams.get('q') ?? '');
@@ -410,11 +491,30 @@ export const ChatInterface = () => {
                       >
                         {message.role === 'assistant' ? (
                           <>
-                            <div className="prose prose-sm max-w-none prose-p:leading-relaxed prose-strong:font-semibold prose-em:italic">
-                              <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                                {message.content}
-                              </ReactMarkdown>
-                            </div>
+                            {(() => {
+                              const { body, sources } = parseSources(message.content);
+                              return (
+                                <>
+                                  <div className="prose prose-sm max-w-none prose-p:leading-relaxed prose-strong:font-semibold prose-em:italic">
+                                    <CitedMarkdown content={body} sources={sources} onOpen={setCitedSource} />
+                                  </div>
+                                  {sources.size > 0 && (
+                                    <div className="mt-2 flex flex-wrap gap-1.5">
+                                      {[...sources.values()].map((s) => (
+                                        <button
+                                          key={s.n}
+                                          type="button"
+                                          onClick={() => setCitedSource(s)}
+                                          className="inline-flex items-center gap-1 rounded-full border border-primary/25 bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary transition-colors hover:bg-primary/20"
+                                        >
+                                          {s.n}. {s.label}
+                                        </button>
+                                      ))}
+                                    </div>
+                                  )}
+                                </>
+                              );
+                            })()}
                             <button
                               type="button"
                               onClick={() => handleReport(message)}
@@ -535,12 +635,28 @@ export const ChatInterface = () => {
               </div>
             </form>
 
-            <p className="text-center mt-3 text-[10px] text-muted-foreground">
-              {tr({ en: 'Always verify important rulings with a qualified scholar.', fr: "Vérifiez toujours les avis importants auprès d'un savant qualifié." })}
-            </p>
           </div>
         </div>
       </div>
+
+      <Dialog open={!!citedSource} onOpenChange={(v) => { if (!v) setCitedSource(null); }}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{citedSource?.label}</DialogTitle>
+            <DialogDescription>
+              {tr({
+                en: 'Retrieved source passage used for this answer. Verify important rulings with a qualified scholar.',
+                fr: 'Passage source utilisé pour cette réponse. Vérifiez les avis importants auprès d’un savant qualifié.',
+              })}
+            </DialogDescription>
+          </DialogHeader>
+          {citedSource?.excerpt && (
+            <p dir="auto" className="max-h-64 overflow-y-auto whitespace-pre-wrap rounded-xl bg-muted/50 px-4 py-3 text-sm leading-relaxed">
+              {citedSource.excerpt}
+            </p>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
