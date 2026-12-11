@@ -1,0 +1,85 @@
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import { useLanguage } from '@/contexts/LanguageContext';
+
+// Per-route title/meta/canonical for the SPA (#77). Public pages are indexable
+// with localized copy; everything else (auth, app, admin, NotFound) is noindex.
+// Server-side/prerendered meta is the Later prerender issue — this covers
+// client-side navigation and JS-rendering crawlers honestly.
+const BASE = 'https://www.xamsadine.ai';
+const DEFAULT_DESC =
+  "XamSaDine: ask the Council — trusted Islamic answers grounded in Qur'an and hadith, plus Quran reader, prayer times, zakat calculator and duas.";
+
+type Meta = { en: { title: string; desc: string }; fr: { title: string; desc: string } };
+
+const META: Record<string, Meta> = {
+  '/': {
+    en: { title: 'XamSaDine — Islamic AI, Quran, Prayer Times & Duas', desc: DEFAULT_DESC },
+    fr: { title: 'XamSaDine — IA islamique, Coran, horaires de prière & invocations', desc: "XamSaDine : interrogez le Conseil — réponses islamiques fiables ancrées dans le Coran et le hadith, lecteur du Coran, horaires de prière, calculateur de zakat et invocations." },
+  },
+  '/pricing': {
+    en: { title: 'Pricing — XamSaDine', desc: 'XamSaDine plans: free Seeker, Student (500 Council questions/month) and custom Pro for mosques and schools.' },
+    fr: { title: 'Tarifs — XamSaDine', desc: 'Formules XamSaDine : Chercheur gratuit, Étudiant (500 questions au Conseil/mois) et Pro sur mesure pour mosquées et écoles.' },
+  },
+  '/about': {
+    en: { title: 'About — XamSaDine', desc: 'XamSaDine (know your deen, in Wolof) combines an AI Council grounded in authentic sources with Quran, prayer, classes and community tools.' },
+    fr: { title: 'À propos — XamSaDine', desc: 'XamSaDine (« connais ta religion » en wolof) associe un Conseil IA ancré dans des sources authentiques au Coran, à la prière, aux cours et à la communauté.' },
+  },
+  '/faq': {
+    en: { title: 'FAQ — XamSaDine', desc: 'How the Council answers, sources and methodology, quotas, languages and privacy — frequently asked questions.' },
+    fr: { title: 'FAQ — XamSaDine', desc: 'Comment le Conseil répond, sources et méthodologie, quotas, langues et confidentialité — questions fréquentes.' },
+  },
+  '/contact': {
+    en: { title: 'Contact — XamSaDine', desc: 'Contact the XamSaDine team.' },
+    fr: { title: 'Contact — XamSaDine', desc: 'Contacter l’équipe XamSaDine.' },
+  },
+  '/privacy': {
+    en: { title: 'Privacy — XamSaDine', desc: 'How XamSaDine collects, uses and protects your personal data.' },
+    fr: { title: 'Confidentialité — XamSaDine', desc: 'Comment XamSaDine collecte, utilise et protège vos données personnelles.' },
+  },
+  '/terms': {
+    en: { title: 'Terms — XamSaDine', desc: 'Terms of use for the XamSaDine platform.' },
+    fr: { title: 'Conditions — XamSaDine', desc: 'Conditions d’utilisation de la plateforme XamSaDine.' },
+  },
+  '/data-compliance': {
+    en: { title: 'Data compliance — XamSaDine', desc: 'Data compliance information for XamSaDine users.' },
+    fr: { title: 'Conformité des données — XamSaDine', desc: 'Informations de conformité des données pour les utilisateurs XamSaDine.' },
+  },
+};
+
+function setMeta(selector: string, attr: string, key: string, content: string) {
+  let el = document.head.querySelector<HTMLMetaElement>(selector);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
+
+export function RouteMeta() {
+  const { pathname } = useLocation();
+  const { language } = useLanguage();
+
+  useEffect(() => {
+    const meta = META[pathname];
+    const loc = meta?.[language] ?? meta?.en;
+    document.title = loc?.title ?? 'XamSaDine';
+    setMeta('meta[name="description"]', 'name', 'description', loc?.desc ?? DEFAULT_DESC);
+    setMeta(
+      'meta[name="robots"]',
+      'name',
+      'robots',
+      meta ? 'index, follow, max-snippet:-1, max-image-preview:large' : 'noindex, nofollow',
+    );
+    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.href = BASE + (pathname === '/' ? '/' : pathname);
+  }, [pathname, language]);
+
+  return null;
+}

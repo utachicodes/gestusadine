@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Send, Trash2, AlertTriangle, Plus, MessageSquare, X, PanelLeftClose, PanelLeft } from 'lucide-react';
+import { Send, Trash2, AlertTriangle, Plus, MessageSquare, X, PanelLeftClose, PanelLeft, Flag } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/auth/AuthContext';
 import { useToast } from '@/hooks/use-toast';
@@ -31,6 +31,26 @@ const IDENTITY_LEAK_PATTERNS = [
 
 const IDENTITY_FALLBACK = "I'm XamSaDine, an Islamic chatbot. Ask me about Islam!";
 
+// Madhab preference (#76): written by the header selector, read on every send.
+// Legacy key (pre-rebrand) is still honoured once as a fallback.
+const MADHAB_KEY = 'XamSaDine-madhab';
+const LEGACY_MADHAB_KEY = 'GëstuSaDine-madhab';
+const VALID_MADHABS = ['general', 'hanafi', 'maliki', 'shafii', 'hanbali'] as const;
+type Madhab = (typeof VALID_MADHABS)[number];
+const MADHAB_OPTIONS: { value: Madhab; en: string; fr: string }[] = [
+  { value: 'general', en: 'General', fr: 'Général' },
+  { value: 'hanafi', en: 'Hanafi', fr: 'Hanafite' },
+  { value: 'maliki', en: 'Maliki', fr: 'Malikite' },
+  { value: 'shafii', en: "Shafi'i", fr: "Chafiite" },
+  { value: 'hanbali', en: 'Hanbali', fr: 'Hanbalite' },
+];
+
+function readStoredMadhab(): Madhab {
+  if (typeof window === 'undefined') return 'general';
+  const raw = localStorage.getItem(MADHAB_KEY) ?? localStorage.getItem(LEGACY_MADHAB_KEY) ?? '';
+  return (VALID_MADHABS as readonly string[]).includes(raw) ? (raw as Madhab) : 'general';
+}
+
 function leaksIdentity(response: string): boolean {
   return IDENTITY_LEAK_PATTERNS.some(p => p.test(response));
 }
@@ -54,8 +74,15 @@ export const ChatInterface = () => {
   const { language } = useLanguage();
   const tr = useTr();
   const navigate = useNavigate();
-  const { canAskCouncil, hourlyRemaining, dailyRemaining, hourlyLimit, dailyLimit } = useSubscription();
+  const { canAskCouncil, hourlyRemaining, dailyRemaining, hourlyLimit, dailyLimit, monthlyRemaining, monthlyLimit } = useSubscription();
   const generate = useAction(api.llm.generate);
+  const reportError = useMutation(api.messageReports.reportError);
+  const [madhab, setMadhab] = useState<Madhab>(readStoredMadhab);
+
+  const changeMadhab = (value: Madhab) => {
+    setMadhab(value);
+    try { localStorage.setItem(MADHAB_KEY, value); } catch { /* private mode */ }
+  };
 
   const conversations = useQuery(api.conversations.listByUser);
   const serverMessages = useQuery(
@@ -105,6 +132,27 @@ export const ChatInterface = () => {
     });
   }, [activeConversationId, deleteConversation, toast, tr]);
 
+  const handleReport = async (message: LocalMessage) => {
+    try {
+      await reportError({
+        conversationId: activeConversationId ?? undefined,
+        excerpt: message.content,
+      });
+      toast({
+        title: tr({ en: 'Thank you — report sent', fr: 'Merci — signalement envoyé' }),
+        description: tr({
+          en: 'A scholar-facing review queue will check this answer.',
+          fr: 'Une file de relecture examinera cette réponse.',
+        }),
+      });
+    } catch {
+      toast({
+        title: tr({ en: 'Could not send report', fr: 'Signalement impossible' }),
+        variant: 'destructive',
+      });
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!input.trim() || isLoading) return;
@@ -124,13 +172,6 @@ export const ChatInterface = () => {
     const userInput = input.trim();
     setInput('');
     setIsLoading(true);
-
-    const VALID_MADHABS = ['general', 'hanafi', 'maliki', 'shafii', 'hanbali'] as const;
-    type Madhab = (typeof VALID_MADHABS)[number];
-    const rawMadhab = localStorage.getItem('XamSaDine-madhab') ?? '';
-    const madhab: Madhab | undefined = (VALID_MADHABS as readonly string[]).includes(rawMadhab)
-      ? (rawMadhab as Madhab)
-      : undefined;
 
     const userMessage: LocalMessage = {
       id: `local-${Date.now()}`,
@@ -251,6 +292,18 @@ export const ChatInterface = () => {
               <span className="text-sm font-semibold text-foreground">XamSaDine</span>
             </div>
           </div>
+          <select
+            value={madhab}
+            onChange={(e) => changeMadhab(e.target.value as Madhab)}
+            aria-label={tr({ en: 'Madhab (school of fiqh)', fr: 'Madhab (école de fiqh)' })}
+            className="h-8 rounded-md border border-border bg-background px-2 text-xs text-foreground focus:outline-none focus:border-primary/50"
+          >
+            {MADHAB_OPTIONS.map((o) => (
+              <option key={o.value} value={o.value}>
+                {language === 'fr' ? o.fr : o.en}
+              </option>
+            ))}
+          </select>
           {activeConversationId && (
             <Button
               variant="ghost"
@@ -321,11 +374,21 @@ export const ChatInterface = () => {
                         }`}
                       >
                         {message.role === 'assistant' ? (
-                          <div className="prose prose-sm max-w-none prose-p:leading-relaxed prose-strong:font-semibold prose-em:italic">
-                            <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                              {message.content}
-                            </ReactMarkdown>
-                          </div>
+                          <>
+                            <div className="prose prose-sm max-w-none prose-p:leading-relaxed prose-strong:font-semibold prose-em:italic">
+                              <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                                {message.content}
+                              </ReactMarkdown>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => handleReport(message)}
+                              className="mt-2 inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-amber-700 transition-colors"
+                            >
+                              <Flag className="h-3 w-3" />
+                              {tr({ en: 'Report an error', fr: 'Signaler une erreur' })}
+                            </button>
+                          </>
                         ) : (
                           <div className="whitespace-pre-wrap">{message.content}</div>
                         )}
@@ -389,10 +452,20 @@ export const ChatInterface = () => {
             }`}>
               <span>
                 {canAskCouncil
-                  ? tr({ en: `${hourlyRemaining}/${hourlyLimit} this hour · ${dailyRemaining}/${dailyLimit} today`, fr: `${hourlyRemaining}/${hourlyLimit} cette heure · ${dailyRemaining}/${dailyLimit} aujourd'hui` })
+                  ? tr({
+                      en: monthlyLimit ? `${hourlyRemaining}/${hourlyLimit} this hour · ${dailyRemaining}/${dailyLimit} today · ${monthlyRemaining}/${monthlyLimit} this month` : `${hourlyRemaining}/${hourlyLimit} this hour · ${dailyRemaining}/${dailyLimit} today`,
+                      fr: monthlyLimit ? `${hourlyRemaining}/${hourlyLimit} cette heure · ${dailyRemaining}/${dailyLimit} aujourd'hui · ${monthlyRemaining}/${monthlyLimit} ce mois-ci` : `${hourlyRemaining}/${hourlyLimit} cette heure · ${dailyRemaining}/${dailyLimit} aujourd'hui`,
+                    })
                   : tr({ en: 'Rate limit reached. Please wait a moment.', fr: 'Limite atteinte. Veuillez patienter.' })}
               </span>
             </div>
+
+            <p className="mb-3 text-center text-[11px] leading-relaxed text-muted-foreground">
+              {tr({
+                en: 'The Council can make mistakes — verify important rulings with a qualified scholar before acting on them.',
+                fr: 'Le Conseil peut se tromper — vérifiez les avis importants auprès d’un savant qualifié avant de les appliquer.',
+              })}
+            </p>
 
             <form onSubmit={handleSubmit} className="relative">
               <div className={`flex items-end gap-2 rounded-2xl border bg-muted/30 px-4 py-3 transition-colors ${

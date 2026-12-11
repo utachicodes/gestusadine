@@ -1,10 +1,14 @@
 import posthog from 'posthog-js';
 
-const POSTHOG_KEY = import.meta.env.VITE_POSTHOG_KEY || 'phc_zGzu24gNdMuXHaJdsQYxwJnpuEKX2ZixiyzKb8vo8zMY';
+// Env-only on purpose (#95): no secret fallback in source. The previously
+// committed fallback key must be treated as exposed and rotated in PostHog;
+// set VITE_POSTHOG_KEY in Vercel/local env to re-enable analytics.
+const POSTHOG_KEY = import.meta.env.VITE_POSTHOG_KEY as string | undefined;
 const POSTHOG_HOST = import.meta.env.VITE_POSTHOG_HOST || 'https://us.i.posthog.com';
 
 export function initPostHog() {
   if (typeof window === 'undefined') return;
+  if (!POSTHOG_KEY) return;
   if (posthog.__loaded) return;
 
   const hasSecureContext = window.isSecureContext || location.hostname === 'localhost';
@@ -31,18 +35,22 @@ export function initPostHog() {
 }
 
 export function capturePageView() {
+  if (!POSTHOG_KEY) return;
   posthog.capture('$pageview');
 }
 
 export function identifyUser(userId: string, traits?: Record<string, unknown>) {
+  if (!POSTHOG_KEY) return;
   posthog.identify(userId, traits);
 }
 
 export function resetUser() {
+  if (!POSTHOG_KEY) return;
   posthog.reset();
 }
 
 export function captureError(error: Error, context?: Record<string, unknown>) {
+  if (!POSTHOG_KEY) return;
   posthog.capture('$exception', {
     $exception_message: error.message,
     $exception_type: error.name,
@@ -52,5 +60,6 @@ export function captureError(error: Error, context?: Record<string, unknown>) {
 }
 
 export function captureEvent(event: string, properties?: Record<string, unknown>) {
+  if (!POSTHOG_KEY) return;
   posthog.capture(event, properties);
 }

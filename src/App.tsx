@@ -14,6 +14,7 @@ import { PostHogProvider } from "@/components/layout/PostHogProvider";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { OnboardingTutorial } from "./components/onboarding/OnboardingTutorial";
 import { InstallPrompt } from "./components/pwa/InstallPrompt";
+import { RouteMeta } from "./components/layout/RouteMeta";
 import { lazy, Suspense } from "react";
 import AppShell from "./components/layout/AppShell";
 
@@ -84,6 +85,7 @@ const App = () => {
               <LanguageProvider>
                 <CookieConsent />
                 <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+                  <RouteMeta />
                   <PostHogProvider>
                     <OnboardingTutorial />
                     <InstallPrompt />
