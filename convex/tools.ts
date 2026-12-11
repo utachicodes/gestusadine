@@ -142,7 +142,7 @@ function handleInheritanceCalculation(language?: string): DirectResponse {
 
 function buildFiqhPrompt(language?: string, madhab?: string, confidence?: number): LLMRequired {
   const lang = (language || "en").toLowerCase();
-  const langName = lang.startsWith("fr") ? "French" : lang.startsWith("ar") ? "Arabic" : "English";
+  const langName = lang.startsWith("fr") ? "French" : lang.startsWith("ar") ? "Arabic" : lang.startsWith("wo") ? "Wolof" : "English";
 
   let systemPrompt = `You are an Islamic jurisprudence (fiqh) specialist for the XamSaDine Council. Answer the user's fiqh question using the following methodology:
 
@@ -194,7 +194,7 @@ The system is not fully certain about this query. Apply the Silence Rule aggress
 
 function buildGeneralIslamicPrompt(language?: string, madhab?: string, confidence?: number): LLMRequired {
   const lang = (language || "en").toLowerCase();
-  const langName = lang.startsWith("fr") ? "French" : lang.startsWith("ar") ? "Arabic" : "English";
+  const langName = lang.startsWith("fr") ? "French" : lang.startsWith("ar") ? "Arabic" : lang.startsWith("wo") ? "Wolof" : "English";
 
   const systemPrompt = `You are XamSaDine — "the Council" — an Islamic knowledge assistant. Answer the user's question about Islamic knowledge, history, concepts, or practices.
 
@@ -226,7 +226,7 @@ The system is not fully certain about this query. Apply the Silence Rule aggress
 
 function buildQuranPrompt(language?: string, confidence?: number): LLMRequired {
   const lang = (language || "en").toLowerCase();
-  const langName = lang.startsWith("fr") ? "French" : lang.startsWith("ar") ? "Arabic" : "English";
+  const langName = lang.startsWith("fr") ? "French" : lang.startsWith("ar") ? "Arabic" : lang.startsWith("wo") ? "Wolof" : "English";
 
   let systemPrompt = `You are XamSaDine's Qur'an specialist. The user is asking about a verse of the Qur'an (they may name it as Surah:Ayah, e.g. 2:255, by surah name, or by a famous phrase like "Ayat al-Kursi").
 

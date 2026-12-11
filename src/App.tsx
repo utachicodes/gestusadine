@@ -82,7 +82,7 @@ const LocaleSync = () => {
   const { language, setLanguage } = useLanguage();
   useEffect(() => {
     const seg = pathname.split('/').filter(Boolean)[0];
-    if ((seg === 'en' || seg === 'fr' || seg === 'ar') && seg !== language) {
+    if ((seg === 'en' || seg === 'fr' || seg === 'ar' || seg === 'wo') && seg !== language) {
       setLanguage(seg);
     }
   }, [pathname, language, setLanguage]);

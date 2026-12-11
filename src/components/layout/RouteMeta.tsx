@@ -10,13 +10,14 @@ const BASE = 'https://www.xamsadine.ai';
 const DEFAULT_DESC =
   "XamSaDine: ask the Council — trusted Islamic answers grounded in Qur'an and hadith, plus Quran reader, prayer times, zakat calculator and duas.";
 
-type Meta = { en: { title: string; desc: string }; fr: { title: string; desc: string }; ar?: { title: string; desc: string } };
+type Meta = { en: { title: string; desc: string }; fr: { title: string; desc: string }; ar?: { title: string; desc: string }; wo?: { title: string; desc: string } };
 
 const META: Record<string, Meta> = {
   '/': {
     en: { title: 'XamSaDine — Islamic AI, Quran, Prayer Times & Duas', desc: DEFAULT_DESC },
     fr: { title: 'XamSaDine — IA islamique, Coran, horaires de prière & invocations', desc: "XamSaDine : interrogez le Conseil — réponses islamiques fiables ancrées dans le Coran et le hadith, lecteur du Coran, horaires de prière, calculateur de zakat et invocations." },
     ar: { title: 'XamSaDine — ذكاء اصطناعي إسلامي، القرآن، أوقات الصلاة والأدعية', desc: 'XamSaDine: اسأل المجلس — إجابات إسلامية موثوقة مؤسسة على القرآن والسنة، مع قارئ القرآن وأوقات الصلاة وحاسبة الزكاة والأدعية.' },
+    wo: { title: 'XamSaDine — AI bu diine, Alxuraan, Wakhti Jàpp ak Ñaan', desc: 'XamSaDine: laaj Njúuti bi — tontu yi yu degg te séddale ci Alxuraan ak Sunnah, jàng Alxuraan, wakhti jàpp, koté tariba ak ñaan.' },
   },
   '/pricing': {
     en: { title: 'Pricing — XamSaDine', desc: 'XamSaDine plans: free Seeker, Student (500 Council questions/month) and custom Pro for mosques and schools.' },
@@ -71,7 +72,7 @@ export function RouteMeta() {
   useEffect(() => {
     // Strip an optional locale prefix (/ar/pricing -> /pricing) for the meta
     // lookup; the canonical below keeps the full localized URL.
-    const cleanPath = pathname.replace(/^\/(en|fr|ar)(?=\/|$)/, '') || '/';
+    const cleanPath = pathname.replace(/^\/(en|fr|ar|wo)(?=\/|$)/, '') || '/';
     const isBookDetail = cleanPath.startsWith('/books/');
     const meta = META[cleanPath] ?? (isBookDetail ? META['/books'] : undefined);
     const loc = meta?.[language] ?? meta?.en;

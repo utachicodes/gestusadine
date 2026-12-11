@@ -97,6 +97,8 @@ export function buildCouncilSystemPrompt(opts: {
     ? "French"
     : lang.startsWith("ar")
     ? "Arabic"
+    : lang.startsWith("wo")
+    ? "Wolof"
     : "English";
 
   let prompt = `${COUNCIL_CORE}\n\n# This conversation\n- Reply in ${langName}. Match the user's language and register; you may keep Arabic for Quran/duʿa and key terms.`;
