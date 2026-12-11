@@ -29,7 +29,7 @@ function isSameDay(a: Date, b: Date): boolean {
 export default function HijriCalendar() {
   const tr = useTr();
   const { language } = useLanguage();
-  const locale = language === 'fr' ? 'fr-FR' : 'en-US';
+  const locale = language === 'fr' ? 'fr-FR' : language === 'ar' ? 'ar-EG' : 'en-US';
 
   const today = useMemo(() => {
     const now = new Date();
@@ -47,12 +47,12 @@ export default function HijriCalendar() {
   const todayHijriLabel = `${todayHijri.day} ${hijriMonthName(
     todayHijri.month,
     language,
-  )} ${todayHijri.year} ${tr({ en: 'AH', fr: 'AH' })}`;
+  )} ${todayHijri.year} ${tr({ en: 'AH', fr: 'AH', ar: 'هـ' })}`;
   const todayGregorianLabel = `${today.toLocaleDateString(locale, {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
-  })} ${tr({ en: 'CE', fr: 'EC' })}`;
+  })} ${tr({ en: 'CE', fr: 'EC', ar: 'م' })}`;
 
   // --- Calendar grid -------------------------------------------------------
   const grid = useMemo(() => {
@@ -114,15 +114,16 @@ export default function HijriCalendar() {
         {/* Header */}
         <header>
           <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground mb-2">
-            {tr({ en: 'Tools', fr: 'Outils' })}
+            {tr({ en: 'Tools', fr: 'Outils', ar: 'الأدوات' })}
           </p>
           <h1 className="text-3xl md:text-4xl font-bold text-foreground">
-            {tr({ en: 'Hijri Calendar', fr: 'Calendrier Hégirien' })}
+            {tr({ en: 'Hijri Calendar', fr: 'Calendrier Hégirien', ar: 'التقويم الهجري' })}
           </h1>
           <p className="mt-2 text-muted-foreground max-w-xl">
             {tr({
               en: 'Follow the Islamic lunar months, recommended fasting days, and the year’s sacred observances.',
               fr: 'Suivez les mois lunaires islamiques, les jours de jeûne recommandés et les célébrations sacrées de l’année.',
+              ar: 'تابع الأشهر القمرية الإسلامية وأيام الصيام المستحبة ومناسبات العام المقدسة.',
             })}
           </p>
         </header>
@@ -147,7 +148,7 @@ export default function HijriCalendar() {
                 <button
                   type="button"
                   onClick={goPrevMonth}
-                  aria-label={tr({ en: 'Previous month', fr: 'Mois précédent' })}
+                  aria-label={tr({ en: 'Previous month', fr: 'Mois précédent', ar: 'الشهر السابق' })}
                   className="btn-islamic-outlined h-9 w-9 inline-flex items-center justify-center p-0"
                 >
                   <ChevronLeft className="w-4 h-4" />
@@ -158,12 +159,12 @@ export default function HijriCalendar() {
                   className="btn-islamic h-9 inline-flex items-center gap-1.5 px-3 text-sm"
                 >
                   <Locate className="w-4 h-4" />
-                  {tr({ en: 'Today', fr: 'Aujourd’hui' })}
+                  {tr({ en: 'Today', fr: 'Aujourd’hui', ar: 'اليوم' })}
                 </button>
                 <button
                   type="button"
                   onClick={goNextMonth}
-                  aria-label={tr({ en: 'Next month', fr: 'Mois suivant' })}
+                  aria-label={tr({ en: 'Next month', fr: 'Mois suivant', ar: 'الشهر التالي' })}
                   className="btn-islamic-outlined h-9 w-9 inline-flex items-center justify-center p-0"
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -229,15 +230,15 @@ export default function HijriCalendar() {
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-5 pt-4 border-t border-border text-xs text-muted-foreground">
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-md bg-primary/10 ring-1 ring-primary" />
-                {tr({ en: 'Today', fr: 'Aujourd’hui' })}
+                {tr({ en: 'Today', fr: 'Aujourd’hui', ar: 'اليوم' })}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                {tr({ en: 'Event', fr: 'Événement' })}
+                {tr({ en: 'Event', fr: 'Événement', ar: 'حدث' })}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-md bg-accent/50 border border-accent" />
-                {tr({ en: 'White Days', fr: 'Jours blancs' })}
+                {tr({ en: 'White Days', fr: 'Jours blancs', ar: 'الأيام البيض' })}
               </span>
             </div>
           </div>
@@ -252,7 +253,7 @@ export default function HijriCalendar() {
                 </span>
                 <div className="min-w-0">
                   <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground mb-0.5">
-                    {tr({ en: 'Today', fr: 'Aujourd’hui' })}
+                    {tr({ en: 'Today', fr: 'Aujourd’hui', ar: 'اليوم' })}
                   </p>
                   <p className="text-lg font-bold text-foreground leading-snug">{todayHijriLabel}</p>
                   <p className="text-sm text-muted-foreground">{todayGregorianLabel}</p>
@@ -270,7 +271,7 @@ export default function HijriCalendar() {
                   <Star className="w-4 h-4" />
                 </span>
                 <h2 className="text-base font-semibold text-foreground">
-                  {tr({ en: 'Upcoming Events', fr: 'Événements à venir' })}
+                  {tr({ en: 'Upcoming Events', fr: 'Événements à venir', ar: 'الفعاليات القادمة' })}
                 </h2>
               </div>
               <ul className="space-y-2.5">
@@ -303,13 +304,14 @@ export default function HijriCalendar() {
                   <Moon className="w-4 h-4" />
                 </span>
                 <h2 className="text-base font-semibold text-foreground">
-                  {tr({ en: 'White Days', fr: 'Les Jours blancs' })}
+                  {tr({ en: 'White Days', fr: 'Les Jours blancs', ar: 'الأيام البيض' })}
                 </h2>
               </div>
               <p className="text-sm leading-relaxed text-muted-foreground">
                 {tr({
                   en: 'The 13th, 14th, and 15th of each Hijri month are recommended fasting days, named for the full moon that illuminates the night.',
                   fr: 'Les 13e, 14e et 15e jours de chaque mois hégirien sont des jours de jeûne recommandés, nommés d’après la pleine lune qui illumine la nuit.',
+                  ar: 'الأيام 13 و14 و15 من كل شهر هجري هي أيام صيام مستحبة، وسُمّيت بذلك لاكتمال القمر الذي ينير الليل.',
                 })}
               </p>
             </div>
@@ -321,7 +323,7 @@ export default function HijriCalendar() {
                   <CalendarDays className="w-4 h-4" />
                 </span>
                 <h2 className="text-base font-semibold text-foreground">
-                  {tr({ en: 'Events in', fr: 'Événements en' })}{' '}
+                  {tr({ en: 'Events in', fr: 'Événements en', ar: 'فعاليات في' })}{' '}
                   {hijriMonthName(dominantHijri.month, language)}
                 </h2>
               </div>
@@ -330,6 +332,7 @@ export default function HijriCalendar() {
                   {tr({
                     en: 'No notable observances this month  a calm month for steady worship.',
                     fr: 'Aucune célébration notable ce mois-ci  un mois paisible pour une adoration constante.',
+                    ar: 'لا توجد مناسبات بارزة هذا الشهر — شهر هادئ للعبادة المنتظمة.',
                   })}
                 </p>
               ) : (

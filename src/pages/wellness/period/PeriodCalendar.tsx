@@ -3,7 +3,7 @@ import { startOfDayUTC } from '@/lib/utils';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface PeriodCalendarProps {
-  tr: (obj: { en: string; fr: string }) => string;
+  tr: (obj: { en: string; fr: string; ar?: string }) => string;
   calendarMonth: Date;
   setCalendarMonth: (d: Date) => void;
   calYear: number;
@@ -71,9 +71,9 @@ export function PeriodCalendar({ tr, calendarMonth, setCalendarMonth, calYear, c
 
       <div className="flex flex-wrap gap-3 mt-4 pt-4 border-t border-border">
         {[
-          { color: 'bg-red-100', label: tr({ en: 'Heavy / Medium', fr: 'Abondant / Moyen' }) },
-          { color: 'bg-rose-50',   label: tr({ en: 'Light / Spotting', fr: 'Léger / Spotting' }) },
-          { color: 'bg-purple-50', label: tr({ en: 'Symptoms logged', fr: 'Symptômes notés' }) },
+          { color: 'bg-red-100', label: tr({ en: 'Heavy / Medium', fr: 'Abondant / Moyen', ar: 'غزير / متوسط' }) },
+          { color: 'bg-rose-50',   label: tr({ en: 'Light / Spotting', fr: 'Léger / Spotting', ar: 'خفيف / بقع دم' }) },
+          { color: 'bg-purple-50', label: tr({ en: 'Symptoms logged', fr: 'Symptômes notés', ar: 'أعراض مسجلة' }) },
         ].map(({ color, label }) => (
           <div key={label} className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <span className={`w-3 h-3 rounded-sm ${color}`} />

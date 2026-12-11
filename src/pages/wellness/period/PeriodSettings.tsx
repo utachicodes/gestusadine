@@ -1,7 +1,7 @@
 import { Info } from 'lucide-react';
 
 interface PeriodSettingsProps {
-  tr: (obj: { en: string; fr: string }) => string;
+  tr: (obj: { en: string; fr: string; ar?: string }) => string;
   settingCycleLen: number;
   setSettingCycleLen: (n: number) => void;
   settingPeriodLen: number;
@@ -22,6 +22,7 @@ export function PeriodSettings({ tr, settingCycleLen, setSettingCycleLen, settin
           {tr({
             en: 'These settings help predict your cycle. Update them as you track more data.',
             fr: 'Ces paramètres aident à prédire votre cycle. Mettez-les à jour au fur et à mesure.',
+            ar: 'تساعدك هذه الإعدادات على توقّع دورتك. حدّثها كلما تتبعت بيانات أكثر.',
           })}
         </p>
       </div>
@@ -29,9 +30,9 @@ export function PeriodSettings({ tr, settingCycleLen, setSettingCycleLen, settin
       <div className="space-y-2">
         <div className="flex items-center justify-between">
           <label className="text-sm font-medium text-foreground">
-            {tr({ en: 'Average cycle length', fr: 'Durée moyenne du cycle' })}
+            {tr({ en: 'Average cycle length', fr: 'Durée moyenne du cycle', ar: 'متوسط طول الدورة' })}
           </label>
-          <span className="text-sm font-bold text-primary">{settingCycleLen} {tr({ en: 'days', fr: 'j' })}</span>
+          <span className="text-sm font-bold text-primary">{settingCycleLen} {tr({ en: 'days', fr: 'j', ar: 'أيام' })}</span>
         </div>
         <input type="range" min={21} max={40} value={settingCycleLen} onChange={(e) => setSettingCycleLen(Number(e.target.value))} className="w-full accent-primary" />
         <div className="flex justify-between text-[10px] text-muted-foreground"><span>21</span><span>40</span></div>
@@ -40,9 +41,9 @@ export function PeriodSettings({ tr, settingCycleLen, setSettingCycleLen, settin
       <div className="space-y-2">
         <div className="flex items-center justify-between">
           <label className="text-sm font-medium text-foreground">
-            {tr({ en: 'Average period length', fr: 'Durée moyenne des règles' })}
+            {tr({ en: 'Average period length', fr: 'Durée moyenne des règles', ar: 'متوسط مدة الحيض' })}
           </label>
-          <span className="text-sm font-bold text-primary">{settingPeriodLen} {tr({ en: 'days', fr: 'j' })}</span>
+          <span className="text-sm font-bold text-primary">{settingPeriodLen} {tr({ en: 'days', fr: 'j', ar: 'أيام' })}</span>
         </div>
         <input type="range" min={2} max={10} value={settingPeriodLen} onChange={(e) => setSettingPeriodLen(Number(e.target.value))} className="w-full accent-primary" />
         <div className="flex justify-between text-[10px] text-muted-foreground"><span>2</span><span>10</span></div>
@@ -50,8 +51,8 @@ export function PeriodSettings({ tr, settingCycleLen, setSettingCycleLen, settin
 
       <div className="flex items-center justify-between py-1">
         <div>
-          <p className="text-sm font-medium text-foreground">{tr({ en: 'Reminders', fr: 'Rappels' })}</p>
-          <p className="text-xs text-muted-foreground">{tr({ en: 'Get notified before your next period', fr: 'Être notifiée avant vos prochaines règles' })}</p>
+          <p className="text-sm font-medium text-foreground">{tr({ en: 'Reminders', fr: 'Rappels', ar: 'التذكيرات' })}</p>
+          <p className="text-xs text-muted-foreground">{tr({ en: 'Get notified before your next period', fr: 'Être notifiée avant vos prochaines règles', ar: 'الحصول على إشعار قبل الحيض القادم' })}</p>
         </div>
         <button
           onClick={() => setSettingNotifs(!settingNotifs)}
@@ -67,15 +68,15 @@ export function PeriodSettings({ tr, settingCycleLen, setSettingCycleLen, settin
       {settingNotifs && (
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <label className="text-sm font-medium text-foreground">{tr({ en: 'Remind me', fr: 'Me rappeler' })}</label>
-            <span className="text-sm font-bold text-primary">{settingReminderDays} {tr({ en: 'days before', fr: 'jours avant' })}</span>
+            <label className="text-sm font-medium text-foreground">{tr({ en: 'Remind me', fr: 'Me rappeler', ar: 'ذكّرني' })}</label>
+            <span className="text-sm font-bold text-primary">{settingReminderDays} {tr({ en: 'days before', fr: 'jours avant', ar: 'أيام قبل' })}</span>
           </div>
           <input type="range" min={1} max={7} value={settingReminderDays} onChange={(e) => setSettingReminderDays(Number(e.target.value))} className="w-full accent-primary" />
         </div>
       )}
 
       <button onClick={handleSaveSettings} className="btn-islamic w-full sm:w-auto">
-        {tr({ en: 'Save settings', fr: 'Enregistrer' })}
+        {tr({ en: 'Save settings', fr: 'Enregistrer', ar: 'حفظ الإعدادات' })}
       </button>
     </div>
   );

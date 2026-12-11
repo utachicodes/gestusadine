@@ -5,29 +5,29 @@ import { motion, AnimatePresence } from 'framer-motion';
 export const PERIOD_ONBOARDING_KEY = 'period_onboarding_v1';
 
 const CYCLE_LENGTH_OPTIONS = [
-  { label: { en: 'Less than 21 days', fr: 'Moins de 21 jours' }, value: 20 },
-  { label: { en: '21 – 25 days', fr: '21 – 25 jours' }, value: 23 },
-  { label: { en: '26 – 30 days', fr: '26 – 30 jours' }, value: 28, common: true },
-  { label: { en: '31 – 35 days', fr: '31 – 35 jours' }, value: 33 },
-  { label: { en: 'More than 35 days', fr: 'Plus de 35 jours' }, value: 36 },
-  { label: { en: 'Irregular / not sure', fr: 'Irrégulier / je ne sais pas' }, value: 28 },
+  { label: { en: 'Less than 21 days', fr: 'Moins de 21 jours', ar: 'أقل من 21 يومًا' }, value: 20 },
+  { label: { en: '21 – 25 days', fr: '21 – 25 jours', ar: '21 – 25 يومًا' }, value: 23 },
+  { label: { en: '26 – 30 days', fr: '26 – 30 jours', ar: '26 – 30 يومًا' }, value: 28, common: true },
+  { label: { en: '31 – 35 days', fr: '31 – 35 jours', ar: '31 – 35 يومًا' }, value: 33 },
+  { label: { en: 'More than 35 days', fr: 'Plus de 35 jours', ar: 'أكثر من 35 يومًا' }, value: 36 },
+  { label: { en: 'Irregular / not sure', fr: 'Irrégulier / je ne sais pas', ar: 'غير منتظمة / غير متأكدة' }, value: 28 },
 ];
 
 const PERIOD_LENGTH_OPTIONS = [
-  { label: { en: '1 – 3 days', fr: '1 – 3 jours' }, value: 2 },
-  { label: { en: '4 – 5 days', fr: '4 – 5 jours' }, value: 5, common: true },
-  { label: { en: '6 – 7 days', fr: '6 – 7 jours' }, value: 6 },
-  { label: { en: 'More than 7 days', fr: 'Plus de 7 jours' }, value: 8 },
-  { label: { en: "I'm not sure", fr: 'Je ne sais pas' }, value: 5 },
+  { label: { en: '1 – 3 days', fr: '1 – 3 jours', ar: '1 – 3 أيام' }, value: 2 },
+  { label: { en: '4 – 5 days', fr: '4 – 5 jours', ar: '4 – 5 أيام' }, value: 5, common: true },
+  { label: { en: '6 – 7 days', fr: '6 – 7 jours', ar: '6 – 7 أيام' }, value: 6 },
+  { label: { en: 'More than 7 days', fr: 'Plus de 7 jours', ar: 'أكثر من 7 أيام' }, value: 8 },
+  { label: { en: "I'm not sure", fr: 'Je ne sais pas', ar: 'لست متأكدة' }, value: 5 },
 ];
 
 const CONTRACEPTION_OPTIONS = [
-  { key: 'none',     label: { en: 'None', fr: 'Aucune' }, icon: 'none' as const },
-  { key: 'pill',     label: { en: 'Birth control pill', fr: 'Pilule contraceptive' }, icon: 'pill' as const },
-  { key: 'iud',      label: { en: 'IUD', fr: 'Stérilet (DIU)' }, icon: 'iud' as const },
-  { key: 'implant',  label: { en: 'Implant', fr: 'Implant' }, icon: 'implant' as const },
-  { key: 'condom',   label: { en: 'Condom', fr: 'Préservatif' }, icon: 'condom' as const },
-  { key: 'other',    label: { en: 'Other / prefer not to say', fr: 'Autre / ne pas dire' }, icon: 'other' as const },
+  { key: 'none',     label: { en: 'None', fr: 'Aucune', ar: 'لا شيء' }, icon: 'none' as const },
+  { key: 'pill',     label: { en: 'Birth control pill', fr: 'Pilule contraceptive', ar: 'حبوب منع الحمل' }, icon: 'pill' as const },
+  { key: 'iud',      label: { en: 'IUD', fr: 'Stérilet (DIU)', ar: 'اللولب الرحمي' }, icon: 'iud' as const },
+  { key: 'implant',  label: { en: 'Implant', fr: 'Implant', ar: 'الغرسة' }, icon: 'implant' as const },
+  { key: 'condom',   label: { en: 'Condom', fr: 'Préservatif', ar: 'واقٍ ذكري' }, icon: 'condom' as const },
+  { key: 'other',    label: { en: 'Other / prefer not to say', fr: 'Autre / ne pas dire', ar: 'أخرى / أفضل عدم القول' }, icon: 'other' as const },
 ];
 
 export interface OnboardingProps {
@@ -37,7 +37,7 @@ export interface OnboardingProps {
 }
 
 export function PeriodOnboarding({ onComplete, onSkip, language }: OnboardingProps) {
-  const L = (en: string, fr: string) => language === 'fr' ? fr : en;
+  const L = (en: string, fr: string, ar?: string) => (language === 'ar' && ar ? ar : language === 'fr' ? fr : en);
 
   const [step, setStep] = useState(0);
   const [lastPeriodDaysAgo, setLastPeriodDaysAgo] = useState<number | null>(null);
@@ -73,22 +73,22 @@ export function PeriodOnboarding({ onComplete, onSkip, language }: OnboardingPro
     setSelectedSymptoms((prev) => prev.includes(key) ? prev.filter((s) => s !== key) : [...prev, key]);
 
   const ONBOARDING_SYMPTOMS = [
-    { key: 'cramps',     en: 'Cramps',       fr: 'Crampes',          icon: <Zap className="w-4 h-4" /> },
-    { key: 'headache',   en: 'Headache',     fr: 'Mal de tête',      icon: <Activity className="w-4 h-4" /> },
-    { key: 'fatigue',    en: 'Fatigue',      fr: 'Fatigue',          icon: <Moon className="w-4 h-4" /> },
-    { key: 'bloating',   en: 'Bloating',     fr: 'Ballonnements',    icon: <Wind className="w-4 h-4" /> },
-    { key: 'moodswings', en: 'Mood swings',  fr: "Sautes d'humeur",  icon: <Frown className="w-4 h-4" /> },
-    { key: 'backpain',   en: 'Back pain',    fr: 'Mal de dos',       icon: <ArrowDown className="w-4 h-4" /> },
-    { key: 'nausea',     en: 'Nausea',       fr: 'Nausée',           icon: <Thermometer className="w-4 h-4" /> },
-    { key: 'insomnia',   en: 'Insomnia',     fr: 'Insomnie',         icon: <Moon className="w-4 h-4" /> },
-    { key: 'cravings',   en: 'Cravings',     fr: 'Envies',           icon: <Cookie className="w-4 h-4" /> },
-    { key: 'acne',       en: 'Acne',         fr: 'Acné',             icon: <Smile className="w-4 h-4" /> },
-    { key: 'tender',     en: 'Breast tenderness', fr: 'Seins sensibles', icon: <Droplets className="w-4 h-4" /> },
+    { key: 'cramps',     en: 'Cramps',       fr: 'Crampes', ar: 'تشنجات',          icon: <Zap className="w-4 h-4" /> },
+    { key: 'headache',   en: 'Headache',     fr: 'Mal de tête', ar: 'صداع',      icon: <Activity className="w-4 h-4" /> },
+    { key: 'fatigue',    en: 'Fatigue',      fr: 'Fatigue', ar: 'إرهاق',          icon: <Moon className="w-4 h-4" /> },
+    { key: 'bloating',   en: 'Bloating',     fr: 'Ballonnements', ar: 'انتفاخ',    icon: <Wind className="w-4 h-4" /> },
+    { key: 'moodswings', en: 'Mood swings',  fr: "Sautes d'humeur", ar: 'تقلبات المزاج',  icon: <Frown className="w-4 h-4" /> },
+    { key: 'backpain',   en: 'Back pain',    fr: 'Mal de dos', ar: 'آلام الظهر',       icon: <ArrowDown className="w-4 h-4" /> },
+    { key: 'nausea',     en: 'Nausea',       fr: 'Nausée', ar: 'غثيان',           icon: <Thermometer className="w-4 h-4" /> },
+    { key: 'insomnia',   en: 'Insomnia',     fr: 'Insomnie', ar: 'أرق',         icon: <Moon className="w-4 h-4" /> },
+    { key: 'cravings',   en: 'Cravings',     fr: 'Envies', ar: 'رغبات مفاجئة للأكل',           icon: <Cookie className="w-4 h-4" /> },
+    { key: 'acne',       en: 'Acne',         fr: 'Acné', ar: 'حب الشباب',             icon: <Smile className="w-4 h-4" /> },
+    { key: 'tender',     en: 'Breast tenderness', fr: 'Seins sensibles', ar: 'حساسية الثدي', icon: <Droplets className="w-4 h-4" /> },
   ];
 
   const dayChips = Array.from({ length: 14 }, (_, i) => ({
     daysAgo: i,
-    label: i === 0 ? L('Today', "Aujourd'hui") : i === 1 ? L('Yesterday', 'Hier') : L(`${i} days ago`, `Il y a ${i} jours`),
+    label: i === 0 ? L('Today', "Aujourd'hui", 'اليوم') : i === 1 ? L('Yesterday', 'Hier', 'أمس') : L(`${i} days ago`, `Il y a ${i} jours`, `قبل ${i} يوم`),
   }));
 
   const stepContent = () => {
@@ -101,20 +101,21 @@ export function PeriodOnboarding({ onComplete, onSkip, language }: OnboardingPro
             </div>
             <div>
               <h1 className="text-2xl font-bold text-foreground">
-                {L("Let's get to know your cycle", "Apprenons à connaître votre cycle")}
+                {L("Let's get to know your cycle", "Apprenons à connaître votre cycle", "لنتعرّف على دورتك")}
               </h1>
               <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
                 {L(
                   "Just a few questions so we can personalise your tracker and give you accurate predictions.",
-                  "Quelques questions pour personnaliser votre suivi et vous donner des prédictions précises."
+                  "Quelques questions pour personnaliser votre suivi et vous donner des prédictions précises.",
+                  "بضع أسئلة فقط لتخصيص متتبعك وتقديم توقعات دقيقة لك."
                 )}
               </p>
             </div>
             <div className="w-full space-y-2 text-left">
               {[
-                L('Predict your next period', 'Prédire vos prochaines règles'),
-                L('Track symptoms & moods', 'Suivre vos symptômes et humeurs'),
-                L('Understand your cycle phases', 'Comprendre vos phases de cycle'),
+                L('Predict your next period', 'Prédire vos prochaines règles', 'توقّع حيضك القادم'),
+                L('Track symptoms & moods', 'Suivre vos symptômes et humeurs', 'تتبّع الأعراض والمزاج'),
+                L('Understand your cycle phases', 'Comprendre vos phases de cycle', 'افهمي مراحل دورتك'),
               ].map((item) => (
                 <div key={item} className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-rose-50/60 border border-rose-100">
                   <Check className="w-4 h-4 text-rose-500 flex-shrink-0" />
@@ -130,10 +131,10 @@ export function PeriodOnboarding({ onComplete, onSkip, language }: OnboardingPro
           <div className="space-y-5">
             <div>
               <h2 className="text-xl font-bold text-foreground">
-                {L('When did your last period start?', 'Quand ont commencé vos dernières règles ?')}
+                {L('When did your last period start?', 'Quand ont commencé vos dernières règles ?', 'متى بدأ حيضك الأخير؟')}
               </h2>
               <p className="text-sm text-muted-foreground mt-1">
-                {L('This helps us predict your next period.', 'Cela nous aide à prédire vos prochaines règles.')}
+                {L('This helps us predict your next period.', 'Cela nous aide à prédire vos prochaines règles.', 'يساعدنا هذا على توقّع حيضك القادم.')}
               </p>
             </div>
             <div className="grid grid-cols-2 gap-2 max-h-72 overflow-y-auto overscroll-contain pr-1">
@@ -160,7 +161,7 @@ export function PeriodOnboarding({ onComplete, onSkip, language }: OnboardingPro
                     : 'border-border bg-muted/30 text-muted-foreground hover:border-rose-300'
                 }`}
               >
-                {L('More than 2 weeks ago', 'Il y a plus de 2 semaines')}
+                {L('More than 2 weeks ago', 'Il y a plus de 2 semaines', 'قبل أكثر من أسبوعين')}
               </button>
             </div>
           </div>
@@ -171,10 +172,10 @@ export function PeriodOnboarding({ onComplete, onSkip, language }: OnboardingPro
           <div className="space-y-5">
             <div>
               <h2 className="text-xl font-bold text-foreground">
-                {L('How long is your usual cycle?', 'Quelle est la durée habituelle de votre cycle ?')}
+                {L('How long is your usual cycle?', 'Quelle est la durée habituelle de votre cycle ?', 'ما طول دورتك المعتادة؟')}
               </h2>
               <p className="text-sm text-muted-foreground mt-1">
-                {L('Count from day 1 of your period to the day before your next one.', 'Du 1er jour de vos règles jusqu\'à la veille des suivantes.')}
+                {L('Count from day 1 of your period to the day before your next one.', 'Du 1er jour de vos règles jusqu\'à la veille des suivantes.', 'احسبي من اليوم الأول لحيضك حتى اليوم السابق للحيض التالي.')}
               </p>
             </div>
             <div className="space-y-2">
@@ -189,10 +190,10 @@ export function PeriodOnboarding({ onComplete, onSkip, language }: OnboardingPro
                       : 'border-border bg-muted/30 text-muted-foreground hover:border-rose-300'
                   }`}
                 >
-                  <span>{language === 'fr' ? opt.label.fr : opt.label.en}</span>
+                  <span>{language === 'ar' ? opt.label.ar ?? opt.label.en : language === 'fr' ? opt.label.fr : opt.label.en}</span>
                   {opt.common && (
                     <span className="text-[10px] font-semibold uppercase tracking-wide text-rose-400 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-full">
-                      {L('Most common', 'Le plus courant')}
+                      {L('Most common', 'Le plus courant', 'الأكثر شيوعًا')}
                     </span>
                   )}
                 </button>
@@ -206,10 +207,10 @@ export function PeriodOnboarding({ onComplete, onSkip, language }: OnboardingPro
           <div className="space-y-5">
             <div>
               <h2 className="text-xl font-bold text-foreground">
-                {L('How long does your period usually last?', 'Combien de jours durent habituellement vos règles ?')}
+                {L('How long does your period usually last?', 'Combien de jours durent habituellement vos règles ?', 'كم تستمر مدة حيضك عادة؟')}
               </h2>
               <p className="text-sm text-muted-foreground mt-1">
-                {L('Include lighter days too.', 'Incluez aussi les jours plus légers.')}
+                {L('Include lighter days too.', 'Incluez aussi les jours plus légers.', 'أضيفي الأيام الخفيفة أيضًا.')}
               </p>
             </div>
             <div className="space-y-2">
@@ -224,10 +225,10 @@ export function PeriodOnboarding({ onComplete, onSkip, language }: OnboardingPro
                       : 'border-border bg-muted/30 text-muted-foreground hover:border-rose-300'
                   }`}
                 >
-                  <span>{language === 'fr' ? opt.label.fr : opt.label.en}</span>
+                  <span>{language === 'ar' ? opt.label.ar ?? opt.label.en : language === 'fr' ? opt.label.fr : opt.label.en}</span>
                   {opt.common && (
                     <span className="text-[10px] font-semibold uppercase tracking-wide text-rose-400 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-full">
-                      {L('Average', 'Moyenne')}
+                      {L('Average', 'Moyenne', 'المتوسط')}
                     </span>
                   )}
                 </button>
@@ -241,10 +242,10 @@ export function PeriodOnboarding({ onComplete, onSkip, language }: OnboardingPro
           <div className="space-y-5">
             <div>
               <h2 className="text-xl font-bold text-foreground">
-                {L('Which symptoms do you usually experience?', 'Quels symptômes ressentez-vous habituellement ?')}
+                {L('Which symptoms do you usually experience?', 'Quels symptômes ressentez-vous habituellement ?', 'ما الأعراض التي تعانينها عادة؟')}
               </h2>
               <p className="text-sm text-muted-foreground mt-1">
-                {L('Select all that apply. You can always add more later.', 'Sélectionnez tout ce qui s\'applique. Vous pouvez en ajouter plus tard.')}
+                {L('Select all that apply. You can always add more later.', 'Sélectionnez tout ce qui s\'applique. Vous pouvez en ajouter plus tard.', 'اختاري كل ما ينطبق. يمكنك دائمًا إضافة المزيد لاحقًا.')}
               </p>
             </div>
             <div className="grid grid-cols-2 gap-2">
@@ -262,7 +263,7 @@ export function PeriodOnboarding({ onComplete, onSkip, language }: OnboardingPro
                     }`}
                   >
                     <span className="flex-shrink-0">{s.icon}</span>
-                    <span className="truncate">{language === 'fr' ? s.fr : s.en}</span>
+                    <span className="truncate">{language === 'ar' ? s.ar ?? s.en : language === 'fr' ? s.fr : s.en}</span>
                     {active && <Check className="w-3.5 h-3.5 ml-auto flex-shrink-0 text-rose-500" />}
                   </button>
                 );
@@ -279,27 +280,28 @@ export function PeriodOnboarding({ onComplete, onSkip, language }: OnboardingPro
             </div>
             <div>
               <h2 className="text-2xl font-bold text-foreground">
-                {L("You're all set!", "C'est prêt !")}
+                {L("You're all set!", "C'est prêt !", "كل شيء جاهز!")}
               </h2>
               <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
                 {L(
                   "Your tracker is personalised. Log daily to get better predictions over time.",
-                  "Votre suivi est personnalisé. Enregistrez chaque jour pour améliorer les prédictions au fil du temps."
+                  "Votre suivi est personnalisé. Enregistrez chaque jour pour améliorer les prédictions au fil du temps.",
+                  "تم تخصيص متتبعك. سجّلي يوميًا للحصول على توقعات أفضل مع مرور الوقت."
                 )}
               </p>
             </div>
             <div className="w-full space-y-2.5 text-left text-sm">
               <div className="flex items-center justify-between px-4 py-2.5 rounded-xl bg-muted/40 border border-border">
-                <span className="text-muted-foreground">{L('Cycle length', 'Durée du cycle')}</span>
-                <span className="font-semibold text-foreground">{cycleLength ?? 28} {L('days', 'jours')}</span>
+                <span className="text-muted-foreground">{L('Cycle length', 'Durée du cycle', 'طول الدورة')}</span>
+                <span className="font-semibold text-foreground">{cycleLength ?? 28} {L('days', 'jours', 'أيام')}</span>
               </div>
               <div className="flex items-center justify-between px-4 py-2.5 rounded-xl bg-muted/40 border border-border">
-                <span className="text-muted-foreground">{L('Period duration', 'Durée des règles')}</span>
-                <span className="font-semibold text-foreground">{periodLength ?? 5} {L('days', 'jours')}</span>
+                <span className="text-muted-foreground">{L('Period duration', 'Durée des règles', 'مدة الحيض')}</span>
+                <span className="font-semibold text-foreground">{periodLength ?? 5} {L('days', 'jours', 'أيام')}</span>
               </div>
               {selectedSymptoms.length > 0 && (
                 <div className="flex items-center justify-between px-4 py-2.5 rounded-xl bg-muted/40 border border-border">
-                  <span className="text-muted-foreground">{L('Symptoms tracked', 'Symptômes suivis')}</span>
+                  <span className="text-muted-foreground">{L('Symptoms tracked', 'Symptômes suivis', 'أعراض يتم تتبعها')}</span>
                   <span className="font-semibold text-foreground">{selectedSymptoms.length}</span>
                 </div>
               )}
@@ -329,7 +331,7 @@ export function PeriodOnboarding({ onComplete, onSkip, language }: OnboardingPro
               className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
               <ChevronLeft className="w-4 h-4" />
-              {L('Back', 'Retour')}
+              {L('Back', 'Retour', 'رجوع')}
             </button>
           )}
         </div>
@@ -346,7 +348,7 @@ export function PeriodOnboarding({ onComplete, onSkip, language }: OnboardingPro
             onClick={onSkip}
             className="text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
-            {L('Skip', 'Passer')}
+            {L('Skip', 'Passer', 'تخطي')}
           </button>
         </div>
       </div>
@@ -387,12 +389,12 @@ export function PeriodOnboarding({ onComplete, onSkip, language }: OnboardingPro
           className="w-full py-4 rounded-2xl bg-rose-500 text-white text-base font-semibold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-rose-600 transition-colors"
         >
           {step === 0
-            ? L("Let's start", "Commençons")
+            ? L("Let's start", "Commençons", "لنبدأ")
             : step === 4
-            ? L('Continue', 'Continuer')
+            ? L('Continue', 'Continuer', 'متابعة')
             : step === TOTAL_STEPS - 1
-            ? L('Open my tracker', 'Ouvrir mon suivi')
-            : L('Continue', 'Continuer')}
+            ? L('Open my tracker', 'Ouvrir mon suivi', 'افتح متتبعي')
+            : L('Continue', 'Continuer', 'متابعة')}
         </button>
         {step === 4 && (
           <button
@@ -400,7 +402,7 @@ export function PeriodOnboarding({ onComplete, onSkip, language }: OnboardingPro
             onClick={next}
             className="w-full mt-2 py-3 text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
-            {L('Skip for now', 'Passer pour l\'instant')}
+            {L('Skip for now', 'Passer pour l\'instant', 'تخطي الآن')}
           </button>
         )}
       </div>

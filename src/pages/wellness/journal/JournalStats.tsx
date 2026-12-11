@@ -4,7 +4,7 @@ import { MOODS } from './journalConstants';
 
 interface JournalStatsProps {
   stats: any;
-  tr: (obj: { en: string; fr: string }) => string;
+  tr: (obj: { en: string; fr: string; ar?: string }) => string;
 }
 
 export function JournalStats({ stats, tr }: JournalStatsProps) {
@@ -13,10 +13,10 @@ export function JournalStats({ stats, tr }: JournalStatsProps) {
       {/* Summary cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {[
-          { icon: <BookOpen className="w-4 h-4 sm:w-5 sm:h-5" />, label: tr({ en: 'Total entries', fr: 'Total entrées' }), value: stats?.total ?? 0, sub: tr({ en: 'journal entries', fr: 'entrées de journal' }) },
-          { icon: <Flame className="w-4 h-4 sm:w-5 sm:h-5" />,   label: tr({ en: 'Streak', fr: 'Série' }),         value: stats?.streak ?? 0, sub: tr({ en: 'consecutive days', fr: 'jours consécutifs' }) },
-          { icon: <BarChart2 className="w-4 h-4 sm:w-5 sm:h-5" />,label: tr({ en: 'Moods', fr: 'Humeurs' }),       value: Object.keys(stats?.moodCounts ?? {}).length, sub: tr({ en: 'types recorded', fr: 'types enregistrés' }) },
-          { icon: <Tag className="w-4 h-4 sm:w-5 sm:h-5" />,     label: tr({ en: 'Tags', fr: 'Étiquettes' }),      value: Object.keys(stats?.tagCounts ?? {}).length, sub: tr({ en: 'unique tags', fr: 'étiquettes uniques' }) },
+          { icon: <BookOpen className="w-4 h-4 sm:w-5 sm:h-5" />, label: tr({ en: 'Total entries', fr: 'Total entrées', ar: 'إجمالي الإدخالات' }), value: stats?.total ?? 0, sub: tr({ en: 'journal entries', fr: 'entrées de journal', ar: 'إدخالات في اليوميات' }) },
+          { icon: <Flame className="w-4 h-4 sm:w-5 sm:h-5" />,   label: tr({ en: 'Streak', fr: 'Série', ar: 'سلسلة الأيام' }),         value: stats?.streak ?? 0, sub: tr({ en: 'consecutive days', fr: 'jours consécutifs', ar: 'أيام متتالية' }) },
+          { icon: <BarChart2 className="w-4 h-4 sm:w-5 sm:h-5" />,label: tr({ en: 'Moods', fr: 'Humeurs', ar: 'المزاج' }),       value: Object.keys(stats?.moodCounts ?? {}).length, sub: tr({ en: 'types recorded', fr: 'types enregistrés', ar: 'أنواع مسجلة' }) },
+          { icon: <Tag className="w-4 h-4 sm:w-5 sm:h-5" />,     label: tr({ en: 'Tags', fr: 'Étiquettes', ar: 'الوسوم' }),      value: Object.keys(stats?.tagCounts ?? {}).length, sub: tr({ en: 'unique tags', fr: 'étiquettes uniques', ar: 'وسوم فريدة' }) },
         ].map(({ icon, label, value, sub }) => (
           <div key={label} className="islamic-card p-3 sm:p-4 flex items-center justify-between gap-2">
             <div className="min-w-0">
@@ -33,7 +33,7 @@ export function JournalStats({ stats, tr }: JournalStatsProps) {
       {Object.keys(stats?.moodCounts ?? {}).length > 0 && (
         <div className="islamic-card p-4 sm:p-5">
           <h2 className="text-sm font-semibold text-foreground mb-4">
-            {tr({ en: 'Mood distribution', fr: 'Répartition des humeurs' })}
+            {tr({ en: 'Mood distribution', fr: 'Répartition des humeurs', ar: 'توزيع المزاج' })}
           </h2>
           <div className="space-y-2.5">
             {MOODS.filter((m) => (stats?.moodCounts ?? {})[m.key]).map((m) => {
@@ -59,7 +59,7 @@ export function JournalStats({ stats, tr }: JournalStatsProps) {
       {Object.keys(stats?.tagCounts ?? {}).length > 0 && (
         <div className="islamic-card p-4 sm:p-5">
           <h2 className="text-sm font-semibold text-foreground mb-4">
-            {tr({ en: 'Top tags', fr: 'Étiquettes populaires' })}
+            {tr({ en: 'Top tags', fr: 'Étiquettes populaires', ar: 'أكثر الوسوم استخدامًا' })}
           </h2>
           <div className="flex flex-wrap gap-2">
             {Object.entries(stats?.tagCounts ?? {})

@@ -2,7 +2,7 @@ import { BarChart2 } from 'lucide-react';
 import { SYMPTOMS } from './constants';
 
 interface PeriodAnalyticsProps {
-  tr: (obj: { en: string; fr: string }) => string;
+  tr: (obj: { en: string; fr: string; ar?: string }) => string;
   analytics: any;
 }
 
@@ -13,16 +13,16 @@ export function PeriodAnalytics({ tr, analytics }: PeriodAnalyticsProps) {
         <div className="islamic-card p-8 text-center">
           <BarChart2 className="w-8 h-8 text-muted-foreground mx-auto mb-3" />
           <p className="text-sm text-muted-foreground">
-            {tr({ en: 'Not enough data yet. Log a few cycles first.', fr: "Pas encore assez de données. Enregistrez quelques cycles d'abord." })}
+            {tr({ en: 'Not enough data yet. Log a few cycles first.', fr: "Pas encore assez de données. Enregistrez quelques cycles d'abord.", ar: 'لا توجد بيانات كافية بعد. سجّل بضع دورات أولًا.' })}
           </p>
         </div>
       ) : (
         <>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
             {[
-              { label: tr({ en: 'Avg cycle', fr: 'Cycle moy.' }), value: `${analytics.avgCycleLength}`, sub: tr({ en: 'days', fr: 'jours' }) },
-              { label: tr({ en: 'Avg period', fr: 'Règles moy.' }), value: `${analytics.avgPeriodLength}`, sub: tr({ en: 'days', fr: 'jours' }) },
-              { label: tr({ en: 'Cycles tracked', fr: 'Cycles suivis' }), value: `${analytics.totalCycles}`, sub: tr({ en: 'total', fr: 'total' }) },
+              { label: tr({ en: 'Avg cycle', fr: 'Cycle moy.', ar: 'متوسط الدورة' }), value: `${analytics.avgCycleLength}`, sub: tr({ en: 'days', fr: 'jours', ar: 'أيام' }) },
+              { label: tr({ en: 'Avg period', fr: 'Règles moy.', ar: 'متوسط الحيض' }), value: `${analytics.avgPeriodLength}`, sub: tr({ en: 'days', fr: 'jours', ar: 'أيام' }) },
+              { label: tr({ en: 'Cycles tracked', fr: 'Cycles suivis', ar: 'دورات متتبعة' }), value: `${analytics.totalCycles}`, sub: tr({ en: 'total', fr: 'total', ar: 'المجموع' }) },
             ].map(({ label, value, sub }) => (
               <div key={label} className="islamic-card p-3 sm:p-4">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground mb-1">{label}</p>
@@ -35,7 +35,7 @@ export function PeriodAnalytics({ tr, analytics }: PeriodAnalyticsProps) {
           {analytics.cycleLengths.length > 1 && (
             <div className="islamic-card p-4 sm:p-5">
               <h2 className="text-sm font-semibold text-foreground mb-4">
-                {tr({ en: 'Cycle lengths', fr: 'Durées des cycles' })}
+                {tr({ en: 'Cycle lengths', fr: 'Durées des cycles', ar: 'أطوال الدورات' })}
               </h2>
               {/* Horizontally scrollable so bars don't squish on mobile */}
               <div className="overflow-x-auto">
@@ -63,7 +63,7 @@ export function PeriodAnalytics({ tr, analytics }: PeriodAnalyticsProps) {
           {Object.keys(analytics.symptomCounts).length > 0 && (
             <div className="islamic-card p-4 sm:p-5">
               <h2 className="text-sm font-semibold text-foreground mb-4">
-                {tr({ en: 'Most common symptoms', fr: 'Symptômes les plus fréquents' })}
+                {tr({ en: 'Most common symptoms', fr: 'Symptômes les plus fréquents', ar: 'أكثر الأعراض شيوعًا' })}
               </h2>
               <div className="space-y-2.5">
                 {Object.entries(analytics.symptomCounts)

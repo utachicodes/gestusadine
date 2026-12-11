@@ -15,7 +15,7 @@ interface JournalCalendarProps {
   selectedDate: Date;
   setSelectedDate: (v: Date) => void;
   selectedDateEntry: any;
-  tr: (obj: { en: string; fr: string }) => string;
+  tr: (obj: { en: string; fr: string; ar?: string }) => string;
   getMoodDef: (key?: string | null) => MoodDef | undefined;
   setTab: (v: any) => void;
 }
@@ -104,7 +104,7 @@ export function JournalCalendar({
           {format(selectedDate, 'dd MMM yyyy')}
         </p>
         {selectedDateEntry === undefined ? (
-          <p className="text-sm text-muted-foreground">{tr({ en: 'Loading…', fr: 'Chargement…' })}</p>
+          <p className="text-sm text-muted-foreground">{tr({ en: 'Loading…', fr: 'Chargement…', ar: 'جارٍ التحميل…' })}</p>
         ) : selectedDateEntry ? (
           <div className="space-y-2">
             {selectedDateEntry.title && (
@@ -117,7 +117,7 @@ export function JournalCalendar({
               return (
                 <div className="flex items-center gap-1.5 text-muted-foreground">
                   <Icon className="w-4 h-4" />
-                  <span className="text-xs">{tr({ en: moodDef.en, fr: moodDef.fr })}</span>
+                  <span className="text-xs">{tr({ en: moodDef.en, fr: moodDef.fr, ar: moodDef.ar })}</span>
                 </div>
               );
             })()}
@@ -133,11 +133,11 @@ export function JournalCalendar({
         ) : (
           <div className="text-center py-4">
             <p className="text-sm text-muted-foreground mb-3">
-              {tr({ en: 'No entry for this day.', fr: 'Pas d\'entrée pour ce jour.' })}
+              {tr({ en: 'No entry for this day.', fr: 'Pas d\'entrée pour ce jour.', ar: 'لا يوجد إدخال لهذا اليوم.' })}
             </p>
             {isToday(selectedDate) && (
               <button onClick={() => setTab('today')} className="btn-islamic text-sm">
-                {tr({ en: 'Write today\'s entry', fr: "Écrire l'entrée d'aujourd'hui" })}
+                {tr({ en: 'Write today\'s entry', fr: "Écrire l'entrée d'aujourd'hui", ar: 'كتابة إدخال اليوم' })}
               </button>
             )}
           </div>

@@ -2,7 +2,7 @@ import { format } from 'date-fns';
 import { FLOW_OPTIONS, SYMPTOMS, MOODS } from './constants';
 
 interface PeriodLogProps {
-  tr: (obj: { en: string; fr: string }) => string;
+  tr: (obj: { en: string; fr: string; ar?: string }) => string;
   logFlow: string | undefined;
   setLogFlow: (v: string | undefined) => void;
   logMood: string | undefined;
@@ -21,7 +21,7 @@ export function PeriodLog({ tr, logFlow, setLogFlow, logMood, setLogMood, logSym
     <div className="islamic-card p-4 sm:p-6 space-y-5">
       <div className="flex items-center justify-between">
         <h2 className="text-sm font-semibold text-foreground">
-          {tr({ en: 'Log today', fr: "Journée d'aujourd'hui" })}
+          {tr({ en: 'Log today', fr: "Journée d'aujourd'hui", ar: 'تسجيل اليوم' })}
         </h2>
         <span className="text-xs text-muted-foreground">{format(new Date(), 'dd MMM yyyy')}</span>
       </div>
@@ -29,7 +29,7 @@ export function PeriodLog({ tr, logFlow, setLogFlow, logMood, setLogMood, logSym
       {/* Flow */}
       <div>
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground mb-2">
-          {tr({ en: 'Flow', fr: 'Flux' })}
+          {tr({ en: 'Flow', fr: 'Flux', ar: 'التدفق' })}
         </p>
         <div className="flex flex-wrap gap-2">
           {FLOW_OPTIONS.map((f) => (
@@ -40,7 +40,7 @@ export function PeriodLog({ tr, logFlow, setLogFlow, logMood, setLogMood, logSym
                 logFlow === f.key ? f.color + ' shadow-sm' : 'border-border bg-muted/30 text-muted-foreground hover:border-primary/40'
               }`}
             >
-              {tr({ en: f.en, fr: f.fr })}
+              {tr({ en: f.en, fr: f.fr, ar: f.ar })}
             </button>
           ))}
         </div>
@@ -49,7 +49,7 @@ export function PeriodLog({ tr, logFlow, setLogFlow, logMood, setLogMood, logSym
       {/* Mood */}
       <div>
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground mb-2">
-          {tr({ en: 'Mood', fr: 'Humeur' })}
+          {tr({ en: 'Mood', fr: 'Humeur', ar: 'المزاج' })}
         </p>
         <div className="flex flex-wrap gap-2">
           {MOODS.map((m) => (
@@ -63,7 +63,7 @@ export function PeriodLog({ tr, logFlow, setLogFlow, logMood, setLogMood, logSym
               }`}
             >
                <span>{m.icon}</span>
-              <span>{tr({ en: m.en, fr: m.fr })}</span>
+              <span>{tr({ en: m.en, fr: m.fr, ar: m.ar })}</span>
             </button>
           ))}
         </div>
@@ -72,7 +72,7 @@ export function PeriodLog({ tr, logFlow, setLogFlow, logMood, setLogMood, logSym
       {/* Symptoms */}
       <div>
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground mb-2">
-          {tr({ en: 'Symptoms', fr: 'Symptômes' })}
+          {tr({ en: 'Symptoms', fr: 'Symptômes', ar: 'الأعراض' })}
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
           {SYMPTOMS.map((s) => {
@@ -88,7 +88,7 @@ export function PeriodLog({ tr, logFlow, setLogFlow, logMood, setLogMood, logSym
                 }`}
               >
                  <span>{s.icon}</span>
-                <span>{tr({ en: s.en, fr: s.fr })}</span>
+                <span>{tr({ en: s.en, fr: s.fr, ar: s.ar })}</span>
               </button>
             );
           })}
@@ -98,7 +98,7 @@ export function PeriodLog({ tr, logFlow, setLogFlow, logMood, setLogMood, logSym
       {/* Temperature */}
       <div>
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground mb-2">
-          {tr({ en: 'Basal body temperature (°C)', fr: 'Température basale (°C)' })}
+          {tr({ en: 'Basal body temperature (°C)', fr: 'Température basale (°C)', ar: 'درجة حرارة الجسم القاعدية (°C)' })}
         </p>
         <input
           type="number"
@@ -115,19 +115,19 @@ export function PeriodLog({ tr, logFlow, setLogFlow, logMood, setLogMood, logSym
       {/* Notes */}
       <div>
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground mb-2">
-          {tr({ en: 'Notes', fr: 'Notes' })}
+          {tr({ en: 'Notes', fr: 'Notes', ar: 'ملاحظات' })}
         </p>
         <textarea
           value={logNotes}
           onChange={(e) => setLogNotes(e.target.value)}
-          placeholder={tr({ en: 'Optional notes…', fr: 'Notes facultatives…' })}
+          placeholder={tr({ en: 'Optional notes…', fr: 'Notes facultatives…', ar: 'ملاحظات اختيارية…' })}
           rows={3}
           className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground text-base focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all resize-none placeholder:text-muted-foreground/50"
         />
       </div>
 
       <button onClick={handleSaveLog} className="btn-islamic w-full sm:w-auto">
-        {tr({ en: 'Save log', fr: 'Enregistrer' })}
+        {tr({ en: 'Save log', fr: 'Enregistrer', ar: 'حفظ التسجيل' })}
       </button>
     </div>
   );

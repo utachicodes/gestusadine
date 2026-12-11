@@ -215,17 +215,18 @@ export default function SurahView() {
           <div className="text-center py-20">
             <AlertTriangle className="h-14 w-14 mx-auto text-muted-foreground/40 mb-4" />
             <h1 className="text-2xl font-bold text-foreground">
-              {tr({ en: 'Surah not found', fr: 'Sourate introuvable' })}
+              {tr({ en: 'Surah not found', fr: 'Sourate introuvable', ar: 'السورة غير موجودة' })}
             </h1>
             <p className="mt-2 text-muted-foreground">
               {tr({
                 en: 'The surah number is invalid. Please pick one from the list.',
                 fr: 'Le numéro de sourate est invalide. Veuillez en choisir une dans la liste.',
+                ar: 'رقم السورة غير صالح. يرجى اختيار سورة من القائمة.',
               })}
             </p>
             <Button className="btn-islamic mt-6" onClick={() => navigate('/quran')}>
               <ArrowLeft className="h-4 w-4" />
-              {tr({ en: 'Back to all surahs', fr: 'Retour à toutes les sourates' })}
+              {tr({ en: 'Back to all surahs', fr: 'Retour à toutes les sourates', ar: 'عودة إلى جميع السور' })}
             </Button>
           </div>
         </section>
@@ -235,8 +236,8 @@ export default function SurahView() {
 
   const revelationLabel: Loc =
     surah!.revelation === 'Meccan'
-      ? { en: 'Meccan', fr: 'Mecquoise' }
-      : { en: 'Medinan', fr: 'Médinoise' };
+      ? { en: 'Meccan', fr: 'Mecquoise', ar: 'مكية' }
+      : { en: 'Medinan', fr: 'Médinoise', ar: 'مدنية' };
 
   // Show Bismillah header except At-Tawbah (9). For Al-Fatihah (1) it is ayah 1
   // already, so we don't add a separate header line.
@@ -252,7 +253,7 @@ export default function SurahView() {
           className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
         >
           <ArrowLeft className="h-4 w-4" />
-          {tr({ en: 'All surahs', fr: 'Toutes les sourates' })}
+          {tr({ en: 'All surahs', fr: 'Toutes les sourates', ar: 'جميع السور' })}
         </button>
 
         {/* Header */}
@@ -266,7 +267,7 @@ export default function SurahView() {
                 <h1 className="text-2xl md:text-3xl font-bold text-foreground">{surah!.name}</h1>
                 <p className="text-muted-foreground">{surah!.englishName}</p>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  {surah!.verses} {tr({ en: 'verses', fr: 'versets' })} · {tr(revelationLabel)}
+                  {surah!.verses} {tr({ en: 'verses', fr: 'versets', ar: 'آيات' })} · {tr(revelationLabel)}
                 </p>
               </div>
             </div>
@@ -279,7 +280,7 @@ export default function SurahView() {
           <div className="mt-5 pt-5 border-t border-border flex flex-col sm:flex-row sm:items-center gap-3">
             <div className="sm:w-72">
               <Select value={translation} onValueChange={handleTranslationChange}>
-                <SelectTrigger aria-label={tr({ en: 'Translation', fr: 'Traduction' })}>
+                <SelectTrigger aria-label={tr({ en: 'Translation', fr: 'Traduction', ar: 'الترجمة' })}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -305,8 +306,8 @@ export default function SurahView() {
               >
                 <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-current' : ''}`} />
                 {isSaved
-                  ? tr({ en: 'Saved', fr: 'Enregistré' })
-                  : tr({ en: 'Save', fr: 'Enregistrer' })}
+                  ? tr({ en: 'Saved', fr: 'Enregistré', ar: 'المحفوظة' })
+                  : tr({ en: 'Save', fr: 'Enregistrer', ar: 'حفظ' })}
               </button>
 
               <a
@@ -316,7 +317,7 @@ export default function SurahView() {
                 className="btn-islamic-outlined"
               >
                 <ExternalLink className="h-4 w-4" />
-                {tr({ en: 'Open on Quran.com', fr: 'Ouvrir sur Quran.com' })}
+                {tr({ en: 'Open on Quran.com', fr: 'Ouvrir sur Quran.com', ar: 'فتح في Quran.com' })}
               </a>
             </div>
           </div>
@@ -326,22 +327,23 @@ export default function SurahView() {
         {loading ? (
           <div className="flex flex-col items-center justify-center py-24 text-muted-foreground">
             <Loader2 className="h-10 w-10 animate-spin text-primary" />
-            <p className="mt-4 text-sm">{tr({ en: 'Loading verses...', fr: 'Chargement des versets...' })}</p>
+            <p className="mt-4 text-sm">{tr({ en: 'Loading verses...', fr: 'Chargement des versets...', ar: 'جارٍ تحميل الآيات...' })}</p>
           </div>
         ) : error ? (
           <div className="text-center py-20">
             <AlertTriangle className="h-12 w-12 mx-auto text-muted-foreground/40 mb-4" />
             <p className="text-lg text-foreground font-medium">
-              {tr({ en: 'Unable to load this surah.', fr: 'Impossible de charger cette sourate.' })}
+              {tr({ en: 'Unable to load this surah.', fr: 'Impossible de charger cette sourate.', ar: 'تعذّر تحميل هذه السورة.' })}
             </p>
             <p className="mt-1 text-muted-foreground">
               {tr({
                 en: 'Please check your connection and try again.',
                 fr: 'Veuillez vérifier votre connexion et réessayer.',
+                ar: 'يرجى التحقق من اتصالك والمحاولة مرة أخرى.',
               })}
             </p>
             <Button className="btn-islamic mt-6" onClick={() => setReloadKey((k) => k + 1)}>
-              {tr({ en: 'Retry', fr: 'Réessayer' })}
+              {tr({ en: 'Retry', fr: 'Réessayer', ar: 'إعادة المحاولة' })}
             </Button>
           </div>
         ) : (
