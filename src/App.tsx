@@ -102,6 +102,7 @@ const App = () => {
                         <Route path="/data-compliance"  element={<AppShell><DataCompliance /></AppShell>} />
                         <Route path="/pricing"        element={<AppShell><Pricing /></AppShell>} />
                         <Route path="/s/:token"     element={<AppShell><SharedConversation /></AppShell>} />
+                        <Route path="/guest-chat"   element={<div className="h-[100dvh]"><ChatInterface guest /></div>} />
                         <Route path="/login"   element={<Login />} />
                         <Route path="/signup"  element={<Signup />} />
 

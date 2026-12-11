@@ -9,6 +9,11 @@ export const rateLimiter = new RateLimiter(components.rateLimiter, {
   signUp:        { kind: "fixed window", rate: 5,     period: MINUTE },
   // AI council
   councilAsk:    { kind: "token bucket", rate: 20,    period: MINUTE, capacity: 5 },
+  // Guest council chat (#79): per-device-key daily cap + global daily budget.
+  // The global bucket is the real cost brake (guest keys are rotatable by
+  // clearing localStorage; there is no reliable IP in a Convex action).
+  guestCouncil:  { kind: "fixed window", rate: 3,   period: DAY },
+  guestGlobal:   { kind: "fixed window", rate: 500, period: DAY, shards: 10 },
   chatMessages:  { kind: "token bucket", rate: 60,    period: MINUTE, capacity: 10 },
   llmTokens:     { kind: "token bucket", rate: 40000, period: MINUTE, shards: 10 },
   llmRequests:   { kind: "fixed window", rate: 1000,  period: MINUTE, shards: 10 },

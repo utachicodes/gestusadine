@@ -8,7 +8,8 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { useAuth } from '@/auth/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { getGuestKey } from '@/lib/guest';
 import { logger } from '@/lib/logger';
 import { useTr } from '@/lib/i18n';
 import { getErrorMessage } from '@/types/errors';
@@ -162,7 +163,7 @@ const CitedMarkdown = ({
   );
 };
 
-export const ChatInterface = () => {
+export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
   const [searchParams] = useSearchParams();
   // Deep-link target from the Cmd-K palette (?c=<conversationId>).
   const [activeConversationId, setActiveConversationId] = useState<Id<'conversations'> | null>(
@@ -174,7 +175,8 @@ export const ChatInterface = () => {
   // Prefill from the landing hero (?q=...) so a visitor's first question survives the login wall.
   const [input, setInput] = useState(() => searchParams.get('q') ?? '');
   const [isLoading, setIsLoading] = useState(false);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(() => !guest);
+  const [guestAnswers, setGuestAnswers] = useState(0);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const { user } = useAuth();
@@ -343,6 +345,7 @@ export const ChatInterface = () => {
         language,
         madhab,
         location: readStoredLocation(),
+        guestKey: guest ? getGuestKey() : undefined,
       });
 
       const finalContent = leaksIdentity(response) ? IDENTITY_FALLBACK : response;
@@ -358,8 +361,9 @@ export const ChatInterface = () => {
 
       setMessages((prev) => [...prev, botMessage]);
       recordCouncilAnswer(); // value moment for the install prompt (#88)
+      if (guest) setGuestAnswers((n) => n + 1);
 
-      if (!incognito) {
+      if (!incognito && !guest) {
         let conversationId = activeConversationId;
         if (!conversationId) {
           const title = truncate(userInput, 60);
@@ -603,14 +607,16 @@ export const ChatInterface = () => {
                                 </>
                               );
                             })()}
-                            <button
-                              type="button"
-                              onClick={() => handleReport(message)}
-                              className="mt-2 inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-amber-700 transition-colors"
-                            >
-                              <Flag className="h-3 w-3" />
-                              {tr({ en: 'Report an error', fr: 'Signaler une erreur' })}
-                            </button>
+                            {!guest && (
+                              <button
+                                type="button"
+                                onClick={() => handleReport(message)}
+                                className="mt-2 inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-amber-700 transition-colors"
+                              >
+                                <Flag className="h-3 w-3" />
+                                {tr({ en: 'Report an error', fr: 'Signaler une erreur' })}
+                              </button>
+                            )}
                           </>
                         ) : (
                           <div className="whitespace-pre-wrap">{message.content}</div>
@@ -674,14 +680,36 @@ export const ChatInterface = () => {
               canAskCouncil ? 'border-border bg-muted/50 text-muted-foreground' : 'border-amber-200 bg-amber-50 text-amber-800'
             }`}>
               <span>
-                {canAskCouncil
+                {guest
                   ? tr({
-                      en: monthlyLimit ? `${hourlyRemaining}/${hourlyLimit} this hour · ${dailyRemaining}/${dailyLimit} today · ${monthlyRemaining}/${monthlyLimit} this month` : `${hourlyRemaining}/${hourlyLimit} this hour · ${dailyRemaining}/${dailyLimit} today`,
-                      fr: monthlyLimit ? `${hourlyRemaining}/${hourlyLimit} cette heure · ${dailyRemaining}/${dailyLimit} aujourd'hui · ${monthlyRemaining}/${monthlyLimit} ce mois-ci` : `${hourlyRemaining}/${hourlyLimit} cette heure · ${dailyRemaining}/${dailyLimit} aujourd'hui`,
+                      en: 'Free guest questions — a few per day. Create a free account for more.',
+                      fr: 'Questions gratuites invité — quelques-unes par jour. Créez un compte gratuit pour continuer.',
                     })
-                  : tr({ en: 'Rate limit reached. Please wait a moment.', fr: 'Limite atteinte. Veuillez patienter.' })}
+                  : canAskCouncil
+                    ? tr({
+                        en: monthlyLimit ? `${hourlyRemaining}/${hourlyLimit} this hour · ${dailyRemaining}/${dailyLimit} today · ${monthlyRemaining}/${monthlyLimit} this month` : `${hourlyRemaining}/${hourlyLimit} this hour · ${dailyRemaining}/${dailyLimit} today`,
+                        fr: monthlyLimit ? `${hourlyRemaining}/${hourlyLimit} cette heure · ${dailyRemaining}/${dailyLimit} aujourd'hui · ${monthlyRemaining}/${monthlyLimit} ce mois-ci` : `${hourlyRemaining}/${hourlyLimit} cette heure · ${dailyRemaining}/${dailyLimit} aujourd'hui`,
+                      })
+                    : tr({ en: 'Rate limit reached. Please wait a moment.', fr: 'Limite atteinte. Veuillez patienter.' })}
               </span>
             </div>
+
+            {guest && guestAnswers >= 2 && (
+              <div className="mb-3 rounded-xl border border-emerald-200 bg-emerald-50 dark:border-emerald-900/50 dark:bg-emerald-900/20 px-4 py-3 text-center">
+                <p className="text-sm font-medium text-emerald-900 dark:text-emerald-100">
+                  {tr({
+                    en: 'Enjoying the Council? Create a free account to save and sync your conversations — and ask many more questions.',
+                    fr: 'Le Conseil vous plaît ? Créez un compte gratuit pour sauvegarder et synchroniser vos conversations — et poser bien plus de questions.',
+                  })}
+                </p>
+                <Link
+                  to="/signup"
+                  className="mt-2 inline-block rounded-full bg-emerald-900 px-5 py-1.5 text-xs font-semibold text-[#FAF7F0] hover:bg-emerald-800"
+                >
+                  {tr({ en: 'Create free account', fr: 'Créer un compte gratuit' })}
+                </Link>
+              </div>
+            )}
 
             <p className="mb-3 text-center text-[11px] leading-relaxed text-muted-foreground">
               {tr({

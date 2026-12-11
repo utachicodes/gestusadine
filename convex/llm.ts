@@ -8,6 +8,7 @@ import { classifyIntent } from "./intentClassifier";
 import { dispatchTool, formatNisabReply, formatPrayerTimesReply } from "./tools";
 import { computeNisab, type Nisab } from "./nisab";
 import { computePrayerTimesForChat } from "./prayerInline";
+import { rateLimiter } from "./rateLimiter";
 
 const FANAR_BASE = "https://api.fanar.qa/v1";
 const FANAR_MODEL = "Fanar";
@@ -156,11 +157,34 @@ export const generate = action({
       method: v.optional(v.number()),
       timezone: v.optional(v.string()),
     })),
+    // Guest chat (#79): random per-device key from localStorage. Only used
+    // when there is NO authenticated identity; signed-in users ignore it.
+    guestKey: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
     // ── Auth check ────────────────────────────────────────────────────────────
     const identity = await ctx.auth.getUserIdentity();
-    if (!identity) throw new ConvexError("Please sign in to use the assistant.");
+    const guestEnabled = process.env.GUEST_CHAT_ENABLED !== "false";
+    const isGuest = !identity && guestEnabled && !!args.guestKey;
+    if (!identity && !isGuest) throw new ConvexError("Please sign in to use the assistant.");
+
+    // ── Guest limits (#79): per-key daily cap + global daily budget ──────────
+    if (isGuest) {
+      const guestKey = args.guestKey!;
+      if (!/^[A-Za-z0-9-]{8,64}$/.test(guestKey)) {
+        throw new ConvexError("Please sign in to use the assistant.");
+      }
+      const lang = (args.language || "en").toLowerCase();
+      try {
+        await rateLimiter.limit(ctx, "guestGlobal", { key: "global", throws: true });
+        await rateLimiter.limit(ctx, "guestCouncil", { key: guestKey, throws: true });
+      } catch {
+        if (lang.startsWith("fr")) {
+          throw new ConvexError("Limite de questions gratuites atteinte pour aujourd'hui. Créez un compte gratuit pour continuer.");
+        }
+        throw new ConvexError("You've reached today's free question limit. Create a free account to continue.");
+      }
+    }
 
     // ── Input validation ──────────────────────────────────────────────────────
     if (args.messages.length > 50) {
@@ -268,8 +292,10 @@ export const generate = action({
       // Fall through to LLM with RAG if no dua found in database
     }
 
-    // ── Quota enforcement ─────────────────────────────────────────────────────
-    await ctx.runQuery(internal.subscription.checkCouncilQuota);
+    // ── Quota enforcement (guests already limited above) ──────────────────────
+    if (!isGuest) {
+      await ctx.runQuery(internal.subscription.checkCouncilQuota);
+    }
 
     if (!apiKey) {
       console.error("[fanar] FANAR_API_KEY not configured");
@@ -359,7 +385,9 @@ export const generate = action({
     }
 
     // ── Charge quota ──────────────────────────────────────────────────────────
-    await ctx.runMutation(internal.subscription.incrementCouncilUsage);
+    if (!isGuest) {
+      await ctx.runMutation(internal.subscription.incrementCouncilUsage);
+    }
     return finalResponse;
   },
 });
