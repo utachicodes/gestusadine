@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Send, BookOpen, ShieldCheck, Coins, MoonStar, type LucideIcon } from 'lucide-react';
 import { useTr, type Loc } from '@/lib/i18n';
+import { useAuth } from '@/auth/AuthContext';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -46,9 +47,13 @@ const HeroSection = () => {
   const tr = useTr();
   const [prompt, setPrompt] = useState('');
 
+  const { isAuthenticated } = useAuth();
   const ask = (question: string) => {
     const q = question.trim();
-    navigate(q ? `/chat?q=${encodeURIComponent(q)}` : '/chat');
+    // Signed out: capped guest chat (#79) instead of the login wall.
+    // Signed in: the full Council at /chat.
+    const base = isAuthenticated ? '/chat' : '/guest-chat';
+    navigate(q ? `${base}?q=${encodeURIComponent(q)}` : base);
   };
 
   return (
@@ -160,8 +165,8 @@ const HeroSection = () => {
 
             <p className="mt-5 text-[11px] leading-relaxed text-stone-400">
               {tr({
-                en: 'Answers are educational guidance grounded in Qur’an and hadith — verify formal rulings with a qualified scholar. A free account is needed to chat.',
-                fr: 'Les réponses sont une aide éducative ancrée dans le Coran et le hadith — vérifiez les avis formels auprès d’un savant qualifié. Un compte gratuit est nécessaire pour discuter.',
+                en: 'Answers are educational guidance grounded in Qur’an and hadith — verify formal rulings with a qualified scholar. Guest questions are capped per day; a free account raises your limits.',
+                fr: 'Les réponses sont une aide éducative ancrée dans le Coran et le hadith — vérifiez les avis formels auprès d’un savant qualifié. Les questions invité sont limitées par jour ; un compte gratuit augmente vos limites.',
               })}
             </p>
           </motion.div>
