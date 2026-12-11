@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { useLanguage } from "@/contexts/LanguageContext";
 import { councilAnswerCount } from "@/lib/valueMoments";
+import { useTr } from "@/lib/i18n";
 import { X, Download } from "lucide-react";
 
 interface BeforeInstallPromptEvent extends Event {
@@ -26,7 +26,7 @@ function isIOSDevice(): boolean {
 }
 
 export const InstallPrompt = () => {
-  const { language } = useLanguage();
+  const tr = useTr();
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null);
   const [visible, setVisible] = useState(false);
 
@@ -88,18 +88,22 @@ export const InstallPrompt = () => {
         </div>
         <div className="flex-1 min-w-0">
           <p className="text-sm font-semibold text-stone-900">
-            {language === "fr" ? "Installer XamSaDine" : "Install XamSaDine"}
+            {tr({ en: "Install XamSaDine", fr: "Installer XamSaDine", ar: "تثبيت XamSaDine" })}
           </p>
           <p className="text-xs text-stone-500 mt-0.5 leading-relaxed">
-            {language === "fr"
-              ? "Ajoute l'app à ton écran d'accueil — plus rapide, et fonctionne hors ligne."
-              : "Add it to your home screen — faster, and works offline."}
+            {tr({
+              en: "Add it to your home screen — faster, and works offline.",
+              fr: "Ajoute l'app à ton écran d'accueil — plus rapide, et fonctionne hors ligne.",
+              ar: "أضفه إلى شاشتك الرئيسية — أسرع، ويعمل دون اتصال.",
+            })}
           </p>
           {ios && !deferred ? (
             <p className="text-xs text-stone-500 mt-3 leading-relaxed">
-              {language === "fr"
-                ? "Sur iOS : touchez Partager, puis « Sur l’écran d’accueil »."
-                : "On iOS: tap Share, then “Add to Home Screen”."}
+              {tr({
+                en: "On iOS: tap Share, then “Add to Home Screen”.",
+                fr: "Sur iOS : touchez Partager, puis « Sur l’écran d’accueil ».",
+                ar: "على iOS: اضغط مشاركة، ثم «الإضافة إلى الشاشة الرئيسية».",
+              })}
             </p>
           ) : null}
           <div className="flex items-center gap-2 mt-3">
@@ -108,20 +112,20 @@ export const InstallPrompt = () => {
                 onClick={install}
                 className="text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-1.5 rounded-full transition-colors"
               >
-                {language === "fr" ? "Installer" : "Install"}
+                {tr({ en: "Install", fr: "Installer", ar: "تثبيت" })}
               </button>
             )}
             <button
               onClick={dismiss}
               className="text-xs text-stone-400 hover:text-stone-600 px-2 py-1.5"
             >
-              {language === "fr" ? "Plus tard" : "Later"}
+              {tr({ en: "Later", fr: "Plus tard", ar: "لاحقًا" })}
             </button>
           </div>
         </div>
         <button
           onClick={dismiss}
-          aria-label="Dismiss"
+          aria-label={tr({ en: 'Dismiss', fr: 'Fermer', ar: 'إغلاق' })}
           className="text-stone-300 hover:text-stone-500 -mt-1 -mr-1 p-1"
         >
           <X className="w-4 h-4" />

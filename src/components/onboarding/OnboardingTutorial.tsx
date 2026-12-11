@@ -11,8 +11,10 @@ import { useIsMobile } from '@/hooks/use-mobile';
 interface Step {
   title: string;
   titleFr: string;
+  titleAr?: string;
   description: string;
   descriptionFr: string;
+  descriptionAr?: string;
   icon: React.ReactNode;
   targetSelector?: string;  // data-tour attribute value
   navigateTo?: string;      // navigate to this path before highlighting
@@ -23,16 +25,20 @@ const STEPS: Step[] = [
   {
     title: 'Welcome to XamSaDine',
     titleFr: 'Bienvenue sur XamSaDine',
+    titleAr: 'مرحبًا بك في XamSaDine',
     description: 'Your Islamic knowledge and wellness companion. Let us show you around in just a minute.',
     descriptionFr: 'Votre compagnon de connaissance islamique et de bien-être. Laissez-nous vous faire visiter en une minute.',
+    descriptionAr: 'رفيقك في المعرفة الإسلامية والعافية. دعنا نريك المنصة في دقيقة واحدة.',
     icon: <Sparkles className="w-8 h-8 text-emerald-600" />,
     position: 'center',
   },
   {
     title: 'Your Dashboard',
     titleFr: 'Votre tableau de bord',
+    titleAr: 'لوحة التحكم الخاصة بك',
     description: 'This is your home. See your daily content, prayer tracker, Quran progress, and streak at a glance.',
     descriptionFr: 'C\'est votre accueil. Consultez vos contenus quotidiens, votre suivi de prière, votre progression coranique et votre streak en un coup d\'œil.',
+    descriptionAr: 'هذا هو بيتك. اطّلع على محتواك اليومي ومتتبع الصلاة وتقدمك في القرآن وسلسلة أيامك في لمحةٍ واحدة.',
     icon: <BookOpen className="w-8 h-8 text-emerald-600" />,
     targetSelector: 'nav-dashboard',
     navigateTo: '/dashboard',
@@ -41,8 +47,10 @@ const STEPS: Step[] = [
   {
     title: 'The Council',
     titleFr: 'Le Conseil',
+    titleAr: 'المجلس',
     description: 'Ask any Islamic question and receive evidence-based answers from our AI council, grounded in Quran and authentic Hadith.',
     descriptionFr: 'Posez n\'importe quelle question islamique et recevez des réponses fondées sur des preuves de notre conseil d\'IA, ancré dans le Coran et les hadiths authentiques.',
+    descriptionAr: 'اطرح أي سؤالٍ إسلامي واحصل على إجاباتٍ موثّقة من مجلس الذكاء الاصطناعي، مستندةٍ إلى القرآن والحديث الصحيح.',
     icon: <MessageSquare className="w-8 h-8 text-emerald-600" />,
     targetSelector: 'nav-council',
     navigateTo: '/chat',
@@ -51,8 +59,10 @@ const STEPS: Step[] = [
   {
     title: 'Quran Reading',
     titleFr: 'Lecture du Coran',
+    titleAr: 'قراءة القرآن',
     description: 'Read, track your progress through all 114 surahs, and maintain a daily Quran reading streak.',
     descriptionFr: 'Lisez, suivez votre progression à travers les 114 sourates et maintenez une série de lectures quotidiennes du Coran.',
+    descriptionAr: 'اقرأ وتابع تقدمك في جميع السور الـ114 وحافظ على سلسلة قراءةٍ يومية للقرآن.',
     icon: <BookOpenText className="w-8 h-8 text-emerald-600" />,
     targetSelector: 'nav-quran',
     navigateTo: '/dashboard',
@@ -61,8 +71,10 @@ const STEPS: Step[] = [
   {
     title: 'Prayer Tracker',
     titleFr: 'Suivi des prières',
+    titleAr: 'متتبع الصلاة',
     description: 'Log your five daily prayers and build a consistent prayer habit. Your streak motivates you to stay consistent.',
     descriptionFr: 'Enregistrez vos cinq prières quotidiennes et construisez une habitude de prière cohérente. Votre série vous motive à rester constant.',
+    descriptionAr: 'سجّل صلواتك الخمس اليومية وابنِ عادة صلاةٍ منتظمة. تحفّزك سلسلتك على الاستمرار والثبات.',
     icon: <Clock className="w-8 h-8 text-emerald-600" />,
     targetSelector: 'nav-prayer',
     navigateTo: '/dashboard',
@@ -71,8 +83,10 @@ const STEPS: Step[] = [
   {
     title: 'Your Journal',
     titleFr: 'Votre journal',
+    titleAr: 'دفتر يومياتك',
     description: 'Write daily reflections, track your mood, use gratitude templates, and build a streak of self-reflection.',
     descriptionFr: 'Écrivez des réflexions quotidiennes, suivez votre humeur, utilisez des modèles de gratitude et construisez une série d\'auto-réflexion.',
+    descriptionAr: 'اكتب تأملاتٍ يومية وتابع مزاجك واستخدم قوالب الامتنان وابنِ سلسلة من التأمل الذاتي.',
     icon: <BookMarked className="w-8 h-8 text-emerald-600" />,
     targetSelector: 'nav-journal',
     navigateTo: '/dashboard',
@@ -83,8 +97,10 @@ const STEPS: Step[] = [
 const FEMALE_STEP: Step = {
   title: 'Cycle Tracker',
   titleFr: 'Suivi du cycle',
+  titleAr: 'متتبع الدورة الشهرية',
   description: 'Track your menstrual cycle, log symptoms and moods, get predictions for your next period and fertile window, and access educational insights.',
   descriptionFr: 'Suivez votre cycle menstruel, enregistrez les symptômes et les humeurs, obtenez des prédictions pour vos prochaines règles et fenêtre fertile, et accédez à des informations éducatives.',
+  descriptionAr: 'تابعي دورتك الشهرية، وسجّلي الأعراض والمزاج، واحصلي على توقعاتٍ لدورتك القادمة ونافذة الخصوبة، واطلعي على محتوى تعليمي.',
   icon: <Heart className="w-8 h-8 text-rose-500" />,
   targetSelector: 'nav-period',
   navigateTo: '/dashboard',
@@ -94,8 +110,10 @@ const FEMALE_STEP: Step = {
 const FINAL_STEP: Step = {
   title: "You're all set!",
   titleFr: 'Vous êtes prêt(e) !',
+  titleAr: 'كل شيء جاهز!',
   description: "Explore XamSaDine at your own pace. You can restart this tutorial anytime from Settings.",
   descriptionFr: 'Explorez XamSaDine à votre rythme. Vous pouvez relancer ce tutoriel à tout moment depuis les Paramètres.',
+  descriptionAr: 'استكشف XamSaDine على وتيرتك الخاصة. يمكنك إعادة بدء هذه الجولة في أي وقتٍ من الإعدادات.',
   icon: <Sparkles className="w-8 h-8 text-amber-500" />,
   position: 'center',
 };
@@ -238,10 +256,10 @@ export function OnboardingTutorial() {
           </div>
           <div className="min-w-0">
             <p className="text-[10px] font-semibold text-emerald-200 uppercase tracking-wider">
-              {language === 'fr' ? `Étape ${stepIndex + 1} sur ${steps.length}` : `Step ${stepIndex + 1} of ${steps.length}`}
+              {language === 'ar' ? `الخطوة ${stepIndex + 1} من ${steps.length}` : language === 'fr' ? `Étape ${stepIndex + 1} sur ${steps.length}` : `Step ${stepIndex + 1} of ${steps.length}`}
             </p>
             <p className="text-white font-bold text-base leading-tight mt-0.5">
-              {language === 'fr' ? currentStep.titleFr : currentStep.title}
+              {language === 'ar' ? (currentStep.titleAr ?? currentStep.title) : language === 'fr' ? currentStep.titleFr : currentStep.title}
             </p>
           </div>
         </div>
@@ -249,7 +267,7 @@ export function OnboardingTutorial() {
           type="button"
           onClick={skip}
           className="text-white/60 hover:text-white transition-colors ml-3 flex-shrink-0"
-          aria-label="Skip tutorial"
+          aria-label={language === 'ar' ? 'تخطي الجولة' : language === 'fr' ? 'Passer le tutoriel' : 'Skip tutorial'}
         >
           <X className="w-5 h-5" />
         </button>
@@ -258,7 +276,7 @@ export function OnboardingTutorial() {
       {/* Body */}
       <div className="px-5 py-4">
         <p className="text-sm text-stone-600 leading-relaxed">
-          {language === 'fr' ? currentStep.descriptionFr : currentStep.description}
+          {language === 'ar' ? (currentStep.descriptionAr ?? currentStep.description) : language === 'fr' ? currentStep.descriptionFr : currentStep.description}
         </p>
       </div>
 
@@ -286,7 +304,7 @@ export function OnboardingTutorial() {
             className="flex items-center gap-1 px-4 py-3 rounded-xl border border-stone-200 text-stone-600 text-sm font-medium hover:bg-stone-50 transition-colors"
           >
             <ChevronLeft className="w-4 h-4" />
-            {language === 'fr' ? 'Précédent' : 'Back'}
+            {language === 'ar' ? 'رجوع' : language === 'fr' ? 'Précédent' : 'Back'}
           </button>
         )}
         <button
@@ -295,8 +313,8 @@ export function OnboardingTutorial() {
           className="flex-1 flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-emerald-900 text-white text-sm font-semibold hover:bg-emerald-800 transition-colors"
         >
           {isLast
-            ? (language === 'fr' ? 'Commencer' : "Let's go!")
-            : (language === 'fr' ? 'Suivant' : 'Next')}
+            ? (language === 'ar' ? 'هيا بنا!' : language === 'fr' ? 'Commencer' : "Let's go!")
+            : (language === 'ar' ? 'التالي' : language === 'fr' ? 'Suivant' : 'Next')}
           {!isLast && <ChevronRight className="w-4 h-4" />}
         </button>
       </div>
@@ -308,7 +326,7 @@ export function OnboardingTutorial() {
             onClick={skip}
             className="text-xs text-stone-400 hover:text-stone-600 transition-colors"
           >
-            {language === 'fr' ? 'Passer le tutoriel' : 'Skip tutorial'}
+            {language === 'ar' ? 'تخطي الجولة' : language === 'fr' ? 'Passer le tutoriel' : 'Skip tutorial'}
           </button>
         </div>
       )}

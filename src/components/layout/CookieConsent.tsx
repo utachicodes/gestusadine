@@ -6,7 +6,7 @@ import { X } from 'lucide-react';
 const STORAGE_KEY = 'xam_cookie_consent_dismissed';
 
 export const CookieConsent = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [show, setShow] = React.useState(() => {
     if (typeof window === 'undefined') return false;
     return localStorage.getItem(STORAGE_KEY) !== 'true';
@@ -41,7 +41,7 @@ export const CookieConsent = () => {
                 type="button"
                 onClick={dismiss}
                 className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted transition-colors"
-                aria-label="Dismiss"
+                aria-label={language === 'ar' ? 'إغلاق' : language === 'fr' ? 'Fermer' : 'Dismiss'}
               >
                 <X className="w-4 h-4" />
               </button>

@@ -27,19 +27,19 @@ const SharedConversation = () => {
       <div className="mx-auto max-w-xl px-6 py-24 text-center">
         <MessageSquare className="mx-auto mb-4 h-10 w-10 text-muted-foreground" />
         <h1 className="text-xl font-semibold text-foreground">
-          {tr({ en: 'This shared conversation is no longer available', fr: 'Cette conversation partagée n’est plus disponible' })}
+          {tr({ en: 'This shared conversation is no longer available', fr: 'Cette conversation partagée n’est plus disponible', ar: 'لم تعد هذه المحادثة المشتركة متاحة' })}
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           {tr({
             en: 'The owner may have revoked the link. You can start your own conversation with the Council instead.',
-            fr: 'Le propriétaire a peut-être révoqué le lien. Vous pouvez plutôt démarrer votre propre conversation avec le Conseil.',
+            fr: 'Le propriétaire a peut-être révoqué le lien. Vous pouvez plutôt démarrer votre propre conversation avec le Conseil.', ar: 'ربما ألغى المالك الرابط. يمكنك بدلًا من ذلك بدء محادثتك الخاصة مع المجلس.',
           })}
         </p>
         <Link
           to="/signup"
           className="mt-6 inline-block rounded-full bg-emerald-900 px-6 py-2.5 text-sm font-semibold text-[#FAF7F0] hover:bg-emerald-800"
         >
-          {tr({ en: 'Ask your own question', fr: 'Posez votre propre question' })}
+          {tr({ en: 'Ask your own question', fr: 'Posez votre propre question', ar: 'اطرح سؤالك الخاص' })}
         </Link>
       </div>
     );
@@ -48,7 +48,7 @@ const SharedConversation = () => {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-        {tr({ en: 'Shared conversation', fr: 'Conversation partagée' })}
+        {tr({ en: 'Shared conversation', fr: 'Conversation partagée', ar: 'محادثة مشتركة' })}
       </p>
       <h1 className="mt-2 text-2xl font-semibold text-foreground">{data.title}</h1>
       <p className="mt-1 text-xs text-muted-foreground">
@@ -79,13 +79,13 @@ const SharedConversation = () => {
 
       <div className="mt-12 rounded-2xl border border-border bg-muted/40 px-6 py-6 text-center">
         <p className="text-sm font-medium text-foreground">
-          {tr({ en: 'Curious about something else?', fr: 'Une autre question vous vient à l’esprit ?' })}
+          {tr({ en: 'Curious about something else?', fr: 'Une autre question vous vient à l’esprit ?', ar: 'لديك سؤال آخر؟' })}
         </p>
         <Link
           to="/signup"
           className="mt-4 inline-block rounded-full bg-emerald-900 px-6 py-2.5 text-sm font-semibold text-[#FAF7F0] hover:bg-emerald-800"
         >
-          {tr({ en: 'Ask the Council yourself', fr: 'Interrogez le Conseil vous-même' })}
+          {tr({ en: 'Ask the Council yourself', fr: 'Interrogez le Conseil vous-même', ar: 'اسأل المجلس بنفسك' })}
         </Link>
       </div>
     </div>

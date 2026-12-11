@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Eye, EyeOff, ArrowRight, ChevronLeft, User, Users } from 'lucide-react';
 import { useAuth } from '@/auth/AuthContext';
 import type { Gender } from '@/auth/AuthContext';
-import { useLanguage } from '@/contexts/LanguageContext';
+import { useTr } from '@/lib/i18n';
 
 interface AuthFormProps {
   mode: 'signin' | 'signup';
@@ -14,7 +14,7 @@ const inputClass =
 
 const AuthForm: React.FC<AuthFormProps> = ({ mode, onSuccess }) => {
   const { signIn } = useAuth();
-  const { language } = useLanguage();
+  const tr = useTr();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
@@ -30,7 +30,7 @@ const AuthForm: React.FC<AuthFormProps> = ({ mode, onSuccess }) => {
       await signIn(email, password, name || undefined, selectedGender);
       onSuccess();
     } catch (err: any) {
-      setError(err?.message ?? (language === 'fr' ? 'Une erreur est survenue.' : 'Something went wrong.'));
+      setError(err?.message ?? tr({ en: 'Something went wrong.', fr: 'Une erreur est survenue.', ar: 'حدث خطأ ما.' }));
     } finally {
       setIsLoading(false);
     }
@@ -40,7 +40,7 @@ const AuthForm: React.FC<AuthFormProps> = ({ mode, onSuccess }) => {
     e.preventDefault();
     setError('');
     if (!email.trim() || !password.trim()) {
-      setError(language === 'fr' ? 'Veuillez remplir tous les champs.' : 'Please fill in all fields.');
+      setError(tr({ en: 'Please fill in all fields.', fr: 'Veuillez remplir tous les champs.', ar: 'يرجى ملء جميع الحقول.' }));
       return;
     }
     if (mode === 'signup') {
@@ -66,17 +66,19 @@ const AuthForm: React.FC<AuthFormProps> = ({ mode, onSuccess }) => {
           className="flex items-center gap-1.5 text-sm font-medium text-stone-400 hover:text-stone-700 transition-colors"
         >
           <ChevronLeft className="w-4 h-4" />
-          {language === 'fr' ? 'Retour' : 'Back'}
+          {tr({ en: 'Back', fr: 'Retour', ar: 'رجوع' })}
         </button>
 
         <div className="text-center mb-2">
           <h2 className="text-xl font-bold text-stone-900">
-            {language === 'fr' ? 'Vous êtes…' : 'You identify as…'}
+            {tr({ en: 'You identify as…', fr: 'Vous êtes…', ar: 'تعرّف بنفسك…' })}
           </h2>
           <p className="mt-1 text-sm text-stone-500">
-            {language === 'fr'
-              ? 'Cela nous aide à personnaliser votre expérience.'
-              : 'This helps us personalise your experience.'}
+            {tr({
+              en: 'This helps us personalise your experience.',
+              fr: 'Cela nous aide à personnaliser votre expérience.',
+              ar: 'يساعدنا هذا على تخصيص تجربتك.',
+            })}
           </p>
         </div>
 
@@ -95,17 +97,19 @@ const AuthForm: React.FC<AuthFormProps> = ({ mode, onSuccess }) => {
               {g === 'male' ? <User className="w-6 h-6" /> : <Users className="w-6 h-6" />}
               <span className="text-sm font-semibold">
                 {g === 'male'
-                  ? (language === 'fr' ? 'Homme' : 'Male')
-                  : (language === 'fr' ? 'Femme' : 'Female')}
+                  ? tr({ en: 'Male', fr: 'Homme', ar: 'ذكر' })
+                  : tr({ en: 'Female', fr: 'Femme', ar: 'أنثى' })}
               </span>
             </button>
           ))}
         </div>
 
         <p className="text-xs text-stone-400 text-center">
-          {language === 'fr'
-            ? 'Les utilisatrices ont accès au Suivi du cycle.'
-            : 'Female users get access to the Cycle Tracker.'}
+          {tr({
+            en: 'Female users get access to the Cycle Tracker.',
+            fr: 'Les utilisatrices ont accès au Suivi du cycle.',
+            ar: 'تحصل المستخدمات على الوصول إلى متتبع الدورة الشهرية.',
+          })}
         </p>
 
         {error && (
@@ -123,7 +127,7 @@ const AuthForm: React.FC<AuthFormProps> = ({ mode, onSuccess }) => {
             <span className="h-4 w-4 border-2 border-white/40 border-t-transparent rounded-full animate-spin" />
           ) : (
             <>
-              {language === 'fr' ? "S'inscrire" : 'Sign Up'}
+              {tr({ en: 'Sign Up', fr: "S'inscrire", ar: 'إنشاء حساب' })}
               <ArrowRight className="w-4 h-4" />
             </>
           )}
@@ -139,7 +143,7 @@ const AuthForm: React.FC<AuthFormProps> = ({ mode, onSuccess }) => {
           type="text"
           value={name}
           onChange={(e) => { setName(e.target.value); setError(''); }}
-          placeholder={language === 'fr' ? 'Votre nom' : 'Your name'}
+          placeholder={tr({ en: 'Your name', fr: 'Votre nom', ar: 'اسمك' })}
           className={inputClass}
           autoComplete="name"
           required
@@ -150,7 +154,7 @@ const AuthForm: React.FC<AuthFormProps> = ({ mode, onSuccess }) => {
         type="email"
         value={email}
         onChange={(e) => { setEmail(e.target.value); setError(''); }}
-        placeholder={language === 'fr' ? 'Votre email' : 'Your email'}
+        placeholder={tr({ en: 'Your email', fr: 'Votre email', ar: 'بريدك الإلكتروني' })}
         className={inputClass}
         autoComplete="username"
         required
@@ -161,7 +165,7 @@ const AuthForm: React.FC<AuthFormProps> = ({ mode, onSuccess }) => {
           type={showPassword ? 'text' : 'password'}
           value={password}
           onChange={(e) => { setPassword(e.target.value); setError(''); }}
-          placeholder={language === 'fr' ? 'Votre mot de passe' : 'Your password'}
+          placeholder={tr({ en: 'Your password', fr: 'Votre mot de passe', ar: 'كلمة المرور' })}
           className={inputClass + ' pr-10'}
           autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
           required
@@ -192,8 +196,8 @@ const AuthForm: React.FC<AuthFormProps> = ({ mode, onSuccess }) => {
         ) : (
           <>
             {mode === 'signin'
-              ? (language === 'fr' ? 'Se connecter' : 'Sign In')
-              : (language === 'fr' ? 'Continuer' : 'Continue')}
+              ? tr({ en: 'Sign In', fr: 'Se connecter', ar: 'تسجيل الدخول' })
+              : tr({ en: 'Continue', fr: 'Continuer', ar: 'متابعة' })}
             <ArrowRight className="w-4 h-4" />
           </>
         )}
