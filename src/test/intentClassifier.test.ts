@@ -106,6 +106,14 @@ const BENCHMARK: Array<[string, IntentType]> = [
   ['What is the meaning of Shahada?', 'general_islamic'],
   ['من هو عمر بن الخطاب؟', 'general_islamic'],
   ['ما هي أركان الإسلام الخمسة؟', 'general_islamic'],
+
+  // ── Verify hadith ──────────────────────────────────────────────────────────
+  ['Is this hadith authentic?', 'verify_hadith'],
+  ['Verify this hadith: actions are but by intentions', 'verify_hadith'],
+  ['What grade is this hadith, sahih or daif?', 'verify_hadith'],
+  ['Vérifier ce hadith, est-il authentique ?', 'verify_hadith'],
+  ['ما صحة هذا الحديث؟', 'verify_hadith'],
+  ['هل هذا الحديث صحيح أم ضعيف؟', 'verify_hadith'],
 ];
 
 // ── Keyword tier tests ─────────────────────────────────────────────────────────
@@ -139,8 +147,8 @@ describe('classifyIntent (keyword + embedding, no API key)', () => {
     it(`classifies "${query.slice(0, 50)}${query.length > 50 ? '...' : ''}" → ${expected}`, async () => {
       const result = await classifyNoLLM(query);
       expect(result.intent).toBe(expected);
-      // Greetings use keyword tier; everything else uses embedding
-      if (expected === 'greeting') {
+      // Greetings + verify_hadith use the keyword tier; everything else uses embedding
+      if (expected === 'greeting' || expected === 'verify_hadith') {
         expect(['keyword', 'embedding']).toContain(result.tier);
       } else {
         expect(result.tier).toBe('embedding');

@@ -189,6 +189,17 @@ const schema = defineSchema({
     createdAt: v.number(),
   }).index("conversationId", ["conversationId"]),
 
+  // Curated hadith texts with grades for deterministic verification (#80).
+  hadithVerifications: defineTable({
+    textAr: v.string(),
+    textEn: v.string(),
+    textFr: v.string(),
+    source: v.string(),
+    grade: v.string(),
+    narrator: v.optional(v.string()),
+    createdAt: v.number(),
+  }),
+
   // User-reported wrong answers from chat (#76) — review queue for admins.
   messageReports: defineTable({
     userId: v.id("users"),

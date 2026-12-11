@@ -20,7 +20,8 @@ export type IntentType =
   | "prayer_times"
   | "islamic_calendar"
   | "zakat_calculation"
-  | "inheritance_calculation";
+  | "inheritance_calculation"
+  | "verify_hadith";
 
 export interface ClassificationResult {
   intent: IntentType;
@@ -42,6 +43,7 @@ export const INTENT_LABELS: IntentType[] = [
   "inheritance_calculation",
   "dua_lookup",
   "islamic_calendar",
+  "verify_hadith",
   "prayer_times",
 ];
 
@@ -74,6 +76,33 @@ function keywordFastPath(query: string): ClassificationResult | null {
       requiresRetrieval: true,
       tier: "keyword",
     };
+  }
+
+  // Hadith verification (#80) — explicit ask to verify/authenticate/grade a
+  // hadith or sunnah text. Tight patterns: a verify-style verb near
+  // hadith/sunnah, or an authenticity question about "this/it".
+  const VERIFY_HADITH_PATTERNS: RegExp[] = [
+    /\b(verify|authenticate|check)\b[^.]{0,80}\b(hadith|sunnah)\b/i,
+    /\b(hadith|sunnah)\b[^.]{0,80}\b(authenticity|authentic|grade|graded|grading)\b/i,
+    /\bis (this|it|that) (hadith )?(authentic|sahih|hasan|da'?if|sound|real)\b/i,
+    /\bgrade of\b[^.]{0,40}\b(hadith|sunnah|saying of (the )?prophet)\b/i,
+    /\b(vérifier|authentifier|contrôler)\b[^.]{0,80}\b(hadith|sunna)\b/i,
+    /\b(hadith|sunna)\b[^.]{0,80}\b(authentique|authenticité|fiable|degré)\b/i,
+    /(تحقق|تأكد|تخريج|صحة|درجة)[^.]{0,40}(حديث|سنة)/,
+    /(حديث|سنة)[^.]{0,40}(صحيح|حسن|ضعيف|تخريج|موثوق)/,
+  ];
+  for (const pattern of VERIFY_HADITH_PATTERNS) {
+    if (pattern.test(trimmed)) {
+      return {
+        intent: "verify_hadith",
+        confidence: 0.92,
+        language: detectLanguage(trimmed),
+        rationale: "Matched hadith-verification pattern",
+        subquestions: [],
+        requiresRetrieval: false,
+        tier: "keyword",
+      };
+    }
   }
 
   // Greetings — quick exit, no model call
@@ -137,6 +166,9 @@ Analyze the user's question and classify it into **ONE** of these categories:
 
 9. **prayer_times**: Questions about prayer times, salah timing, or Qibla direction for a location
    Examples: "What time is Fajr in Dubai?", "Which direction is Qibla from Tokyo?"
+
+10. **verify_hadith**: Requests to verify or authenticate a hadith/saying attributed to the Prophet ﷺ — its authenticity, grade (sahih/hasan/da'if), source collection, or narrator
+   Examples: "Is this hadith authentic?", "Verify this hadith: actions are but by intentions", "ما صحة هذا الحديث؟"
 
 Return ONLY valid JSON in this format (no markdown, no explanation):
 {
@@ -317,6 +349,13 @@ const PROTOTYPES: PrototypeEntry[] = [
   { intent: "prayer_times", language: "en", text: "Salah times for New York City" },
   { intent: "prayer_times", language: "ar", text: "ما هو وقت الفجر في دبي؟" },
   { intent: "prayer_times", language: "ar", text: "في أي اتجاه القبلة من طوكيو؟" },
+
+  // Verify hadith
+  { intent: "verify_hadith", language: "en", text: "Is this hadith authentic?" },
+  { intent: "verify_hadith", language: "en", text: "Verify the authenticity of this saying of the Prophet" },
+  { intent: "verify_hadith", language: "en", text: "What grade is this hadith, sahih or daif?" },
+  { intent: "verify_hadith", language: "ar", text: "ما صحة هذا الحديث؟" },
+  { intent: "verify_hadith", language: "ar", text: "هل هذا الحديث صحيح أم ضعيف؟" },
 ];
 
 /**
@@ -425,7 +464,7 @@ function embeddingFallback(query: string): ClassificationResult {
   // Determine retrieval flag by intent
   const NO_RETRIEVAL: IntentType[] = [
     "greeting", "zakat_calculation", "inheritance_calculation",
-    "prayer_times", "islamic_calendar",
+    "prayer_times", "islamic_calendar", "verify_hadith",
   ];
 
   return {
