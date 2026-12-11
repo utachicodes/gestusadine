@@ -1,7 +1,7 @@
 import { useLanguage } from '@/contexts/LanguageContext';
 
-/** A string in English/French, optionally Arabic (falls back to English). */
-export type Loc = { en: string; fr: string; ar?: string };
+/** A string in English/French, optionally Arabic/Wolof (falls back to English). */
+export type Loc = { en: string; fr: string; ar?: string; wo?: string };
 
 /**
  * Hook returning a translator for inline bilingual content.

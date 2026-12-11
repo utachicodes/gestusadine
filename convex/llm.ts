@@ -341,7 +341,7 @@ export const generate = action({
         content: v.string(),
       })
     ),
-    language: v.optional(v.union(v.literal("en"), v.literal("fr"), v.literal("ar"))),
+    language: v.optional(v.union(v.literal("en"), v.literal("fr"), v.literal("ar"), v.literal("wo"))),
     madhab: v.optional(v.union(
       v.literal("general"),
       v.literal("hanafi"),

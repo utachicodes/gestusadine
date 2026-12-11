@@ -3,8 +3,9 @@ import { useAuth } from '@/auth/AuthContext';
 import en from '@/i18n/translations/en';
 import fr from '@/i18n/translations/fr';
 import ar from '@/i18n/translations/ar';
+import wo from '@/i18n/translations/wo';
 
-type Language = 'en' | 'fr' | 'ar';
+type Language = 'en' | 'fr' | 'ar' | 'wo';
 
 interface LanguageContextType {
   language: Language;
@@ -12,7 +13,7 @@ interface LanguageContextType {
   t: (key: string, params?: Record<string, string | number>) => string;
 }
 
-const translations = { en, fr, ar };
+const translations = { en, fr, ar, wo };
 const STORAGE_KEY = 'XamSaDine-language';
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -33,16 +34,17 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     if (typeof window !== 'undefined') {
       // Explicit ?lang= (hreflang targets) wins over any stored preference.
       const param = new URLSearchParams(window.location.search).get('lang');
-      if (param === 'en' || param === 'fr' || param === 'ar') return param;
+      if (param === 'en' || param === 'fr' || param === 'ar' || param === 'wo') return param;
 
       const saved = (localStorage.getItem(STORAGE_KEY) ??
         localStorage.getItem('GëstuSaDine-language')) as Language | null;
-      if (saved && ['en', 'fr', 'ar'].includes(saved)) return saved;
+      if (saved && ['en', 'fr', 'ar', 'wo'].includes(saved)) return saved;
 
       // No saved preference — follow the browser so French visitors land in French.
       const browserLanguage = navigator.language?.toLowerCase() ?? '';
       if (browserLanguage.startsWith('fr')) return 'fr';
       if (browserLanguage.startsWith('ar')) return 'ar';
+      if (browserLanguage.startsWith('wo')) return 'wo';
     }
     return 'en';
   };

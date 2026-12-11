@@ -58,7 +58,7 @@ const HeroSection = () => {
       ?? (window as unknown as { webkitSpeechRecognition?: any }).webkitSpeechRecognition;
     if (!SR || listening) return;
     const rec = new SR();
-    rec.lang = language === 'fr' ? 'fr-FR' : 'en-US';
+    rec.lang = language === 'fr' ? 'fr-FR' : language === 'wo' ? 'wo-SN' : language === 'ar' ? 'ar-SA' : 'en-US';
     rec.interimResults = false;
     rec.onresult = (e: any) => {
       const transcript = e.results?.[0]?.[0]?.transcript;
@@ -98,7 +98,7 @@ const HeroSection = () => {
           >
             <span className="h-px w-8 bg-stone-300/80" />
             <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-stone-500">
-              {tr({ en: 'The Council of Knowledge', fr: 'Le Conseil du Savoir' })}
+              {tr({ en: 'The Council of Knowledge', fr: 'Le Conseil du Savoir', wo: 'Njúuti Xam-xam' })}
             </span>
             <span className="h-px w-8 bg-stone-300/80" />
           </motion.div>
@@ -120,10 +120,10 @@ const HeroSection = () => {
             transition={{ duration: 1, ease, delay: 0.08 }}
             className="text-5xl sm:text-6xl lg:text-[4.75rem] font-medium tracking-tight text-stone-900 leading-[1.05]"
           >
-            {tr({ en: 'Every question of faith,', fr: 'Chaque question de foi,' })}
+            {tr({ en: 'Every question of faith,', fr: 'Chaque question de foi,', wo: 'Laaj bu ne am ngàmm,' })}
             <br />
             <span className="italic text-emerald-800 font-serif">
-              {tr({ en: 'answered with wisdom.', fr: 'éclairée par la sagesse.' })}
+              {tr({ en: 'answered with wisdom.', fr: 'éclairée par la sagesse.', wo: 'bu tontu ak xam-xam.' })}
             </span>
           </motion.h1>
 
@@ -137,6 +137,7 @@ const HeroSection = () => {
             {tr({
               en: 'A council of specialized agents, grounded in authentic sources, guiding your deen in French and English.',
               fr: 'Un conseil d’agents spécialisés, ancré dans des sources authentiques, pour guider votre dîn, en français comme en anglais.',
+              wo: 'Njuuti sàkku yu xam-xam, bu séddale ci awnu yu dëgg, bu jubanti sa diiné ci Wolof, Faransé ak Angale.',
             })}
           </motion.p>
 
@@ -160,6 +161,7 @@ const HeroSection = () => {
                 placeholder={tr({
                   en: 'Ask the Council… e.g. Why do we pray?',
                   fr: 'Posez une question au Conseil… ex. Pourquoi prier ?',
+                  wo: 'Laaj Njúuti bi… misaal: Ludax lañu jàpp?',
                 })}
                 className="min-w-0 flex-1 bg-transparent text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none"
               />
@@ -199,6 +201,7 @@ const HeroSection = () => {
               {tr({
                 en: 'Answers are educational guidance grounded in Qur’an and hadith — verify formal rulings with a qualified scholar. Guest questions are capped per day; a free account raises your limits.',
                 fr: 'Les réponses sont une aide éducative ancrée dans le Coran et le hadith — vérifiez les avis formels auprès d’un savant qualifié. Les questions invité sont limitées par jour ; un compte gratuit augmente vos limites.',
+                wo: 'Tontu yi jàngalé lañu, séddale ci Alxuraan ak Hadis — par sàrtiya yu mag yi ak xam-xamu diine bu am. Laaj yu dalal am na lim bu bés; conta bu mucc taxaaw lim bi.',
               })}
             </p>
           </motion.div>

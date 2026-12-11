@@ -4,10 +4,11 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useTr, type Loc } from '@/lib/i18n';
 import { Globe, ArrowRight, Languages, Check } from 'lucide-react';
 
-const languages: Array<{ code: 'en' | 'fr' | 'ar'; name: Loc; native: string }> = [
-    { code: 'en', name: { en: 'English', fr: 'Anglais', ar: 'الإنجليزية' }, native: 'English' },
-    { code: 'fr', name: { en: 'French', fr: 'Français', ar: 'الفرنسية' }, native: 'Français' },
-    { code: 'ar', name: { en: 'Arabic', fr: 'Arabe', ar: 'العربية' }, native: 'العربية' },
+const languages: Array<{ code: 'en' | 'fr' | 'ar' | 'wo'; name: Loc; native: string }> = [
+    { code: 'en', name: { en: 'English', fr: 'Anglais', ar: 'الإنجليزية', wo: 'Angale' }, native: 'English' },
+    { code: 'fr', name: { en: 'French', fr: 'Français', ar: 'الفرنسية', wo: 'Faransé' }, native: 'Français' },
+    { code: 'ar', name: { en: 'Arabic', fr: 'Arabe', ar: 'العربية', wo: 'Araab' }, native: 'العربية' },
+    { code: 'wo', name: { en: 'Wolof', fr: 'Wolof', ar: 'الولوف', wo: 'Wolof' }, native: 'Wolof' },
 ];
 
 export default function Language() {
