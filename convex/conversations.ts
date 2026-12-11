@@ -83,6 +83,67 @@ export const updateTitle = mutation({
   },
 });
 
+function generateShareToken(): string {
+  const bytes = new Uint8Array(24);
+  crypto.getRandomValues(bytes);
+  return [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+// ── Shareable read-only links (#83) ──────────────────────────────────────────
+// The token is a capability: possession of /s/<token> grants read access to
+// this conversation only. Creating again reuses the existing token; revoking
+// clears it and immediately invalidates outstanding links.
+
+export const createShareLink = mutation({
+  args: { conversationId: v.id("conversations") },
+  handler: async (ctx, args) => {
+    const user = await getCurrentUserOrThrow(ctx);
+    const conv = await ctx.db.get(args.conversationId);
+    if (!conv || conv.userId !== user._id) throw new ConvexError("Conversation not found");
+    if (conv.sharedToken) return conv.sharedToken;
+    const token = generateShareToken();
+    await ctx.db.patch(args.conversationId, { sharedToken: token });
+    return token;
+  },
+});
+
+export const revokeShareLink = mutation({
+  args: { conversationId: v.id("conversations") },
+  handler: async (ctx, args) => {
+    const user = await getCurrentUserOrThrow(ctx);
+    const conv = await ctx.db.get(args.conversationId);
+    if (!conv || conv.userId !== user._id) throw new ConvexError("Conversation not found");
+    await ctx.db.patch(args.conversationId, { sharedToken: undefined });
+  },
+});
+
+// Public (unauthenticated) by design — gated purely by the unguessable token.
+export const getSharedConversation = query({
+  args: { token: v.string() },
+  handler: async (ctx, args) => {
+    if (!args.token) return null;
+    const conv = await ctx.db
+      .query("conversations")
+      .withIndex("sharedToken", (q) => q.eq("sharedToken", args.token))
+      .unique();
+    if (!conv) return null;
+    const messages = await ctx.db
+      .query("messages")
+      .withIndex("conversationId", (q) => q.eq("conversationId", conv._id))
+      .order("asc")
+      .collect();
+    return {
+      title: conv.title,
+      createdAt: conv.createdAt,
+      messages: messages.map((m) => ({
+        role: m.role,
+        content: m.content,
+        createdAt: m.createdAt,
+      })),
+    };
+  },
+});
+
 export const remove = mutation({
   args: { conversationId: v.id("conversations") },
   handler: async (ctx, args) => {

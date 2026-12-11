@@ -5,7 +5,9 @@ import { api, internal } from "./_generated/api";
 import { buildCouncilSystemPrompt, RAG_HEADER, RAG_FOOTER } from "./prompts";
 import { validateCouncilOutput } from "./outputFilter";
 import { classifyIntent } from "./intentClassifier";
-import { dispatchTool } from "./tools";
+import { dispatchTool, formatNisabReply, formatPrayerTimesReply } from "./tools";
+import { computeNisab, type Nisab } from "./nisab";
+import { computePrayerTimesForChat } from "./prayerInline";
 
 const FANAR_BASE = "https://api.fanar.qa/v1";
 const FANAR_MODEL = "Fanar";
@@ -38,6 +40,44 @@ async function fanarFetch(
  * Normalize RAG results into citation-tagged references.
  * Each source gets a [CITE:N] tag so the LLM can reference them precisely.
  */
+// Live spot prices for the inline nisab answer (#81). All best-effort: any
+// failure degrades to the calculator link reply instead of breaking chat.
+async function fetchSpotUsd(symbol: "XAU" | "XAG"): Promise<number | null> {
+  try {
+    const res = await fetch(`https://api.gold-api.com/price/${symbol}`, {
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!res.ok) return null;
+    const j: any = await res.json();
+    return typeof j?.price === "number" ? j.price : null;
+  } catch {
+    return null;
+  }
+}
+
+async function fetchUsdXof(): Promise<number | null> {
+  try {
+    const res = await fetch("https://open.er-api.com/v6/latest/USD", {
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!res.ok) return null;
+    const j: any = await res.json();
+    return typeof j?.rates?.XOF === "number" ? j.rates.XOF : null;
+  } catch {
+    return null;
+  }
+}
+
+async function fetchNisab(): Promise<Nisab | null> {
+  const [gold, silver, xof] = await Promise.all([
+    fetchSpotUsd("XAU"),
+    fetchSpotUsd("XAG"),
+    fetchUsdXof(),
+  ]);
+  if (gold === null || silver === null) return null;
+  return computeNisab({ goldUsdPerOz: gold, silverUsdPerOz: silver, usdXof: xof });
+}
+
 function normalizeCitations(
   results: any[],
 ): { context: string; citations: string } {
@@ -108,6 +148,14 @@ export const generate = action({
       v.literal("shafii"),
       v.literal("hanbali"),
     )),
+    // Coordinates the user already granted on the Prayer Times page; only
+    // used to answer prayer-times questions inline (#81). Optional.
+    location: v.optional(v.object({
+      lat: v.number(),
+      lng: v.number(),
+      method: v.optional(v.number()),
+      timezone: v.optional(v.string()),
+    })),
   },
   handler: async (ctx, args) => {
     // ── Auth check ────────────────────────────────────────────────────────────
@@ -194,6 +242,19 @@ export const generate = action({
       tier: classification.tier,
       requiresRetrieval: classification.requiresRetrieval,
     });
+
+    // ── Inline deterministic tools (#81, no LLM call, no quota charged) ──────
+    if (classification.intent === "prayer_times" && args.location) {
+      try {
+        const times = computePrayerTimesForChat({ ...args.location, date: new Date() });
+        return formatPrayerTimesReply(args.language, times);
+      } catch {
+        // Fall through to the direct link reply below.
+      }
+    }
+    if (classification.intent === "zakat_calculation") {
+      return formatNisabReply(args.language, await fetchNisab());
+    }
 
     // ── Direct tool responses (no LLM call needed, no quota charged) ─────────
     if (toolResponse.kind === "direct") {
