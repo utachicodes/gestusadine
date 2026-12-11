@@ -16,9 +16,9 @@ const ease = [0.22, 1, 0.36, 1] as const;
  */
 
 const SOURCES: { ref: string; work: Loc }[] = [
-  { ref: 'Qur’an 4:101', work: { en: 'Sūrat an-Nisāʾ', fr: 'Sourate an-Nisāʾ' } },
-  { ref: 'Ṣaḥīḥ Muslim 686', work: { en: 'Book of Travellers’ Prayer', fr: 'Livre de la prière du voyageur' } },
-  { ref: 'Al-Mughnī', work: { en: 'Ibn Qudāmah', fr: 'Ibn Qudāma' } },
+  { ref: 'Qur’an 4:101', work: { en: 'Sūrat an-Nisāʾ', fr: 'Sourate an-Nisāʾ', ar: 'سورة النساء' } },
+  { ref: 'Ṣaḥīḥ Muslim 686', work: { en: 'Book of Travellers’ Prayer', fr: 'Livre de la prière du voyageur', ar: 'كتاب صلاة المسافر' } },
+  { ref: 'Al-Mughnī', work: { en: 'Ibn Qudāmah', fr: 'Ibn Qudāma', ar: 'ابن قدامة' } },
 ];
 
 const ProductDemo = () => {
@@ -39,18 +39,18 @@ const ProductDemo = () => {
           {/* Left  the question, treated editorially */}
           <motion.div {...rise(0)}>
             <p className="mb-6 text-[11px] font-semibold uppercase tracking-[0.3em] text-emerald-800/70">
-              {tr({ en: 'A question, answered', fr: 'Une question, une réponse' })}
+              {tr({ en: 'A question, answered', fr: 'Une question, une réponse', ar: 'سؤال، وإجابة' })}
             </p>
             <blockquote className="text-4xl italic leading-tight text-stone-900 sm:text-5xl">
               {tr({
                 en: '“Can I combine prayers while travelling?”',
-                fr: '« Puis-je regrouper mes prières en voyage ? »',
+                fr: '« Puis-je regrouper mes prières en voyage ? »', ar: '«هل يجوز لي الجمع بين الصلوات أثناء السفر؟»',
               })}
             </blockquote>
             <p className="mt-8 max-w-md text-base leading-relaxed text-stone-500">
               {tr({
                 en: 'Every answer returns the way a scholar would write it  the ruling, the reasoning, and the sources you can open and read yourself.',
-                fr: 'Chaque réponse vous parvient comme l’écrirait un savant  l’avis, le raisonnement, et les sources que vous pouvez ouvrir et lire vous-même.',
+                fr: 'Chaque réponse vous parvient comme l’écrirait un savant  l’avis, le raisonnement, et les sources que vous pouvez ouvrir et lire vous-même.', ar: 'تأتي كل إجابة كما يكتبها العالم: الحكم، والتعليل، والمصادر التي يمكنك فتحها وقراءتها بنفسك.',
               })}
             </p>
           </motion.div>
@@ -63,22 +63,22 @@ const ProductDemo = () => {
             {/* Header */}
             <header className="flex items-center justify-between border-b border-stone-200 pb-5">
               <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-stone-400">
-                {tr({ en: 'Council ruling', fr: 'Avis du Conseil' })}
+                {tr({ en: 'Council ruling', fr: 'Avis du Conseil', ar: 'رأي المجلس' })}
               </span>
               <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-emerald-800/80">
-                {tr({ en: 'Consensus · High confidence', fr: 'Consensus · Confiance élevée' })}
+                {tr({ en: 'Consensus · High confidence', fr: 'Consensus · Confiance élevée', ar: 'إجماع · ثقة عالية' })}
               </span>
             </header>
 
             {/* Consensus answer */}
             <motion.div {...rise(0.3)}>
               <h3 className="mt-7 text-2xl text-stone-900">
-                {tr({ en: 'Consensus answer', fr: 'Réponse de consensus' })}
+                {tr({ en: 'Consensus answer', fr: 'Réponse de consensus', ar: 'الإجابة بالإجماع' })}
               </h3>
               <p className="mt-3 text-[15px] leading-relaxed text-stone-600">
                 {tr({
                   en: 'According to the majority of scholars, a traveller may shorten and combine Ẓuhr with ʿAṣr, and Maghrib with ʿIshāʾ. This concession (jamʿ) is a mercy granted for the hardship of travel and is established across the four Sunni schools.',
-                  fr: 'Selon la majorité des savants, le voyageur peut raccourcir et regrouper le Ẓuhr avec le ʿAṣr, ainsi que le Maghrib avec le ʿIshāʾ. Cette facilité (jamʿ) est une miséricorde accordée pour la difficulté du voyage et est établie dans les quatre écoles sunnites.',
+                  fr: 'Selon la majorité des savants, le voyageur peut raccourcir et regrouper le Ẓuhr avec le ʿAṣr, ainsi que le Maghrib avec le ʿIshāʾ. Cette facilité (jamʿ) est une miséricorde accordée pour la difficulté du voyage et est établie dans les quatre écoles sunnites.', ar: 'وفقًا لجمهور العلماء، يجوز للمسافر أن يقصّر ويجمع بين الظهر والعصر، وبين المغرب والعشاء. وهذه الرخصة (الجمع) رحمةٌ مُنحت لمشقة السفر، وقد ثبتت عند المذاهب السنية الأربعة.',
                 })}
               </p>
             </motion.div>
@@ -89,7 +89,7 @@ const ProductDemo = () => {
               className="mt-7 border-t border-stone-200 pt-5"
             >
               <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.28em] text-stone-400">
-                {tr({ en: 'Sources', fr: 'Sources' })}
+                {tr({ en: 'Sources', fr: 'Sources', ar: 'المصادر' })}
               </p>
               <ul className="space-y-2.5">
                 {SOURCES.map((s) => (

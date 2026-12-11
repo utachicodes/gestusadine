@@ -12,58 +12,58 @@ const ease = [0.22, 1, 0.36, 1] as const;
 const FEATURES: { icon: LucideIcon; title: Loc; desc: Loc; to: string }[] = [
   {
     icon: MessageSquare,
-    title: { en: 'The Council', fr: 'Le Conseil' },
-    desc: { en: 'Ask anything and receive a consensus answer from specialized agents, grounded in authentic sources.', fr: `Posez n'importe quelle question et recevez une réponse de consensus, ancrée dans des sources authentiques.` },
+    title: { en: 'The Council', fr: 'Le Conseil', ar: 'المجلس' },
+    desc: { en: 'Ask anything and receive a consensus answer from specialized agents, grounded in authentic sources.', fr: `Posez n'importe quelle question et recevez une réponse de consensus, ancrée dans des sources authentiques.`, ar: 'اسأل عمّا تشاء وتلقَّ إجابةً بالإجماع من وكلاء متخصصين، مستندةً إلى مصادر موثوقة.' },
     to: '/chat',
   },
   {
     icon: BookOpen,
-    title: { en: 'Living Library', fr: 'Bibliothèque vivante' },
-    desc: { en: `Read and download works across Qur'an, hadith, fiqh, and aqeedah.`, fr: `Lisez et téléchargez des ouvrages sur le Coran, le hadith, le fiqh et l'aqida.` },
+    title: { en: 'Living Library', fr: 'Bibliothèque vivante', ar: 'المكتبة الحية' },
+    desc: { en: `Read and download works across Qur'an, hadith, fiqh, and aqeedah.`, fr: `Lisez et téléchargez des ouvrages sur le Coran, le hadith, le fiqh et l'aqida.`, ar: 'اقرأ وحمّل مؤلفات في القرآن والحديث والفقه والعقيدة.' },
     to: '/library',
   },
   {
     icon: GraduationCap,
-    title: { en: 'Courses', fr: 'Cours' },
-    desc: { en: 'Structured lessons from the fundamentals to deeper study, at your own pace.', fr: `Des leçons structurées, des fondements à l'étude approfondie, à votre rythme.` },
+    title: { en: 'Courses', fr: 'Cours', ar: 'الدورات' },
+    desc: { en: 'Structured lessons from the fundamentals to deeper study, at your own pace.', fr: `Des leçons structurées, des fondements à l'étude approfondie, à votre rythme.`, ar: 'دروس منظمة من الأساسيات إلى الدراسة المتعمقة، وفق وتيرتك الخاصة.' },
     to: '/classes',
   },
   {
     icon: Calendar,
-    title: { en: 'Events', fr: 'Événements' },
-    desc: { en: 'Lectures, circles, and community programs across Senegal and online.', fr: 'Conférences, cercles et programmes communautaires au Sénégal et en ligne.' },
+    title: { en: 'Events', fr: 'Événements', ar: 'الفعاليات' },
+    desc: { en: 'Lectures, circles, and community programs across Senegal and online.', fr: 'Conférences, cercles et programmes communautaires au Sénégal et en ligne.', ar: 'محاضرات وحلقات وبرامج مجتمعية في السنغال وعبر الإنترنت.' },
     to: '/events',
   },
   {
     icon: Sunrise,
-    title: { en: 'Daily Guidance', fr: 'Guidance quotidienne' },
-    desc: { en: 'A daily ayah, dua, and prayer times to anchor your day.', fr: 'Un verset, une invocation et les horaires de prière chaque jour.' },
+    title: { en: 'Daily Guidance', fr: 'Guidance quotidienne', ar: 'الهداية اليومية' },
+    desc: { en: 'A daily ayah, dua, and prayer times to anchor your day.', fr: 'Un verset, une invocation et les horaires de prière chaque jour.', ar: 'آية ودعاء ومواقيت صلاة كل يوم لتثبيت يومك.' },
     to: '/dashboard',
   },
   {
     icon: Clock,
-    title: { en: 'Prayer Times', fr: 'Horaires de prière' },
-    desc: { en: 'Accurate prayer times for any city, with Hijri calendar and Qibla direction.', fr: 'Horaires de prière précis pour toute ville, avec calendrier hégirien et direction de la Qibla.' },
+    title: { en: 'Prayer Times', fr: 'Horaires de prière', ar: 'مواقيت الصلاة' },
+    desc: { en: 'Accurate prayer times for any city, with Hijri calendar and Qibla direction.', fr: 'Horaires de prière précis pour toute ville, avec calendrier hégirien et direction de la Qibla.', ar: 'مواقيت صلاة دقيقة لأي مدينة، مع التقويم الهجري واتجاه القبلة.' },
     to: '/prayer-times',
   },
 ];
 
 const BENEFITS: { title: Loc; desc: Loc }[] = [
   {
-    title: { en: 'Grounded in sources', fr: 'Ancré dans les sources' },
-    desc: { en: 'Every answer is tied to authentic texts and scholarly consensus, with references you can verify.', fr: `Chaque réponse s'appuie sur des textes authentiques et le consensus des savants, avec des références vérifiables.` },
+    title: { en: 'Grounded in sources', fr: 'Ancré dans les sources', ar: 'مستندة إلى المصادر' },
+    desc: { en: 'Every answer is tied to authentic texts and scholarly consensus, with references you can verify.', fr: `Chaque réponse s'appuie sur des textes authentiques et le consensus des savants, avec des références vérifiables.`, ar: 'كل إجابة مرتبطة بنصوص موثوقة وإجماع العلماء، مع مراجع يمكنك التحقق منها.' },
   },
   {
-    title: { en: 'Made for the region', fr: 'Pensé pour la région' },
-    desc: { en: 'French and English, priced for West Africa, ready for mobile-money payments.', fr: `Français et anglais, des tarifs adaptés à l'Afrique de l'Ouest, prêts pour le mobile money.` },
+    title: { en: 'Made for the region', fr: 'Pensé pour la région', ar: 'مصممة للمنطقة' },
+    desc: { en: 'French and English, priced for West Africa, ready for mobile-money payments.', fr: `Français et anglais, des tarifs adaptés à l'Afrique de l'Ouest, prêts pour le mobile money.`, ar: 'بالفرنسية والإنجليزية، وبأسعار مناسبة لغرب أفريقيا، وجاهزة لمدفوعات النقد عبر الهاتف.' },
   },
   {
-    title: { en: 'Quietly rigorous', fr: 'Rigoureux, sans bruit' },
-    desc: { en: 'The council reasons only over vetted, reviewed knowledge, never the open web.', fr: 'Le conseil ne raisonne que sur un savoir vérifié et relu, jamais sur le web ouvert.' },
+    title: { en: 'Quietly rigorous', fr: 'Rigoureux, sans bruit', ar: 'دقّةٌ هادئة' },
+    desc: { en: 'The council reasons only over vetted, reviewed knowledge, never the open web.', fr: 'Le conseil ne raisonne que sur un savoir vérifié et relu, jamais sur le web ouvert.', ar: 'يستند المجلس فقط إلى معرفة موثّقة ومُراجَعة، لا إلى الإنترنت المفتوح أبدًا.' },
   },
   {
-    title: { en: 'Open to all', fr: 'Ouvert à tous' },
-    desc: { en: 'Core knowledge stays free for everyone; you upgrade only when you want more.', fr: 'Le savoir essentiel reste gratuit ; vous évoluez seulement si vous le souhaitez.' },
+    title: { en: 'Open to all', fr: 'Ouvert à tous', ar: 'مفتوحة للجميع' },
+    desc: { en: 'Core knowledge stays free for everyone; you upgrade only when you want more.', fr: 'Le savoir essentiel reste gratuit ; vous évoluez seulement si vous le souhaitez.', ar: 'تبقى المعرفة الأساسية مجانية للجميع؛ ولا ترقّي إلا عندما تريد المزيد.' },
   },
 ];
 
@@ -84,10 +84,10 @@ const FeatureGrid = () => {
             className="max-w-2xl"
           >
             <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-emerald-800/70 mb-4">
-              {tr({ en: 'The ecosystem', fr: `L'écosystème` })}
+              {tr({ en: 'The ecosystem', fr: `L'écosystème`, ar: 'المنظومة' })}
             </p>
             <h2 className="text-4xl sm:text-5xl leading-tight text-stone-900">
-              {tr({ en: 'One place for the whole of your seeking.', fr: 'Un seul lieu pour toute votre quête.' })}
+              {tr({ en: 'One place for the whole of your seeking.', fr: 'Un seul lieu pour toute votre quête.', ar: 'مكانٌ واحد لكلّ طلبك للعلم.' })}
             </h2>
           </motion.header>
 
@@ -136,15 +136,15 @@ const FeatureGrid = () => {
               className="lg:col-span-5"
             >
               <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-emerald-800/70 mb-4">
-                {tr({ en: `Why it's different`, fr: 'Ce qui change' })}
+                {tr({ en: `Why it's different`, fr: 'Ce qui change', ar: 'ما الذي يجعله مختلفًا' })}
               </p>
               <h2 className="text-4xl sm:text-5xl leading-tight text-stone-900">
-                {tr({ en: 'Considered answers, not confident guesses.', fr: 'Des réponses réfléchies, pas des suppositions.' })}
+                {tr({ en: 'Considered answers, not confident guesses.', fr: 'Des réponses réfléchies, pas des suppositions.', ar: 'إجابات مدروسة، لا تخمينات واثقة.' })}
               </h2>
               <p className="mt-6 max-w-md leading-relaxed text-stone-500">
                 {tr({
                   en: `Not another chatbot scraping the internet. A council that reasons over authenticated Islamic knowledge and tells you when it isn't certain.`,
-                  fr: `Pas un énième robot qui aspire le web. Un conseil qui raisonne sur un savoir islamique authentifié et qui vous dit quand il n'est pas certain.`,
+                  fr: `Pas un énième robot qui aspire le web. Un conseil qui raisonne sur un savoir islamique authentifié et qui vous dit quand il n'est pas certain.`, ar: 'ليس روبوت محادثة آخر يجلب المحتوى من الإنترنت. بل مجلسٌ يستند إلى معرفة إسلامية موثّقة ويُعلمك عندما لا يكون متأكدًا.',
                 })}
               </p>
             </motion.div>

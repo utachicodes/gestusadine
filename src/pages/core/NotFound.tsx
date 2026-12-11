@@ -4,6 +4,7 @@ import { logger } from "@/lib/logger";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { motion } from "framer-motion";
 import { Compass, Home, ArrowLeft } from "lucide-react";
+import { useTr } from "@/lib/i18n";
 
 const arabicPhrases = [
   "ضل الطريق",
@@ -15,6 +16,7 @@ const arabicPhrases = [
 const NotFound = () => {
   const location = useLocation();
   const { t, language } = useLanguage();
+  const tr = useTr();
   const [phrase] = useState(() =>
     arabicPhrases[Math.floor(Math.random() * arabicPhrases.length)]
   );
@@ -84,12 +86,14 @@ const NotFound = () => {
           className="mb-10"
         >
           <h1 className="text-2xl sm:text-3xl font-bold text-stone-800 mb-3">
-            {language === 'fr' ? 'Page introuvable' : 'Page not found'}
+            {tr({ en: 'Page not found', fr: 'Page introuvable', ar: 'الصفحة غير موجودة' })}
           </h1>
           <p className="text-stone-500 leading-relaxed max-w-sm mx-auto">
-            {language === 'fr'
-              ? "La page que vous cherchez n'existe pas ou a été déplacée. Vérifiez l'URL ou retournez à l'accueil."
-              : "The page you're looking for doesn't exist or has been moved. Check the URL or head back home."}
+            {tr({
+              en: "The page you're looking for doesn't exist or has been moved. Check the URL or head back home.",
+              fr: "La page que vous cherchez n'existe pas ou a été déplacée. Vérifiez l'URL ou retournez à l'accueil.",
+              ar: 'الصفحة التي تبحث عنها غير موجودة أو نُقلت. تحقق من الرابط أو عُد إلى الرئيسية.',
+            })}
           </p>
         </motion.div>
 
@@ -105,14 +109,14 @@ const NotFound = () => {
             className="inline-flex items-center gap-2 rounded-full bg-emerald-900 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-emerald-800 hover:shadow-lg hover:shadow-emerald-900/20"
           >
             <Home className="w-4 h-4" />
-            {language === 'fr' ? 'Accueil' : 'Home'}
+            {tr({ en: 'Home', fr: 'Accueil', ar: 'الرئيسية' })}
           </Link>
           <Link
             to="/dashboard"
             className="inline-flex items-center gap-2 rounded-full border border-stone-300 px-6 py-3 text-sm font-semibold text-stone-700 transition-all hover:border-emerald-800 hover:text-emerald-800 hover:shadow-lg"
           >
             <ArrowLeft className="w-4 h-4" />
-            {language === 'fr' ? 'Tableau de bord' : 'Dashboard'}
+            {tr({ en: 'Dashboard', fr: 'Tableau de bord', ar: 'لوحة التحكم' })}
           </Link>
         </motion.div>
       </motion.div>

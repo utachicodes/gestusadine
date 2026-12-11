@@ -37,19 +37,19 @@ const FinalCTA = () => {
         className="relative mx-auto max-w-3xl px-6 text-center"
       >
         <p className="mb-8 text-[11px] font-semibold uppercase tracking-[0.35em] text-emerald-800/70">
-          {tr({ en: 'Begin', fr: 'Commencer' })}
+          {tr({ en: 'Begin', fr: 'Commencer', ar: 'ابدأ' })}
         </p>
         <h2 className="text-5xl leading-[1.04] text-stone-900 sm:text-6xl lg:text-7xl">
-          {tr({ en: 'Begin where every', fr: 'Commencez là où' })}
+          {tr({ en: 'Begin where every', fr: 'Commencez là où', ar: 'ابدأ من حيث يبدأ كل' })}
           <br />
           <span className="italic text-emerald-800">
-            {tr({ en: 'seeker begins.', fr: 'commence toute quête.' })}
+            {tr({ en: 'seeker begins.', fr: 'commence toute quête.', ar: 'طالبِ علم.' })}
           </span>
         </h2>
         <p className="mx-auto mt-8 max-w-md text-base leading-relaxed text-stone-500 sm:text-lg">
           {tr({
             en: 'Ask your first question. No card, no clutter  just guidance.',
-            fr: 'Posez votre première question. Sans carte, sans superflu  juste de la guidance.',
+            fr: 'Posez votre première question. Sans carte, sans superflu  juste de la guidance.', ar: 'اطرح سؤالك الأول. بلا بطاقة، بلا ضوضاء، فقط هداية.',
           })}
         </p>
         <div className="mt-12 flex flex-col items-center gap-6">
@@ -59,13 +59,13 @@ const FinalCTA = () => {
             onClick={() => navigate('/chat')}
             className="rounded-full bg-emerald-900 px-10 py-4 text-sm font-semibold tracking-wide text-[#FAF7F0] shadow-lg shadow-emerald-900/15 transition-colors hover:bg-emerald-800"
           >
-            {tr({ en: 'Enter the Council', fr: 'Entrer au Conseil' })}
+            {tr({ en: 'Enter the Council', fr: 'Entrer au Conseil', ar: 'ادخل إلى المجلس' })}
           </motion.button>
           <button
             onClick={() => navigate('/login')}
             className="text-sm font-medium text-stone-500 underline decoration-stone-300 underline-offset-8 transition-colors hover:text-emerald-800 hover:decoration-emerald-800"
           >
-            {tr({ en: 'or create an account', fr: 'ou créer un compte' })}
+            {tr({ en: 'or create an account', fr: 'ou créer un compte', ar: 'أو أنشئ حسابًا' })}
           </button>
         </div>
       </motion.div>

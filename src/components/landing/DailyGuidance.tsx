@@ -18,31 +18,31 @@ type Entry = { label: Loc; arabic: string; translation: Loc; meta: Loc };
 
 const ENTRIES: Entry[] = [
   {
-    label: { en: 'Today’s ayah', fr: 'Verset du jour' },
+    label: { en: 'Today’s ayah', fr: 'Verset du jour', ar: 'آية اليوم' },
     arabic: 'فَاذْكُرُونِي أَذْكُرْكُمْ',
     translation: {
       en: 'So remember Me; I will remember you.',
-      fr: 'Souvenez-vous de Moi, Je Me souviendrai de vous.',
+      fr: 'Souvenez-vous de Moi, Je Me souviendrai de vous.', ar: 'فاذكروني أذكركم.',
     },
-    meta: { en: 'Qur’an 2:152', fr: 'Coran 2:152' },
+    meta: { en: 'Qur’an 2:152', fr: 'Coran 2:152', ar: 'القرآن 2:152' },
   },
   {
-    label: { en: 'Today’s dua', fr: 'Invocation du jour' },
+    label: { en: 'Today’s dua', fr: 'Invocation du jour', ar: 'دعاء اليوم' },
     arabic: 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً',
     translation: {
       en: 'Our Lord, grant us good in this world and good in the Hereafter.',
-      fr: 'Notre Seigneur, accorde-nous le bien ici-bas et le bien dans l’au-delà.',
+      fr: 'Notre Seigneur, accorde-nous le bien ici-bas et le bien dans l’au-delà.', ar: 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً',
     },
-    meta: { en: 'Qur’an 2:201', fr: 'Coran 2:201' },
+    meta: { en: 'Qur’an 2:201', fr: 'Coran 2:201', ar: 'القرآن 2:201' },
   },
 ];
 
 const PRAYERS: { name: Loc; time: string }[] = [
-  { name: { en: 'Fajr', fr: 'Fajr' }, time: '05:34' },
-  { name: { en: 'Ẓuhr', fr: 'Ẓuhr' }, time: '13:42' },
-  { name: { en: 'ʿAṣr', fr: 'ʿAṣr' }, time: '16:58' },
-  { name: { en: 'Maghrib', fr: 'Maghrib' }, time: '19:21' },
-  { name: { en: 'ʿIshāʾ', fr: 'ʿIshāʾ' }, time: '20:32' },
+  { name: { en: 'Fajr', fr: 'Fajr', ar: 'الفجر' }, time: '05:34' },
+  { name: { en: 'Ẓuhr', fr: 'Ẓuhr', ar: 'الظهر' }, time: '13:42' },
+  { name: { en: 'ʿAṣr', fr: 'ʿAṣr', ar: 'العصر' }, time: '16:58' },
+  { name: { en: 'Maghrib', fr: 'Maghrib', ar: 'المغرب' }, time: '19:21' },
+  { name: { en: 'ʿIshāʾ', fr: 'ʿIshāʾ', ar: 'العشاء' }, time: '20:32' },
 ];
 
 const DailyGuidance = () => {
@@ -62,7 +62,7 @@ const DailyGuidance = () => {
           transition={{ duration: 0.8 }}
           className="mb-12 text-center text-[11px] font-semibold uppercase tracking-[0.35em] text-[#C2A878]"
         >
-          {tr({ en: 'Daily Guidance', fr: 'Guidance quotidienne' })}
+          {tr({ en: 'Daily Guidance', fr: 'Guidance quotidienne', ar: 'الهداية اليومية' })}
         </motion.p>
 
         {/* Calligraphy with right-to-left mask reveal */}
@@ -86,10 +86,10 @@ const DailyGuidance = () => {
           >
             {tr({
               en: '“And say: My Lord, increase me in knowledge.”',
-              fr: '« Et dis : Mon Seigneur, accrois mes connaissances. »',
+              fr: '« Et dis : Mon Seigneur, accrois mes connaissances. »', ar: '«وَقُل رَّبِّ زِدْنِي عِلْمًا»',
             })}
             <span className="mt-2 block text-xs not-italic uppercase tracking-[0.25em] text-[#C2A878]/70">
-              {tr({ en: 'Qur’an 20:114', fr: 'Coran 20:114' })}
+              {tr({ en: 'Qur’an 20:114', fr: 'Coran 20:114', ar: 'القرآن 20:114' })}
             </span>
           </motion.p>
         </div>
@@ -121,10 +121,10 @@ const DailyGuidance = () => {
           <div className="bg-[#16130E] p-9">
             <div className="flex items-baseline justify-between">
               <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#C2A878]">
-                {tr({ en: 'Prayer times', fr: 'Horaires de prière' })}
+                {tr({ en: 'Prayer times', fr: 'Horaires de prière', ar: 'مواقيت الصلاة' })}
               </p>
               <p className="text-[10px] uppercase tracking-[0.22em] text-white/35">
-                {tr({ en: 'Dakar', fr: 'Dakar' })}
+                {tr({ en: 'Dakar', fr: 'Dakar', ar: 'داكار' })}
               </p>
             </div>
             <ul className="mt-5 space-y-3">

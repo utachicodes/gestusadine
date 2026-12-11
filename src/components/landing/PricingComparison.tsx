@@ -20,45 +20,45 @@ type Tier = {
 
 const tiers: Tier[] = [
   {
-    name: { en: 'Seeker', fr: 'Chercheur' },
-    price: { en: 'Free', fr: 'Gratuit' },
-    description: { en: 'For anyone beginning their journey.', fr: 'Pour celles et ceux qui débutent.' },
+    name: { en: 'Seeker', fr: 'Chercheur', ar: 'الباحث' },
+    price: { en: 'Free', fr: 'Gratuit', ar: 'مجاني' },
+    description: { en: 'For anyone beginning their journey.', fr: 'Pour celles et ceux qui débutent.', ar: 'لمن يبدأ رحلته.' },
     features: [
-      { en: 'The public library', fr: 'La bibliothèque publique' },
-      { en: 'A taste of the Council', fr: 'Un aperçu du Conseil' },
-      { en: 'Daily ayah & dua', fr: 'Verset et invocation du jour' },
-      { en: 'Daily quiz & prayer times', fr: 'Quiz quotidien & horaires de prière' },
+      { en: 'The public library', fr: 'La bibliothèque publique', ar: 'المكتبة العامة' },
+      { en: 'A taste of the Council', fr: 'Un aperçu du Conseil', ar: 'لمحة عن المجلس' },
+      { en: 'Daily ayah & dua', fr: 'Verset et invocation du jour', ar: 'آية ودعاء يوميان' },
+      { en: 'Daily quiz & prayer times', fr: 'Quiz quotidien & horaires de prière', ar: 'اختبار يومي ومواقيت صلاة' },
     ],
-    cta: { en: 'Start free', fr: 'Commencer' },
+    cta: { en: 'Start free', fr: 'Commencer', ar: 'ابدأ مجانًا' },
     to: '/login',
     popular: false,
   },
   {
-    name: { en: 'Student', fr: 'Étudiant' },
-    price: { en: '5,000', fr: '5 000' },
-    unit: { en: 'FCFA / mo', fr: 'FCFA / mois' },
-    description: { en: 'For those who want to go deeper.', fr: 'Pour aller plus loin.' },
+    name: { en: 'Student', fr: 'Étudiant', ar: 'الطالب' },
+    price: { en: '5,000', fr: '5 000', ar: '5,000' },
+    unit: { en: 'FCFA / mo', fr: 'FCFA / mois', ar: 'فرنك / شهر' },
+    description: { en: 'For those who want to go deeper.', fr: 'Pour aller plus loin.', ar: 'لمن يريد التعمق أكثر.' },
     features: [
-      { en: '500 Council questions / month', fr: '500 questions au Conseil / mois' },
-      { en: 'Full scholarly archives', fr: 'Archives savantes complètes' },
-      { en: 'Courses & classes', fr: 'Cours et leçons' },
-      { en: 'Wellness tools & cycle tracker', fr: 'Outils bien-être & suivi de cycle' },
+      { en: '500 Council questions / month', fr: '500 questions au Conseil / mois', ar: '500 سؤال للمجلس / شهر' },
+      { en: 'Full scholarly archives', fr: 'Archives savantes complètes', ar: 'الأرشيف العلمي الكامل' },
+      { en: 'Courses & classes', fr: 'Cours et leçons', ar: 'الدورات والحصص' },
+      { en: 'Wellness tools & cycle tracker', fr: 'Outils bien-être & suivi de cycle', ar: 'أدوات العافية وتتبّع الدورة' },
     ],
-    cta: { en: 'Join the circle', fr: 'Rejoindre le cercle' },
+    cta: { en: 'Join the circle', fr: 'Rejoindre le cercle', ar: 'انضم إلى الحلقة' },
     to: '/login',
     popular: true,
   },
   {
-    name: { en: 'Pro', fr: 'Pro' },
-    price: { en: 'Custom', fr: 'Sur mesure' },
-    description: { en: 'For mosques, schools, and organisations.', fr: 'Pour mosquées, écoles et organisations.' },
+    name: { en: 'Pro', fr: 'Pro', ar: 'Pro' },
+    price: { en: 'Custom', fr: 'Sur mesure', ar: 'حسب الطلب' },
+    description: { en: 'For mosques, schools, and organisations.', fr: 'Pour mosquées, écoles et organisations.', ar: 'للمساجد والمدارس والمؤسسات.' },
     features: [
-      { en: 'Multi-user console', fr: 'Console multi-utilisateurs' },
-      { en: 'Private knowledge base', fr: 'Base de connaissances privée' },
-      { en: 'White-labelled library', fr: 'Bibliothèque en marque blanche' },
-      { en: 'Priority support', fr: 'Support prioritaire' },
+      { en: 'Multi-user console', fr: 'Console multi-utilisateurs', ar: 'لوحة تحكم متعددة المستخدمين' },
+      { en: 'Private knowledge base', fr: 'Base de connaissances privée', ar: 'قاعدة معرفة خاصة' },
+      { en: 'White-labelled library', fr: 'Bibliothèque en marque blanche', ar: 'مكتبة بعلامة بيضاء' },
+      { en: 'Priority support', fr: 'Support prioritaire', ar: 'دعم ذو أولوية' },
     ],
-    cta: { en: 'Contact us', fr: 'Nous contacter' },
+    cta: { en: 'Contact us', fr: 'Nous contacter', ar: 'اتصل بنا' },
     to: '/contact',
     popular: false,
   },
@@ -93,10 +93,10 @@ const PricingComparison = () => {
           className="mx-auto max-w-2xl text-center"
         >
           <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-emerald-800/70 mb-4">
-            {tr({ en: 'Pricing', fr: 'Tarifs' })}
+            {tr({ en: 'Pricing', fr: 'Tarifs', ar: 'الأسعار' })}
           </p>
           <h2 className="text-4xl sm:text-5xl leading-tight text-stone-900">
-            {tr({ en: 'Begin free. Grow when you\'re ready.', fr: 'Gratuit pour commencer. Évoluez à votre rythme.' })}
+            {tr({ en: 'Begin free. Grow when you\'re ready.', fr: 'Gratuit pour commencer. Évoluez à votre rythme.', ar: 'ابدأ مجانًا. وتوسّع عندما تكون جاهزًا.' })}
           </h2>
         </motion.div>
 
@@ -116,7 +116,7 @@ const PricingComparison = () => {
             >
               {tier.popular && (
                 <span className="absolute -top-3 left-8 rounded-full bg-emerald-900 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#FAF7F0]">
-                  {tr({ en: 'Most chosen', fr: 'Le plus choisi' })}
+                  {tr({ en: 'Most chosen', fr: 'Le plus choisi', ar: 'الأكثر اختيارًا' })}
                 </span>
               )}
 
@@ -184,14 +184,14 @@ const PricingComparison = () => {
                 <h3 className="text-xl font-medium text-stone-900">
                   {tr({
                     en: "Upgrade Service Temporarily Offline",
-                    fr: "Service de mise à niveau temporairement indisponible"
+                    fr: "Service de mise à niveau temporairement indisponible", ar: 'خدمة الترقية غير متاحة مؤقتًا'
                   })}
                 </h3>
 
                 <p className="mt-3 text-sm leading-relaxed text-stone-600">
                   {tr({
                     en: "We are currently experiencing a temporary outage with our payment partner NabooPay. This upgrade service is a work in progress and will be up soon, Inshallah. We apologize for the inconvenience.",
-                    fr: "Nous rencontrons actuellement une interruption temporaire avec notre partenaire de paiement NabooPay. Ce service de mise à niveau est en cours de rétablissement et sera bientôt disponible, Inshallah. Nous vous prions de nous excuser pour ce désagrément."
+                    fr: "Nous rencontrons actuellement une interruption temporaire avec notre partenaire de paiement NabooPay. Ce service de mise à niveau est en cours de rétablissement et sera bientôt disponible, Inshallah. Nous vous prions de nous excuser pour ce désagrément.", ar: 'نواجه حاليًا انقطاعًا مؤقتًا لدى شريك الدفع NabooPay. خدمة الترقية هذه قيد العمل وستعود قريبًا، بإذن الله. نعتذر عن الإزعاج.'
                   })}
                 </p>
 
@@ -200,7 +200,7 @@ const PricingComparison = () => {
                   onClick={() => setShowMaintenanceModal(false)}
                   className="mt-6 w-full rounded-full bg-emerald-900 py-3 text-sm font-semibold text-[#FAF7F0] transition-colors hover:bg-emerald-800"
                 >
-                  {tr({ en: "Dismiss", fr: "Fermer" })}
+                  {tr({ en: "Dismiss", fr: "Fermer", ar: 'إغلاق' })}
                 </button>
               </div>
             </motion.div>
