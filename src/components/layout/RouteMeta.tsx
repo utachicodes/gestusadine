@@ -31,6 +31,11 @@ const META: Record<string, Meta> = {
     en: { title: 'FAQ — XamSaDine', desc: 'How the Council answers, sources and methodology, quotas, languages and privacy — frequently asked questions.' },
     fr: { title: 'FAQ — XamSaDine', desc: 'Comment le Conseil répond, sources et méthodologie, quotas, langues et confidentialité — questions fréquentes.' },
   },
+  '/books': {
+    en: { title: 'Digital Library — XamSaDine', desc: 'Browse and download authentic Islamic books across Qur’an, hadith, fiqh and aqeedah.' },
+    fr: { title: 'Bibliothèque numérique — XamSaDine', desc: 'Parcourez et téléchargez des livres islamiques authentiques sur le Coran, le hadith, le fiqh et l’aqida.' },
+    ar: { title: 'المكتبة الرقمية — XamSaDine', desc: 'تصفح وحمّل كتبًا إسلامية موثوقة في القرآن والحديث والفقه والعقيدة.' },
+  },
   '/contact': {
     en: { title: 'Contact — XamSaDine', desc: 'Contact the XamSaDine team.' },
     fr: { title: 'Contact — XamSaDine', desc: 'Contacter l’équipe XamSaDine.' },
@@ -67,9 +72,11 @@ export function RouteMeta() {
     // Strip an optional locale prefix (/ar/pricing -> /pricing) for the meta
     // lookup; the canonical below keeps the full localized URL.
     const cleanPath = pathname.replace(/^\/(en|fr|ar)(?=\/|$)/, '') || '/';
-    const meta = META[cleanPath];
+    const isBookDetail = cleanPath.startsWith('/books/');
+    const meta = META[cleanPath] ?? (isBookDetail ? META['/books'] : undefined);
     const loc = meta?.[language] ?? meta?.en;
-    document.title = loc?.title ?? 'XamSaDine';
+    // Book detail pages own their <title> (book-specific, set by BookPage).
+    if (!isBookDetail) document.title = loc?.title ?? 'XamSaDine';
     setMeta('meta[name="description"]', 'name', 'description', loc?.desc ?? DEFAULT_DESC);
     setMeta(
       'meta[name="robots"]',
