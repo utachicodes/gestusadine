@@ -9,6 +9,7 @@
 import type { IntentType } from "./intentClassifier";
 import { formatMoney, GOLD_NISAB_GRAMS, SILVER_NISAB_GRAMS, type Nisab } from "./nisab";
 import type { InlinePrayerTime } from "./prayerInline";
+import type { HadithEntry } from "./hadithMatch";
 
 // ── Tool response types ────────────────────────────────────────────────────────
 
@@ -291,6 +292,33 @@ export function formatNisabReply(language: string | undefined, nisab: Nisab | nu
   return `Today's zakat nisab thresholds at current precious-metal prices:\n\n- **Gold nisab (${GOLD_NISAB_GRAMS} g):** ${formatMoney(nisab.goldUsd)} USD${goldXof}\n- **Silver nisab (${SILVER_NISAB_GRAMS} g):** ${formatMoney(nisab.silverUsd)} USD${silverXof}\n\nIf your zakatable wealth reaches the nisab for a full lunar year, zakat is 2.5% of it. Calculate precisely with the [Zakat Calculator](/zakat).`;
 }
 
+// ── Hadith verification reply (#80) ────────────────────────────────────────────
+// Deterministic: grade/source come from the curated table (convex/
+// hadithVerifications.ts), never from the LLM. No match => honest "Unknown".
+
+export function formatVerifyReply(
+  language: string | undefined,
+  match: HadithEntry | null,
+): string {
+  const lang = (language || "en").toLowerCase();
+  if (!match) {
+    if (lang.startsWith("fr")) {
+      return "Je n’ai pas pu vérifier ce texte dans notre collection contrôlée. Il peut être authentique sans figurer dans l’ensemble vérifié actuel — merci de le contrôler auprès d’un savant qualifié ou sur sunnah.com avant de le citer comme parole du Prophète ﷺ.";
+    }
+    if (lang.startsWith("ar")) {
+      return "لم أتمكن من التحقق من هذا النص في مجموعتنا الموثقة. قد يكون صحيحًا لكنه خارج المجموعة الموثقة حاليًا — يرجى التحقق من عالم مؤهل أو على موقع sunnah.com قبل نسبته إلى النبي ﷺ.";
+    }
+    return "I couldn’t verify this text in our checked collection. It may still be authentic while sitting outside the currently verified set — please check it with a qualified scholar or on sunnah.com before quoting it as a saying of the Prophet ﷺ.";
+  }
+  if (lang.startsWith("fr")) {
+    return `**Vérifié — ${match.grade}**\n\n« ${match.textFr} »\n\n- **Source :** ${match.source}\n- **Degré :** ${match.grade}${match.narrator ? `\n- **Rapporté par :** ${match.narrator}` : ""}\n\nArabe : ${match.textAr}\n\nVérifiez toujours les avis importants auprès d’un savant qualifié.`;
+  }
+  if (lang.startsWith("ar")) {
+    return `**موثّق — ${match.grade}**\n\n« ${match.textAr} »\n\n- **المصدر:** ${match.source}\n- **الدرجة:** ${match.grade}${match.narrator ? `\n- **الراوي:** ${match.narrator}` : ""}\n\nتحقق دائمًا من الأحكام المهمة لدى عالم مؤهل.`;
+  }
+  return `**Verified — ${match.grade}**\n\n“${match.textEn}”\n\n- **Source:** ${match.source}\n- **Grade:** ${match.grade}${match.narrator ? `\n- **Narrated by:** ${match.narrator}` : ""}\n\nArabic: ${match.textAr}\n\nAlways verify important rulings with a qualified scholar.`;
+}
+
 // ── Main dispatcher ────────────────────────────────────────────────────────────
 
 export function dispatchTool(
@@ -314,6 +342,10 @@ export function dispatchTool(
       return buildFiqhPrompt(language, madhab, confidence);
     case "quran_retrieval":
       return buildQuranPrompt(language, confidence);
+    case "verify_hadith":
+      // Normally intercepted deterministically in llm.ts (#80); generic
+      // grounded prompt is the fallback if the lookup path ever fails.
+      return buildGeneralIslamicPrompt(language, madhab, confidence);
     case "dua_lookup":
       return buildGeneralIslamicPrompt(language, madhab, confidence);
     case "general_islamic":

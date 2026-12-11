@@ -5,7 +5,7 @@ import { api, internal } from "./_generated/api";
 import { buildCouncilSystemPrompt, RAG_HEADER, RAG_FOOTER } from "./prompts";
 import { validateCouncilOutput } from "./outputFilter";
 import { classifyIntent } from "./intentClassifier";
-import { dispatchTool, formatNisabReply, formatPrayerTimesReply } from "./tools";
+import { dispatchTool, formatNisabReply, formatPrayerTimesReply, formatVerifyReply } from "./tools";
 import { computeNisab, type Nisab } from "./nisab";
 import { computePrayerTimesForChat } from "./prayerInline";
 import { rateLimiter } from "./rateLimiter";
@@ -278,6 +278,19 @@ export const generate = action({
     }
     if (classification.intent === "zakat_calculation") {
       return formatNisabReply(args.language, await fetchNisab());
+    }
+    if (classification.intent === "verify_hadith") {
+      // Deterministic lookup against the curated table (#80) — grade/source
+      // never come from the LLM. Lookup failure falls through to the generic
+      // grounded prompt via the direct/LLM path below.
+      try {
+        const result = await ctx.runQuery(api.hadithVerifications.searchVerification, {
+          text: userText,
+        });
+        return formatVerifyReply(args.language, result?.entry ?? null);
+      } catch {
+        // Fall through to LLM path.
+      }
     }
 
     // ── Direct tool responses (no LLM call needed, no quota charged) ─────────
