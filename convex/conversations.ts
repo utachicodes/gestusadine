@@ -52,6 +52,11 @@ export const addMessage = mutation({
     content: v.string(),
     confidence: v.optional(v.number()),
     sources: v.optional(v.array(v.string())),
+    citations: v.optional(v.array(v.object({
+      n: v.number(),
+      label: v.string(),
+      excerpt: v.string(),
+    }))),
   },
   handler: async (ctx, args) => {
     const user = await getCurrentUserOrThrow(ctx);
@@ -64,6 +69,7 @@ export const addMessage = mutation({
       content: args.content,
       confidence: args.confidence,
       sources: args.sources,
+      citations: args.citations,
       createdAt: now,
     });
     await ctx.db.patch(args.conversationId, { updatedAt: now });

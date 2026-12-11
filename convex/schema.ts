@@ -186,6 +186,12 @@ const schema = defineSchema({
     content: v.string(),
     confidence: v.optional(v.number()),
     sources: v.optional(v.array(v.string())),
+    // Structured citations parsed from the Sources block at save time (#82).
+    citations: v.optional(v.array(v.object({
+      n: v.number(),
+      label: v.string(),
+      excerpt: v.string(),
+    }))),
     createdAt: v.number(),
   }).index("conversationId", ["conversationId"]),
 
