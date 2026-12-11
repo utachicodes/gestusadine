@@ -160,8 +160,8 @@ export default function DataCompliance() {
                 en: 'To exercise any of these rights, email',
                 fr: "Pour exercer l'un de ces droits, envoyez un e-mail à",
               })}{' '}
-              <a href="mailto:privacy@gestusadine.com" className="text-warm-gold hover:underline font-medium">
-                privacy@gestusadine.com
+              <a href="mailto:privacy@xamsadine.ai" className="text-warm-gold hover:underline font-medium">
+                privacy@xamsadine.ai
               </a>
               {'. '}
               {tr({
@@ -286,14 +286,14 @@ export default function DataCompliance() {
                 en: 'For privacy requests:',
                 fr: "Pour les demandes liées à la confidentialité :",
               })}{' '}
-              <a href="mailto:privacy@gestusadine.com" className="text-warm-gold hover:underline font-medium">privacy@gestusadine.com</a>
+              <a href="mailto:privacy@xamsadine.ai" className="text-warm-gold hover:underline font-medium">privacy@xamsadine.ai</a>
             </p>
             <p>
               {tr({
                 en: 'To report a security vulnerability:',
                 fr: "Pour signaler une vulnérabilité de sécurité :",
               })}{' '}
-              <a href="mailto:security@gestusadine.com" className="text-warm-gold hover:underline font-medium">security@gestusadine.com</a>
+              <a href="mailto:security@xamsadine.ai" className="text-warm-gold hover:underline font-medium">security@xamsadine.ai</a>
             </p>
             <p>
               {tr({
@@ -306,8 +306,8 @@ export default function DataCompliance() {
 
         <p className="mt-10 text-center text-xs text-deep-green/45 leading-relaxed">
           {tr({
-            en: "GëstuSaDine is an AI educational tool, not a certified Mufti or legal adviser. For personal rulings or legal advice, consult a qualified local scholar or attorney.",
-            fr: "GëstuSaDine est un outil éducatif fondé sur l'IA, et non un Mufti ou un conseiller juridique certifié. Pour des avis personnels ou des conseils juridiques, consultez un savant local qualifié ou un avocat.",
+            en: "XamSaDine is an AI educational tool, not a certified Mufti or legal adviser. For personal rulings or legal advice, consult a qualified local scholar or attorney.",
+            fr: "XamSaDine est un outil éducatif fondé sur l'IA, et non un Mufti ou un conseiller juridique certifié. Pour des avis personnels ou des conseils juridiques, consultez un savant local qualifié ou un avocat.",
           })}
         </p>
       </div>

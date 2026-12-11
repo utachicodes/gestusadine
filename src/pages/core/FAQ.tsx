@@ -7,7 +7,7 @@ import { useTr, type Loc } from '@/lib/i18n';
 
 const faqs: { question: Loc; answer: Loc }[] = [
     {
-        question: { en: 'What is GëstuSaDine?', fr: 'Qu’est-ce que GëstuSaDine ?' },
+        question: { en: 'What is XamSaDine?', fr: 'Qu’est-ce que XamSaDine ?' },
         answer: {
             en: "It's an Islamic Q&A platform that uses multiple AI agents to answer your questions. Each question is checked by a Fiqh agent, an Aqeedah agent, a modern-context agent, and a humility agent, then combined into one referenced answer covering all four Sunni madhhabs.",
             fr: "C'est une plateforme islamique de questions-réponses qui utilise plusieurs agents IA. Chaque question est vérifiée par un agent Fiqh, un agent Aqida, un agent de contexte moderne et un agent d'humilité, puis combinée en une réponse référencée couvrant les quatre écoles sunnites.",

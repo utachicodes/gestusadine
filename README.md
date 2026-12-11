@@ -1,9 +1,9 @@
 <div align="center">
-  <img src="public/logofinal.png" alt="GëstuSaDine" width="120" />
-  <h1>GëstuSaDine</h1>
+  <img src="public/logofinal.png" alt="XamSaDine" width="120" />
+  <h1>XamSaDine</h1>
   <p><em>A full-stack Islamic knowledge platform</em></p>
 
-  <a href="https://github.com/utachicodes/gestusadine/actions/workflows/ci.yml"><img src="https://github.com/utachicodes/gestusadine/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/utachicodes/xamsadine/actions/workflows/ci.yml"><img src="https://github.com/utachicodes/xamsadine/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License" /></a>
   <img src="https://img.shields.io/badge/stack-React%20%2B%20Convex-34D399" alt="Stack" />
   <img src="https://img.shields.io/badge/AI-Fanar-3B82F6" alt="AI" />
@@ -12,7 +12,7 @@
 
 ---
 
-GëstuSaDine combines an AI Islamic-knowledge assistant ("the Council") with education, community, and daily spiritual tools. Built with **React + Convex** — auth, database, serverless functions, file storage, and retrieval all run on one platform. The AI is powered by the **[Fanar](https://fanar.qa) API** and follows a strict scholarly methodology (see [METHODOLOGY.md](./METHODOLOGY.md)).
+XamSaDine combines an AI Islamic-knowledge assistant ("the Council") with education, community, and daily spiritual tools. Built with **React + Convex** — auth, database, serverless functions, file storage, and retrieval all run on one platform. The AI is powered by the **[Fanar](https://fanar.qa) API** and follows a strict scholarly methodology (see [METHODOLOGY.md](./METHODOLOGY.md)).
 
 > **Status:** The Council AI is **live**. Every question is classified and routed through the multi-agent architecture, with RAG grounding, citation verification, confidence-based abstention, and output filtering. Answers remain educational guidance and should be verified with a qualified scholar for formal rulings.
 
@@ -23,7 +23,7 @@ GëstuSaDine combines an AI Islamic-knowledge assistant ("the Council") with edu
 - **Zero backend server** — every query, mutation, action, and webhook is a Convex function
 - **Chat memory** — persistent conversations per user, stored in Convex DB
 - **Rate limiting** — server-side quotas (5/hour, 20/day) with jailbreak detection
-- **202 tests** — Vitest suite covering intent classification, output filtering, citations, Hijri calendar, prompts, and utilities
+- **283 tests** — Vitest suite covering intent classification, output filtering, citations, Hijri calendar, prompts, and utilities
 - **Clean CI** — lint, test, and build pass on every PR
 
 ## Features
@@ -128,7 +128,7 @@ graph TD
 
 ### Prerequisites
 
-- Node.js 20+
+- Node.js 26.x (see `engines` in `package.json`)
 - A [Convex](https://convex.dev) account (free tier works)
 - A [Fanar API](https://fanar.qa) key
 
@@ -136,8 +136,8 @@ graph TD
 
 ```bash
 # Clone
-git clone https://github.com/utachicodes/gestusadine.git
-cd gestusadine
+git clone https://github.com/utachicodes/xamsadine.git
+cd xamsadine
 
 # Install
 npm install
@@ -165,7 +165,7 @@ npm run dev:full
 npm run dev:full      # Frontend + Convex together
 npm run build         # Production build
 npm run lint          # ESLint (0 errors, 0 warnings)
-npm test              # Vitest (202 tests)
+npm test              # Vitest (283 tests)
 ```
 
 ## Rate Limits

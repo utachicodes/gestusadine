@@ -12,12 +12,12 @@ import {
   BookOpen,
   Trophy,
   ChevronRight,
-  HandHeart,
   Sparkles,
   Plus,
   Check,
   type LucideIcon,
 } from 'lucide-react';
+import { PageHeader } from '@/components/layout/PageHeader';
 import type { Id } from '../../../convex/_generated/dataModel';
 
 const TYPE_ICONS: Record<string, LucideIcon> = {
@@ -79,58 +79,56 @@ export default function Azkar() {
   // Detail / counter view for a single category
   if (selectedCat && azkarList) {
     return (
-      <div className="max-w-2xl mx-auto space-y-6">
-        {/* Stats header */}
-        {stats && (
-          <div className="grid grid-cols-2 gap-3">
-            <div className="islamic-card p-4 flex items-center gap-3">
-              <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-500/10">
-                <Trophy className="w-5 h-5 text-emerald-500" />
-              </div>
-              <div>
-                <p className="text-xl font-bold text-foreground">{stats.totalCompleted}</p>
-                <p className="text-xs text-muted-foreground">
-                  {language === 'fr' ? "Complétés aujourd'hui" : 'Completed today'}
-                </p>
-              </div>
-            </div>
-            <div className="islamic-card p-4 flex items-center gap-3">
-              <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary/10">
-                <BookOpen className="w-5 h-5 text-primary" />
-              </div>
-              <div>
-                <p className="text-xl font-bold text-foreground">{stats.categoriesCompleted}</p>
-                <p className="text-xs text-muted-foreground">
-                  {language === 'fr' ? 'Catégories terminées' : 'Categories finished'}
-                </p>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Category header */}
-        <div className="flex items-center gap-3">
+      <div className="flex-1">
+        <section className="container py-10 md:py-16 space-y-6">
           <button
             type="button"
             onClick={() => setSelectedCat(null)}
-            className="flex items-center justify-center w-8 h-8 rounded-lg bg-secondary hover:bg-secondary/80 transition-colors"
+            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
+            {language === 'fr' ? 'Retour aux adhkar' : 'Back to adhkar'}
           </button>
-          <div>
-            <h2 className="text-lg font-semibold text-foreground">
-              {selectedCategory && tr(selectedCategory.name)}
-            </h2>
-            <p className="text-sm text-muted-foreground">
-              {language === 'fr'
-                ? 'Appuyez pour compter chaque dhikr'
-                : 'Tap to count each dhikr'}
-            </p>
-          </div>
-        </div>
 
-        {/* Azkar cards */}
-        <div className="space-y-3">
+          <PageHeader
+            eyebrow={tr({ en: 'Daily Remembrance', fr: 'Rappel quotidien' })}
+            title={selectedCategory ? tr(selectedCategory.name) : tr({ en: 'Adhkar', fr: 'Adhkar' })}
+            subtitle={tr({
+              en: 'Tap to count each dhikr.',
+              fr: 'Appuyez pour compter chaque dhikr.',
+            })}
+          />
+
+          {/* Stats header */}
+          {stats && (
+            <div className="grid grid-cols-2 gap-3">
+              <div className="islamic-card p-4 flex items-center gap-3">
+                <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-500/10">
+                  <Trophy className="w-5 h-5 text-emerald-500" />
+                </div>
+                <div>
+                  <p className="text-xl font-bold text-foreground">{stats.totalCompleted}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {language === 'fr' ? "Complétés aujourd'hui" : 'Completed today'}
+                  </p>
+                </div>
+              </div>
+              <div className="islamic-card p-4 flex items-center gap-3">
+                <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary/10">
+                  <BookOpen className="w-5 h-5 text-primary" />
+                </div>
+                <div>
+                  <p className="text-xl font-bold text-foreground">{stats.categoriesCompleted}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {language === 'fr' ? 'Catégories terminées' : 'Categories finished'}
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Azkar cards */}
+          <div className="mx-auto max-w-3xl space-y-3">
           {azkarList.map((item) => {
             const progress = item.currentCount;
             const required = item.repeatCount;
@@ -243,70 +241,66 @@ export default function Azkar() {
               </p>
             </div>
           )}
-        </div>
+          </div>
+        </section>
       </div>
     );
   }
 
   // Category list view
   return (
-    <div className="max-w-5xl mx-auto space-y-6">
-      {/* Header */}
-      <div className="flex items-start gap-3">
-        <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-          <HandHeart className="h-5 w-5" />
-        </div>
-        <div className="space-y-1">
-          <h1 className="text-2xl md:text-3xl font-bold text-foreground">
-            {language === 'fr' ? 'Adhkar' : 'Adhkar'}
-          </h1>
-          <p className="text-muted-foreground">
-            {language === 'fr'
-              ? 'Souvenirs quotidiens pour protéger votre foi et votre paix'
-              : 'Daily remembrance to protect your faith and peace'}
-          </p>
-        </div>
-      </div>
+    <div className="flex-1">
+      <section className="container py-10 md:py-16 space-y-8">
+        <PageHeader
+          eyebrow={tr({ en: 'Daily Practice', fr: 'Pratique quotidienne' })}
+          title={tr({ en: 'Adhkar', fr: 'Adhkar' })}
+          subtitle={tr({
+            en: 'Daily remembrance to protect your faith and bring peace.',
+            fr: 'Souvenirs quotidiens pour protéger votre foi et apporter la paix.',
+          })}
+        />
 
-      {/* Stats */}
-      {stats && stats.totalCompleted > 0 && (
-        <div className="islamic-card p-4 flex items-center gap-3">
-          <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-500/10">
-            <Trophy className="w-5 h-5 text-emerald-500" />
+        {/* Stats */}
+        {stats && stats.totalCompleted > 0 && (
+          <div className="islamic-card p-4 flex items-center gap-3">
+            <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-500/10">
+              <Trophy className="w-5 h-5 text-emerald-500" />
+            </div>
+            <div>
+              <p className="text-lg font-bold text-foreground">{stats.totalCompleted}</p>
+              <p className="text-xs text-muted-foreground">
+                {language === 'fr' ? "Dhikr complétés aujourd'hui" : 'Dhikr completed today'}
+              </p>
+            </div>
           </div>
-          <div>
-            <p className="text-lg font-bold text-foreground">{stats.totalCompleted}</p>
-            <p className="text-xs text-muted-foreground">
-              {language === 'fr' ? "Dhikr complétés aujourd'hui" : 'Dhikr completed today'}
-            </p>
+        )}
+
+        {/* Type tabs */}
+        <div className="islamic-card p-3 md:p-4">
+          <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 scrollbar-hide">
+            {TYPE_TABS.map((tab) => {
+              const TabIcon = TYPE_ICONS[tab.key];
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => setActiveTab(tab.key)}
+                  className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all ${
+                    activeTab === tab.key
+                      ? 'bg-primary text-primary-foreground shadow-sm'
+                      : 'bg-secondary text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  {TabIcon && <TabIcon className="h-4 w-4" aria-hidden="true" />}
+                  {tab[language as 'en' | 'fr']}
+                </button>
+              );
+            })}
           </div>
         </div>
-      )}
 
-      {/* Type tabs */}
-      <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 scrollbar-hide">
-        {TYPE_TABS.map((tab) => {
-          const TabIcon = TYPE_ICONS[tab.key];
-          return (
-            <button
-              key={tab.key}
-              type="button"
-              onClick={() => setActiveTab(tab.key)}
-              className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all ${
-                activeTab === tab.key
-                  ? 'bg-primary text-primary-foreground shadow-sm'
-                  : 'bg-secondary text-muted-foreground hover:text-foreground'
-              }`}
-            >
-              {TabIcon && <TabIcon className="h-4 w-4" aria-hidden="true" />}
-              {tab[language as 'en' | 'fr']}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Category grid */}
-      <div className="space-y-3">
+        {/* Category grid */}
+        <div className="grid sm:grid-cols-2 gap-3">
         {filteredCategories?.map((cat) => {
           const Icon = TYPE_ICONS[cat.type] ?? Sparkles;
           return (
@@ -346,7 +340,8 @@ export default function Azkar() {
             </p>
           </div>
         )}
-      </div>
+        </div>
+      </section>
     </div>
   );
 }

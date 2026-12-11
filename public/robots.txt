@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
-Disallow: /dashboard/
-Disallow: /admin/
+Disallow: /dashboard
+Disallow: /admin
 
 # Social media crawlers — allow for preview cards
 User-agent: Twitterbot
@@ -38,4 +38,4 @@ Disallow: /
 User-agent: Omgili
 Disallow: /
 
-Sitemap: https://gestusadine.com/sitemap.xml
+Sitemap: https://www.xamsadine.ai/sitemap.xml

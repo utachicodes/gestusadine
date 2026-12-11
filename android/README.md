@@ -1,4 +1,4 @@
-# GëstuSaDine — Android Widgets
+# XamSaDine — Android Widgets
 
 Native Android companion app providing home screen widgets powered by [Jetpack Glance](https://developer.android.com/develop/ui/compose/glance).
 
@@ -28,7 +28,7 @@ cd android
 ## Architecture
 
 ```
-android/app/src/main/java/com/gestusadine/widget/
+android/app/src/main/java/com/xamsadine/widget/
 ├── ApiModels.kt          # Data models + Convex/AlAdhan API client
 ├── Preferences.kt         # DataStore for location, daily content, user stats
 ├── PrayerTimesWidget.kt   # Glance widget — prayer times + next prayer
@@ -44,7 +44,7 @@ android/app/src/main/java/com/gestusadine/widget/
 
 ## Adding Widgets
 
-Long-press the home screen → Widgets → GëstuSaDine → drag a widget to your home screen.
+Long-press the home screen → Widgets → XamSaDine → drag a widget to your home screen.
 
 ## Notes
 

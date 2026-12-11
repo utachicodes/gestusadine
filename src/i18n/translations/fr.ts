@@ -1,13 +1,13 @@
 const fr: Record<string, string> = {
     // Brand
-    'brand.name': 'GëstuSaDine',
+    'brand.name': 'XamSaDine',
     'brand.mission': 'Rendre l\'Islam accessible, engageant et beau.',
-    'brand.tagline': 'La vision de GëstuSaDine : un écosystème complet de vie islamique',
+    'brand.tagline': 'La vision de XamSaDine : un écosystème complet de vie islamique',
 
     // Chat / AI Companion
-    'chat.placeholder': 'Posez n\'importe quelle question sur l\'Islam à GëstuSaDine AI...',
-    'chat.welcome': 'Asalamu alaikum, je suis votre compagnon GëstuSaDine',
-    'chat.welcome_logo_alt': 'GëstuSaDine AI',
+    'chat.placeholder': 'Posez n\'importe quelle question sur l\'Islam à XamSaDine AI...',
+    'chat.welcome': 'Asalamu alaikum, je suis votre compagnon XamSaDine',
+    'chat.welcome_logo_alt': 'XamSaDine AI',
     'chat.welcome.subtitle': 'L\'Islam devient vraiment accessible lorsqu\'il est parlé dans la langue du cœur.',
     'chat.thinking': 'Consultation du Conseil...',
     
@@ -58,7 +58,7 @@ const fr: Record<string, string> = {
     'nav.learn_more': 'En savoir plus',
 
     // Hero
-    'hero.badge_text': 'GëstuSaDine AI est là pour vous consulter.',
+    'hero.badge_text': 'XamSaDine AI est là pour vous consulter.',
     'hero.badge_link': 'Commencer la consultation →',
     'hero.title_part1': 'Un système de connaissances',
     'hero.title_part2': 'qui fonctionne comme un',
@@ -218,7 +218,7 @@ const fr: Record<string, string> = {
     'index.learn_more': 'En savoir plus',
 
     // Cookie consent
-    'cookie.message': 'GëstuSaDine n\'utilise pas de cookies tiers, seulement un seul cookie interne. Aucune donnée n\'est envoyée à un tiers.',
+    'cookie.message': 'XamSaDine n\'utilise pas de cookies tiers, seulement un seul cookie interne. Aucune donnée n\'est envoyée à un tiers.',
     'cookie.accept': 'Compris',
 };
 export default fr;

@@ -35,7 +35,7 @@ PR_LIST=$(gh pr list --state open --json number,title,author,createdAt,labels --
 
 if [ -n "$PR_LIST" ]; then
   echo -e "OPEN PULL REQUESTS\n\n$PR_LIST" > /tmp/pr-digest.md
-  node scripts/report-helpers.mjs send-email "$REPORT_EMAIL" "GëstuSaDine PR Digest — $(date +%Y-%m-%d)" /tmp/pr-digest.md
+  node scripts/report-helpers.mjs send-email "$REPORT_EMAIL" "XamSaDine PR Digest — $(date +%Y-%m-%d)" /tmp/pr-digest.md
   rm /tmp/pr-digest.md
 fi
 ```
@@ -53,7 +53,7 @@ fi
 
 ### 4. Market Research — ArXiv & Industry
 
-Spend 30 minutes scanning for new papers and ideas relevant to GëstuSaDine.
+Spend 30 minutes scanning for new papers and ideas relevant to XamSaDine.
 
 **Search queries to rotate through:**
 - `arxiv.org/search/?query=islamic+qa+retrieval+augmented&searchtype=all`
@@ -105,7 +105,7 @@ Write to `reports/midday-YYYY-MM-DD.md`:
 ## Research Findings
 - Papers reviewed: <count>
 - Key papers:
-  - <title> — <one-line summary> — <relevance to GëstuSaDine>
+  - <title> — <one-line summary> — <relevance to XamSaDine>
   - <title> — <one-line summary> — <relevance>
 - Actionable ideas:
   - <idea 1>

@@ -1,14 +1,55 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
-import { useTr } from '@/lib/i18n';
+import { Send, BookOpen, ShieldCheck, Coins, MoonStar, type LucideIcon } from 'lucide-react';
+import { useTr, type Loc } from '@/lib/i18n';
 
 const ease = [0.22, 1, 0.36, 1] as const;
+
+const TOOLS: { icon: LucideIcon; label: Loc; prompt: Loc }[] = [
+  {
+    icon: BookOpen,
+    label: { en: 'Explain verse', fr: 'Expliquer un verset' },
+    prompt: {
+      en: 'Explain verse 2:255 (Ayat al-Kursi) in simple words',
+      fr: 'Explique simplement le verset 2:255 (Ayat al-Kursi)',
+    },
+  },
+  {
+    icon: ShieldCheck,
+    label: { en: 'Verify hadith', fr: 'Vérifier un hadith' },
+    prompt: {
+      en: "How can I verify the authenticity of the hadith 'Actions are but by intentions'?",
+      fr: 'Comment vérifier l’authenticité du hadith « Les actes ne valent que par leurs intentions » ?',
+    },
+  },
+  {
+    icon: MoonStar,
+    label: { en: 'Maghrib sunnahs', fr: 'Sunnahs du Maghrib' },
+    prompt: {
+      en: 'How many sunnah prayers are prayed after Maghrib?',
+      fr: 'Combien de prières sunnah après le Maghrib ?',
+    },
+  },
+  {
+    icon: Coins,
+    label: { en: 'Zakat nisab', fr: 'Seuil de la zakat' },
+    prompt: {
+      en: 'What is the zakat nisab today and how is it calculated?',
+      fr: 'Quel est le seuil (nisab) de la zakat aujourd’hui et comment est-il calculé ?',
+    },
+  },
+];
 
 const HeroSection = () => {
   const navigate = useNavigate();
   const tr = useTr();
+  const [prompt, setPrompt] = useState('');
+
+  const ask = (question: string) => {
+    const q = question.trim();
+    navigate(q ? `/chat?q=${encodeURIComponent(q)}` : '/chat');
+  };
 
   return (
     <section className="relative overflow-hidden bg-[#FAF7F0] pt-40 pb-28 lg:pt-48">
@@ -71,30 +112,58 @@ const HeroSection = () => {
             })}
           </motion.p>
 
-          {/* CTAs */}
+          {/* Chat-first: ask before signing up (account only needed to continue) */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease, delay: 0.28 }}
-            className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-5"
+            className="mt-10 mx-auto max-w-xl"
           >
-            <motion.button
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => navigate('/login')}
-              className="w-full sm:w-auto rounded-full bg-emerald-900 px-9 py-3.5 text-sm font-semibold tracking-wide text-[#FAF7F0] shadow-md shadow-emerald-900/10 hover:bg-emerald-800 hover:shadow-lg hover:shadow-emerald-900/20 transition-all duration-300"
+            <form
+              onSubmit={(e) => { e.preventDefault(); ask(prompt); }}
+              className="flex items-center gap-2 rounded-full border border-stone-300/80 bg-white/80 backdrop-blur-sm p-1.5 pl-5 shadow-md shadow-emerald-900/5 focus-within:border-emerald-800/40 focus-within:bg-white transition-colors"
             >
-              {tr({ en: 'Begin', fr: 'Commencer' })}
-            </motion.button>
-            <motion.button
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => navigate('/chat')}
-              className="w-full sm:w-auto group inline-flex items-center justify-center gap-2 rounded-full border border-stone-300/80 bg-white/40 backdrop-blur-sm px-8 py-3.5 text-sm font-semibold text-stone-700 hover:text-emerald-800 hover:border-emerald-800/30 hover:bg-white/80 transition-all duration-300"
-            >
-              {tr({ en: 'Ask the council', fr: 'Consulter le conseil' })}
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </motion.button>
+              <input
+                value={prompt}
+                onChange={(e) => setPrompt(e.target.value)}
+                type="text"
+                maxLength={500}
+                aria-label={tr({ en: 'Ask the Council a question', fr: 'Posez une question au Conseil' })}
+                placeholder={tr({
+                  en: 'Ask the Council… e.g. Why do we pray?',
+                  fr: 'Posez une question au Conseil… ex. Pourquoi prier ?',
+                })}
+                className="min-w-0 flex-1 bg-transparent text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-emerald-900 px-5 py-2.5 text-sm font-semibold text-[#FAF7F0] shadow-md shadow-emerald-900/10 hover:bg-emerald-800 transition-colors"
+              >
+                <Send className="h-4 w-4" />
+                {tr({ en: 'Ask', fr: 'Demander' })}
+              </button>
+            </form>
+
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+              {TOOLS.map((tool) => (
+                <button
+                  key={tool.label.en}
+                  type="button"
+                  onClick={() => ask(tr(tool.prompt))}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-stone-300/80 bg-white/50 backdrop-blur-sm px-4 py-2 text-xs font-medium text-stone-700 hover:text-emerald-800 hover:border-emerald-800/30 hover:bg-white/90 transition-all"
+                >
+                  <tool.icon className="h-3.5 w-3.5" />
+                  {tr(tool.label)}
+                </button>
+              ))}
+            </div>
+
+            <p className="mt-5 text-[11px] leading-relaxed text-stone-400">
+              {tr({
+                en: 'Answers are educational guidance grounded in Qur’an and hadith — verify formal rulings with a qualified scholar. A free account is needed to chat.',
+                fr: 'Les réponses sont une aide éducative ancrée dans le Coran et le hadith — vérifiez les avis formels auprès d’un savant qualifié. Un compte gratuit est nécessaire pour discuter.',
+              })}
+            </p>
           </motion.div>
         </div>
       </div>

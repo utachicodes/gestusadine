@@ -174,7 +174,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggleCollapsed, 
       <div className={`flex items-center min-h-[4rem] pt-safe border-b border-sidebar-border ${collapsed ? 'justify-center px-2' : 'justify-between px-4'}`}>
         {!collapsed && (
           <Link to="/dashboard" onClick={onNavigate} className="flex items-center hover:opacity-80 transition-opacity">
-            <img src="/logofinal.png" alt="GëstuSaDine" className="h-7 w-auto object-contain brightness-0 dark:brightness-0 dark:invert" />
+            <img src="/logofinal.png" alt="XamSaDine" className="h-7 w-auto object-contain brightness-0 dark:brightness-0 dark:invert" />
           </Link>
         )}
         <button

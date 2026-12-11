@@ -7,7 +7,7 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 }
 
-const DISMISS_KEY = "gsd-install-dismissed";
+const DISMISS_KEY = "xsd-install-dismissed";
 
 export const InstallPrompt = () => {
   const { language } = useLanguage();
@@ -63,7 +63,7 @@ export const InstallPrompt = () => {
         </div>
         <div className="flex-1 min-w-0">
           <p className="text-sm font-semibold text-stone-900">
-            {language === "fr" ? "Installer GëstuSaDine" : "Install GëstuSaDine"}
+            {language === "fr" ? "Installer XamSaDine" : "Install XamSaDine"}
           </p>
           <p className="text-xs text-stone-500 mt-0.5 leading-relaxed">
             {language === "fr"

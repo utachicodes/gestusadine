@@ -20,7 +20,7 @@ export function initPostHog() {
     autocapture: true,
     opt_out_capturing_by_default: false,
     loaded: (ph) => {
-      ph.register({ app: 'gestusadine' });
+      ph.register({ app: 'xamsadine' });
     },
   });
 

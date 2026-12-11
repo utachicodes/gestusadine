@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { X } from 'lucide-react';
 
-const STORAGE_KEY = 'gestu_cookie_consent_dismissed';
+const STORAGE_KEY = 'xam_cookie_consent_dismissed';
 
 export const CookieConsent = () => {
   const { t } = useLanguage();

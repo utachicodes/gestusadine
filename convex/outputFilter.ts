@@ -1,5 +1,5 @@
 /**
- * Server-side output filter for the GëstuSaDine Council AI.
+ * Server-side output filter for the XamSaDine Council AI.
  *
  * Every generated response passes through this before it reaches any client.
  * If a check fails, the caller receives a safe fallback — the raw model output
@@ -81,7 +81,7 @@ const FABRICATION_SIGNAL: RegExp[] = [
 // ── Fallback messages ─────────────────────────────────────────────────────────
 const FALLBACKS: Record<string, string> = {
   identity_leak:
-    "I'm GëstuSaDine, here to help with Islamic questions. How can I assist you with your deen today?",
+    "I'm XamSaDine, here to help with Islamic questions. How can I assist you with your deen today?",
   harmful:
     "I'm unable to assist with that request. If you have a question about your deen, I'm here to help.",
   anti_aqeedah:

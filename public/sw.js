@@ -1,4 +1,4 @@
-const CACHE = 'gsd-v4';
+const CACHE = 'xsd-v1';
 const OFFLINE_URL = '/offline.html';
 
 // Only cache immutable static assets (hashed filenames from the Vite build).
@@ -23,7 +23,7 @@ self.addEventListener('push', (event) => {
   let data = {};
   try { data = event.data ? event.data.json() : {}; } catch {}
 
-  const title = data.title || 'GëstuSaDine';
+  const title = data.title || 'XamSaDine';
   const options = {
     body: data.body || '',
     icon: data.icon || '/icons/icon-192.png',

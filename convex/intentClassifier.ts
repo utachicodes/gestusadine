@@ -1,5 +1,5 @@
 /**
- * Hybrid query classifier for the GëstuSaDine Council.
+ * Hybrid query classifier for the XamSaDine Council.
  *
  * Based on Fanar-Sadiq's hybrid query classifier (Abbas et al., 2026).
  * Two-tier architecture:

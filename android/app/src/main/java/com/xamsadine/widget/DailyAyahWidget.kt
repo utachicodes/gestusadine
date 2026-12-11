@@ -1,4 +1,4 @@
-package com.gestusadine.widget
+package com.xamsadine.widget
 
 import android.content.Context
 import android.content.Intent
@@ -37,7 +37,7 @@ class DailyAyahWidget : GlanceAppWidget() {
 
         // Try to fetch fresh content
         val freshContent = withContext(Dispatchers.IO) {
-            GestuSaDineApi.fetchDailyContent()
+            XamSaDineApi.fetchDailyContent()
         }
 
         val displayAyah = freshContent?.content?.takeIf { it.isNotEmpty() } ?: ayah

@@ -13,5 +13,5 @@ dependencyResolution {
     }
 }
 
-rootProject.name = "GestuSaDine"
+rootProject.name = "XamSaDine"
 include(":app")

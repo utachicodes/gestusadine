@@ -150,8 +150,8 @@ export default function Privacy() {
                 en: 'For any question, concern, or request regarding this Privacy Policy or your data, contact us at',
                 fr: 'Pour toute question, préoccupation ou demande concernant cette politique ou vos données, contactez-nous à',
               })}{' '}
-              <a href="mailto:support@gestusadine.com" className="text-warm-gold hover:underline font-medium">
-                support@gestusadine.com
+              <a href="mailto:support@xamsadine.ai" className="text-warm-gold hover:underline font-medium">
+                support@xamsadine.ai
               </a>
               .
             </p>
@@ -161,8 +161,8 @@ export default function Privacy() {
         {/* Disclaimer */}
         <p className="mt-10 text-center text-xs text-deep-green/45 leading-relaxed">
           {tr({
-            en: 'GëstuSaDine is an AI educational tool, not a certified Mufti or scholar. For personal legal rulings (Fatwa), consult a qualified local scholar.',
-            fr: "GëstuSaDine est un outil éducatif fondé sur l'IA, et non un Mufti ou savant certifié. Pour des avis juridiques personnels (Fatwa), consultez un savant local qualifié.",
+            en: 'XamSaDine is an AI educational tool, not a certified Mufti or scholar. For personal legal rulings (Fatwa), consult a qualified local scholar.',
+            fr: "XamSaDine est un outil éducatif fondé sur l'IA, et non un Mufti ou savant certifié. Pour des avis juridiques personnels (Fatwa), consultez un savant local qualifié.",
           })}
         </p>
       </div>

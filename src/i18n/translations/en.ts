@@ -1,13 +1,13 @@
 const en: Record<string, string> = {
     // Brand
-    'brand.name': 'GëstuSaDine',
+    'brand.name': 'XamSaDine',
     'brand.mission': 'Making Islam accessible, engaging, and beautiful.',
-    'brand.tagline': 'GëstuSaDine: The Vision: A Complete Islamic Lifestyle Ecosystem',
+    'brand.tagline': 'XamSaDine: The Vision: A Complete Islamic Lifestyle Ecosystem',
 
     // Chat / AI Companion
-    'chat.placeholder': 'Ask GëstuSaDine AI anything about Islam...',
-    'chat.welcome': 'Asalamu alaikum, I am your GëstuSaDine Companion',
-    'chat.welcome_logo_alt': 'GëstuSaDine AI',
+    'chat.placeholder': 'Ask XamSaDine AI anything about Islam...',
+    'chat.welcome': 'Asalamu alaikum, I am your XamSaDine Companion',
+    'chat.welcome_logo_alt': 'XamSaDine AI',
     'chat.welcome.subtitle': 'Islam becomes truly accessible when it is spoken in the language of the heart.',
     'chat.thinking': 'Consulting the Council...',
     
@@ -58,7 +58,7 @@ const en: Record<string, string> = {
     'nav.learn_more': 'Learn More',
 
     // Hero
-    'hero.badge_text': 'GëstuSaDine AI is here to consult with you.',
+    'hero.badge_text': 'XamSaDine AI is here to consult with you.',
     'hero.badge_link': 'Start consultation →',
     'hero.title_part1': 'A knowledge system',
     'hero.title_part2': 'that works like a',
@@ -218,7 +218,7 @@ const en: Record<string, string> = {
     'index.learn_more': 'Learn More',
 
     // Cookie consent
-    'cookie.message': 'GëstuSaDine doesn\'t use third-party cookies, only a single in-house cookie. No data is sent to a third party.',
+    'cookie.message': 'XamSaDine doesn\'t use third-party cookies, only a single in-house cookie. No data is sent to a third party.',
     'cookie.accept': 'Got it',
 };
 export default en;

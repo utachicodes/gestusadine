@@ -1,6 +1,6 @@
 # Deployment
 
-GëstuSaDine is deployed as a single instance. Contributors push to the repository; only maintainers deploy to production.
+XamSaDine is deployed as a single instance. Contributors push to the repository; only maintainers deploy to production.
 
 ## Architecture
 

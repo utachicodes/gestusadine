@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "GëstuSaDine",
-  "short_name": "Gëstu",
+  "name": "XamSaDine",
+  "short_name": "XamSa",
   "description": "A calm Islamic companion — Quran, prayer times, duas and honest answers, without the overwhelm.",
   "start_url": "/dashboard?source=pwa",
   "scope": "/",

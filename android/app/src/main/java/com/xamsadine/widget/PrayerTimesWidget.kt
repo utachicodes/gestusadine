@@ -1,4 +1,4 @@
-package com.gestusadine.widget
+package com.xamsadine.widget
 
 import android.content.Context
 import android.content.Intent
@@ -43,7 +43,7 @@ class PrayerTimesWidget : GlanceAppWidget() {
         val city = prefs.getCityName(context)
 
         val prayerData = withContext(Dispatchers.IO) {
-            GestuSaDineApi.fetchPrayerTimes(lat, lng)
+            XamSaDineApi.fetchPrayerTimes(lat, lng)
         }
 
         val timings = prayerData?.timings
@@ -181,6 +181,6 @@ class PrayerTimesWidget : GlanceAppWidget() {
     }
 }
 
-class GestuSaDineWidgetReceiver : GlanceAppWidgetReceiver() {
+class XamSaDineWidgetReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = PrayerTimesWidget()
 }

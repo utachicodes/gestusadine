@@ -1,5 +1,5 @@
 /**
- * Tool handlers for each intent type in the GëstuSaDine Council.
+ * Tool handlers for each intent type in the XamSaDine Council.
  *
  * Based on Fanar-Sadiq's tool-augmented architecture (Abbas et al., 2026).
  * Each handler either returns a direct response (deterministic tools) or
@@ -51,18 +51,18 @@ function handlePrayerTimes(language?: string): DirectResponse {
     return {
       kind: "direct",
       content:
-        "Pour connaître les horaires de prière exacts pour votre localisation, veuillez consulter la page [Prières](/prayer-times) de GëstuSaDine. Elle calcule les temps précis de Fajr, Dhuhr, Asr, Maghrib et Isha selon votre position géographique.",
+        "Pour connaître les horaires de prière exacts pour votre localisation, veuillez consulter la page [Prières](/prayer-times) de XamSaDine. Elle calcule les temps précis de Fajr, Dhuhr, Asr, Maghrib et Isha selon votre position géographique.",
     };
   if (lang.startsWith("ar"))
     return {
       kind: "direct",
       content:
-        "لمعرفة أوقات الصلاة الدقيقة لموقعك، يرجى صفحة [أوقات الصلاة](/prayer-times) على منصة جستو صادين. إنها تحسب أوقات الفجر والظهر والعصر والمغرب والعشاء بدقة حسب موقعك الجغرافي.",
+        "لمعرفة أوقات الصلاة الدقيقة لموقعك، يرجى صفحة [أوقات الصلاة](/prayer-times) على منصة XamSaDine. إنها تحسب أوقات الفجر والظهر والعصر والمغرب والعشاء بدقة حسب موقعك الجغرافي.",
     };
   return {
     kind: "direct",
     content:
-      "For exact prayer times for your location, please check the [Prayer Times](/prayer-times) page on GëstuSaDine. It calculates precise Fajr, Dhuhr, Asr, Maghrib, and Isha times based on your geographic position.",
+      "For exact prayer times for your location, please check the [Prayer Times](/prayer-times) page on XamSaDine. It calculates precise Fajr, Dhuhr, Asr, Maghrib, and Isha times based on your geographic position.",
   };
 }
 
@@ -74,7 +74,7 @@ function handleIslamicCalendar(language?: string): DirectResponse {
     return {
       kind: "direct",
       content:
-        "Pour connaître la date hijri actuelle et les dates des événements islamiques, consultez le [Calendrier Islamique](/calendar) de GëstuSaDine. Il fournit les conversions précises entre le calendrier grégorien et hijri.",
+        "Pour connaître la date hijri actuelle et les dates des événements islamiques, consultez le [Calendrier Islamique](/calendar) de XamSaDine. Il fournit les conversions précises entre le calendrier grégorien et hijri.",
     };
   if (lang.startsWith("ar"))
     return {
@@ -85,7 +85,7 @@ function handleIslamicCalendar(language?: string): DirectResponse {
   return {
     kind: "direct",
     content:
-      "For the current Hijri date and upcoming Islamic events, please check the [Islamic Calendar](/calendar) on GëstuSaDine. It provides accurate Gregorian-to-Hijri conversions.",
+      "For the current Hijri date and upcoming Islamic events, please check the [Islamic Calendar](/calendar) on XamSaDine. It provides accurate Gregorian-to-Hijri conversions.",
   };
 }
 
@@ -97,18 +97,18 @@ function handleZakatCalculation(language?: string): DirectResponse {
     return {
       kind: "direct",
       content:
-        "Pour calculer votre zakat avec précision, utilisez la [Calculatrice de Zakat](/zakat) de GëstuSaDine. Elle prend en compte l'or, l'argent, l'argent liquide, les entreprises, les placements et les dettes, avec les seuils de Nisab basés sur les prix actuels des métaux précieux.",
+        "Pour calculer votre zakat avec précision, utilisez la [Calculatrice de Zakat](/zakat) de XamSaDine. Elle prend en compte l'or, l'argent, l'argent liquide, les entreprises, les placements et les dettes, avec les seuils de Nisab basés sur les prix actuels des métaux précieux.",
     };
   if (lang.startsWith("ar"))
     return {
       kind: "direct",
       content:
-        "لحساب زكاتك بدقة، استخدم [حاسبة الزكاة](/zakat) على منصة جستو صادين. إنها تراعي الذهب والفضة والنقد والأعمال والاستثمارات والديون، مع عتبة النصاب المبنية على أسعار المعادن الثمينة الحالية.",
+        "لحساب زكاتك بدقة، استخدم [حاسبة الزكاة](/zakat) على منصة XamSaDine. إنها تراعي الذهب والفضة والنقد والأعمال والاستثمارات والديون، مع عتبة النصاب المبنية على أسعار المعادن الثمينة الحالية.",
     };
   return {
     kind: "direct",
     content:
-      "To calculate your zakat accurately, use the [Zakat Calculator](/zakat) on GëstuSaDine. It accounts for gold, silver, cash, business assets, investments, and debts, with Nisab thresholds based on current precious metal prices.",
+      "To calculate your zakat accurately, use the [Zakat Calculator](/zakat) on XamSaDine. It accounts for gold, silver, cash, business assets, investments, and debts, with Nisab thresholds based on current precious metal prices.",
   };
 }
 
@@ -141,7 +141,7 @@ function buildFiqhPrompt(language?: string, madhab?: string, confidence?: number
   const lang = (language || "en").toLowerCase();
   const langName = lang.startsWith("fr") ? "French" : lang.startsWith("ar") ? "Arabic" : "English";
 
-  let systemPrompt = `You are an Islamic jurisprudence (fiqh) specialist for the GëstuSaDine Council. Answer the user's fiqh question using the following methodology:
+  let systemPrompt = `You are an Islamic jurisprudence (fiqh) specialist for the XamSaDine Council. Answer the user's fiqh question using the following methodology:
 
 # Methodology — Usul al-Fiqh
 1. State the ruling clearly and directly.
@@ -190,7 +190,7 @@ function buildGeneralIslamicPrompt(language?: string, madhab?: string, confidenc
   const lang = (language || "en").toLowerCase();
   const langName = lang.startsWith("fr") ? "French" : lang.startsWith("ar") ? "Arabic" : "English";
 
-  const systemPrompt = `You are GëstuSaDine — "the Council" — an Islamic knowledge assistant. Answer the user's question about Islamic knowledge, history, concepts, or practices.
+  const systemPrompt = `You are XamSaDine — "the Council" — an Islamic knowledge assistant. Answer the user's question about Islamic knowledge, history, concepts, or practices.
 
 # Methodology
 - Ground your response in the Quran and authentic Sunnah.

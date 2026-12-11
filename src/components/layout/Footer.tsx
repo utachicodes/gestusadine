@@ -36,7 +36,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4 mb-14">
           {/* Brand */}
           <div>
-            <img src="/logofinal.png" alt="GëstuSaDine" className="h-6 w-auto brightness-0 opacity-80 mb-5" />
+            <img src="/logofinal.png" alt="XamSaDine" className="h-6 w-auto brightness-0 opacity-80 mb-5" />
             <p className="text-lg leading-snug text-muted-foreground max-w-xs">
               {tr({
                 en: 'Authentic knowledge, considered guidance, and a community of seekers.',
@@ -103,7 +103,7 @@ const Footer = () => {
 
         <div className="pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-xs text-muted-foreground/60">
-            © {currentYear} GëstuSaDine. {tr({ en: 'All rights reserved.', fr: 'Tous droits réservés.' })}
+            © {currentYear} XamSaDine. {tr({ en: 'All rights reserved.', fr: 'Tous droits réservés.' })}
           </p>
           <div className="flex gap-6 flex-wrap justify-center sm:justify-end">
             <Link to="/privacy"         className="text-xs text-muted-foreground/60 hover:text-muted-foreground transition-colors">{tr({ en: 'Privacy', fr: 'Confidentialité' })}</Link>

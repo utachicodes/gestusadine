@@ -32,7 +32,7 @@ const Navbar = () => {
         <Link to="/" className="flex items-center group">
           <img
             src="/logofinal.png"
-            alt="GëstuSaDine"
+            alt="XamSaDine"
             className="h-10 w-auto object-contain brightness-0 opacity-80 group-hover:opacity-100 transition-opacity"
           />
         </Link>

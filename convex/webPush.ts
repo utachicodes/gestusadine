@@ -31,7 +31,7 @@ export const sendPush = internalAction({
 
     const publicKey = process.env.VAPID_PUBLIC_KEY;
     const privateKey = process.env.VAPID_PRIVATE_KEY;
-    const subject = process.env.VAPID_SUBJECT ?? "mailto:admin@gestusadine.com";
+    const subject = process.env.VAPID_SUBJECT ?? "mailto:admin@xamsadine.ai";
     if (!publicKey || !privateKey) {
       console.error("[webPush] VAPID keys not configured");
       return;
