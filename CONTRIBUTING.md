@@ -1,4 +1,4 @@
-# Contributing to GëstuSaDine
+# Contributing to XamSaDine
 
 Thank you for your interest in contributing! This guide will help you get started.
 
@@ -24,8 +24,8 @@ Thank you for your interest in contributing! This guide will help you get starte
 1. **Fork** the repository on GitHub
 2. **Clone** your fork locally:
    ```bash
-   git clone https://github.com/your-username/gestusadine.git
-   cd gestusadine
+   git clone https://github.com/your-username/xamsadine.git
+   cd xamsadine
    ```
 3. **Install** dependencies:
    ```bash
@@ -82,7 +82,7 @@ npm test               # Run tests with Vitest
 ## Project Structure
 
 ```
-gestusadine/
+xamsadine/
 ├── convex/             # Convex backend (queries, mutations, actions, schema)
 │   ├── schema.ts       # Database schema definition
 │   ├── auth.ts         # Authentication setup
@@ -161,4 +161,4 @@ Write clear, concise commit messages:
 
 ## Questions?
 
-Open a [GitHub Discussion](https://github.com/utachicodes/gestusadine/discussions) or reach out to the maintainers.
+Open a [GitHub Discussion](https://github.com/utachicodes/xamsadine/discussions) or reach out to the maintainers.

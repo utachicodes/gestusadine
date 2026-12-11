@@ -1,4 +1,4 @@
-package com.gestusadine.widget
+package com.xamsadine.widget
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -59,7 +59,7 @@ data class UserProfile(
     val streak: Int = 0
 )
 
-object GestuSaDineApi {
+object XamSaDineApi {
     private const val CONVEX_URL = "https://elegant-schnauzer-786.convex.cloud"
     private val json = Json { ignoreUnknownKeys = true }
     private val client = OkHttpClient.Builder()

@@ -395,7 +395,7 @@ export const sendTestNotification = action({
         endpoint: sub.endpoint,
         p256dh: sub.p256dh,
         auth: sub.auth,
-        title: "GëstuSaDine — Test",
+        title: "XamSaDine — Test",
         body: "Push notifications are working correctly.",
         icon: "/icons/icon-192.png",
         tag: "test",

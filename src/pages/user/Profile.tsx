@@ -99,10 +99,10 @@ const Profile = () => {
                                 onClick={async () => {
                                     const url = window.location.origin;
                                     const shareData = {
-                                        title: 'GëstuSaDine',
+                                        title: 'XamSaDine',
                                         text: tr({
-                                            en: 'Join me on GëstuSaDine: Islamic knowledge, guidance, and community.',
-                                            fr: 'Rejoignez-moi sur GëstuSaDine : savoir, guidance et communauté islamiques.',
+                                            en: 'Join me on XamSaDine: Islamic knowledge, guidance, and community.',
+                                            fr: 'Rejoignez-moi sur XamSaDine : savoir, guidance et communauté islamiques.',
                                         }),
                                         url,
                                     };

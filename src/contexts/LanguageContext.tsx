@@ -12,7 +12,7 @@ interface LanguageContextType {
 }
 
 const translations = { en, fr };
-const STORAGE_KEY = 'GëstuSaDine-language';
+const STORAGE_KEY = 'XamSaDine-language';
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
@@ -30,7 +30,12 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const readStored = (): Language => {
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem(STORAGE_KEY) as Language | null;
+      // Explicit ?lang= (hreflang targets) wins over any stored preference.
+      const param = new URLSearchParams(window.location.search).get('lang');
+      if (param === 'en' || param === 'fr') return param;
+
+      const saved = (localStorage.getItem(STORAGE_KEY) ??
+        localStorage.getItem('GëstuSaDine-language')) as Language | null;
       if (saved && ['en', 'fr'].includes(saved)) return saved;
 
       // No saved preference — follow the browser so French visitors land in French.

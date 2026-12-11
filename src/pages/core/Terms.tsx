@@ -70,8 +70,8 @@ export default function Terms() {
           </p>
           <p className="text-sm font-semibold text-deep-green mb-2">
             {tr({
-              en: 'GëstuSaDine is an AI educational tool, NOT a certified Mufti or scholar.',
-              fr: "GëstuSaDine est un outil éducatif fondé sur l'IA, et NON un Mufti ou savant certifié.",
+              en: 'XamSaDine is an AI educational tool, NOT a certified Mufti or scholar.',
+              fr: "XamSaDine est un outil éducatif fondé sur l'IA, et NON un Mufti ou savant certifié.",
             })}
           </p>
           <p className="text-sm text-deep-green/65 mb-3">
@@ -106,8 +106,8 @@ export default function Terms() {
           >
             <p>
               {tr({
-                en: 'GëstuSaDine acts as a neutral intermediary and educational platform. We do not author the underlying scholarly texts and are not responsible for user-submitted content. To the extent permitted by law, we qualify for safe-harbor protections as an intermediary service provider and respond promptly to valid legal notices.',
-                fr: "GëstuSaDine agit comme un intermédiaire neutre et une plateforme éducative. Nous ne sommes pas les auteurs des textes savants sous-jacents et ne sommes pas responsables du contenu soumis par les utilisateurs. Dans la mesure permise par la loi, nous bénéficions des protections d'hébergeur intermédiaire et répondons rapidement aux notifications légales valides.",
+                en: 'XamSaDine acts as a neutral intermediary and educational platform. We do not author the underlying scholarly texts and are not responsible for user-submitted content. To the extent permitted by law, we qualify for safe-harbor protections as an intermediary service provider and respond promptly to valid legal notices.',
+                fr: "XamSaDine agit comme un intermédiaire neutre et une plateforme éducative. Nous ne sommes pas les auteurs des textes savants sous-jacents et ne sommes pas responsables du contenu soumis par les utilisateurs. Dans la mesure permise par la loi, nous bénéficions des protections d'hébergeur intermédiaire et répondons rapidement aux notifications légales valides.",
               })}
             </p>
           </Section>
@@ -118,8 +118,8 @@ export default function Terms() {
           >
             <p>
               {tr({
-                en: 'If you believe content on the platform infringes your copyright, send a written notice to support@gestusadine.com including: (1) identification of the copyrighted work; (2) the location (URL) of the allegedly infringing material; (3) your contact information; (4) a statement of good-faith belief that the use is unauthorized; (5) a statement, under penalty of perjury, that the information is accurate and that you are authorized to act; and (6) your physical or electronic signature.',
-                fr: "Si vous estimez qu'un contenu de la plateforme enfreint vos droits d'auteur, envoyez une notification écrite à support@gestusadine.com comprenant : (1) l'identification de l'œuvre protégée ; (2) l'emplacement (URL) du contenu prétendument contrefaisant ; (3) vos coordonnées ; (4) une déclaration de bonne foi que l'usage n'est pas autorisé ; (5) une déclaration, sous peine de parjure, que les informations sont exactes et que vous êtes habilité à agir ; et (6) votre signature manuscrite ou électronique.",
+                en: 'If you believe content on the platform infringes your copyright, send a written notice to support@xamsadine.ai including: (1) identification of the copyrighted work; (2) the location (URL) of the allegedly infringing material; (3) your contact information; (4) a statement of good-faith belief that the use is unauthorized; (5) a statement, under penalty of perjury, that the information is accurate and that you are authorized to act; and (6) your physical or electronic signature.',
+                fr: "Si vous estimez qu'un contenu de la plateforme enfreint vos droits d'auteur, envoyez une notification écrite à support@xamsadine.ai comprenant : (1) l'identification de l'œuvre protégée ; (2) l'emplacement (URL) du contenu prétendument contrefaisant ; (3) vos coordonnées ; (4) une déclaration de bonne foi que l'usage n'est pas autorisé ; (5) une déclaration, sous peine de parjure, que les informations sont exactes et que vous êtes habilité à agir ; et (6) votre signature manuscrite ou électronique.",
               })}
             </p>
           </Section>
@@ -130,8 +130,8 @@ export default function Terms() {
           >
             <p>
               {tr({
-                en: 'If your content was removed and you believe it was a mistake or misidentification, you may submit a counter-notice to support@gestusadine.com containing your contact details, identification of the removed material and its prior location, a statement under penalty of perjury of your good-faith belief that the removal was an error, and your consent to jurisdiction. We may restore the content unless the original claimant pursues legal action.',
-                fr: "Si votre contenu a été retiré et que vous pensez qu'il s'agit d'une erreur ou d'une mauvaise identification, vous pouvez envoyer une contre-notification à support@gestusadine.com indiquant vos coordonnées, l'identification du contenu retiré et son emplacement antérieur, une déclaration sous peine de parjure de votre conviction de bonne foi que le retrait était une erreur, et votre consentement à la juridiction. Nous pourrons restaurer le contenu sauf si le plaignant initial engage une action en justice.",
+                en: 'If your content was removed and you believe it was a mistake or misidentification, you may submit a counter-notice to support@xamsadine.ai containing your contact details, identification of the removed material and its prior location, a statement under penalty of perjury of your good-faith belief that the removal was an error, and your consent to jurisdiction. We may restore the content unless the original claimant pursues legal action.',
+                fr: "Si votre contenu a été retiré et que vous pensez qu'il s'agit d'une erreur ou d'une mauvaise identification, vous pouvez envoyer une contre-notification à support@xamsadine.ai indiquant vos coordonnées, l'identification du contenu retiré et son emplacement antérieur, une déclaration sous peine de parjure de votre conviction de bonne foi que le retrait était une erreur, et votre consentement à la juridiction. Nous pourrons restaurer le contenu sauf si le plaignant initial engage une action en justice.",
               })}
             </p>
           </Section>
@@ -142,8 +142,8 @@ export default function Terms() {
           >
             <p>
               {tr({
-                en: 'You agree to use the platform lawfully and at your own risk. You agree to indemnify and hold harmless GëstuSaDine, its team, and its partners from any claims, damages, or liabilities arising from your use of the platform or your reliance on AI-generated content. The platform is provided “as is”, without warranties of any kind, and our liability is limited to the maximum extent permitted by law.',
-                fr: "Vous acceptez d'utiliser la plateforme de manière licite et à vos propres risques. Vous acceptez d'indemniser et de dégager de toute responsabilité GëstuSaDine, son équipe et ses partenaires de toute réclamation, dommage ou responsabilité découlant de votre utilisation de la plateforme ou de votre confiance dans le contenu généré par l'IA. La plateforme est fournie « telle quelle », sans garantie d'aucune sorte, et notre responsabilité est limitée dans toute la mesure permise par la loi.",
+                en: 'You agree to use the platform lawfully and at your own risk. You agree to indemnify and hold harmless XamSaDine, its team, and its partners from any claims, damages, or liabilities arising from your use of the platform or your reliance on AI-generated content. The platform is provided “as is”, without warranties of any kind, and our liability is limited to the maximum extent permitted by law.',
+                fr: "Vous acceptez d'utiliser la plateforme de manière licite et à vos propres risques. Vous acceptez d'indemniser et de dégager de toute responsabilité XamSaDine, son équipe et ses partenaires de toute réclamation, dommage ou responsabilité découlant de votre utilisation de la plateforme ou de votre confiance dans le contenu généré par l'IA. La plateforme est fournie « telle quelle », sans garantie d'aucune sorte, et notre responsabilité est limitée dans toute la mesure permise par la loi.",
               })}
             </p>
           </Section>
@@ -171,8 +171,8 @@ export default function Terms() {
               fr: "Pour toute question juridique, réclamation de droits d'auteur ou question sur ces conditions :",
             })}
           </p>
-          <a href="mailto:support@gestusadine.com" className="text-warm-gold hover:underline font-medium">
-            support@gestusadine.com
+          <a href="mailto:support@xamsadine.ai" className="text-warm-gold hover:underline font-medium">
+            support@xamsadine.ai
           </a>
         </div>
       </div>

@@ -106,7 +106,7 @@ describe('greetingReply', () => {
 describe('buildCouncilSystemPrompt', () => {
   it('includes core methodology', () => {
     const prompt = buildCouncilSystemPrompt({});
-    expect(prompt).toContain('GëstuSaDine');
+    expect(prompt).toContain('XamSaDine');
     expect(prompt).toContain('Hierarchy of evidence');
     expect(prompt).toContain('Quran');
     expect(prompt).toContain('Hadith');

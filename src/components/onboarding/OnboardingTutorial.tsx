@@ -21,8 +21,8 @@ interface Step {
 
 const STEPS: Step[] = [
   {
-    title: 'Welcome to GëstuSaDine',
-    titleFr: 'Bienvenue sur GëstuSaDine',
+    title: 'Welcome to XamSaDine',
+    titleFr: 'Bienvenue sur XamSaDine',
     description: 'Your Islamic knowledge and wellness companion. Let us show you around in just a minute.',
     descriptionFr: 'Votre compagnon de connaissance islamique et de bien-être. Laissez-nous vous faire visiter en une minute.',
     icon: <Sparkles className="w-8 h-8 text-emerald-600" />,
@@ -94,13 +94,13 @@ const FEMALE_STEP: Step = {
 const FINAL_STEP: Step = {
   title: "You're all set!",
   titleFr: 'Vous êtes prêt(e) !',
-  description: "Explore GëstuSaDine at your own pace. You can restart this tutorial anytime from Settings.",
-  descriptionFr: 'Explorez GëstuSaDine à votre rythme. Vous pouvez relancer ce tutoriel à tout moment depuis les Paramètres.',
+  description: "Explore XamSaDine at your own pace. You can restart this tutorial anytime from Settings.",
+  descriptionFr: 'Explorez XamSaDine à votre rythme. Vous pouvez relancer ce tutoriel à tout moment depuis les Paramètres.',
   icon: <Sparkles className="w-8 h-8 text-amber-500" />,
   position: 'center',
 };
 
-const LS_KEY = 'gestu_onboarding_done';
+const LS_KEY = 'xam_onboarding_done';
 
 export function OnboardingTutorial() {
   const { profile, loading } = useAuth();

@@ -63,7 +63,7 @@ export const AdminDashboard = () => {
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-islamic-dark">{tr({ en: "Admin Dashboard", fr: "Tableau de bord admin" })}</h1>
-          <p className="text-islamic-dark/70 mt-2">{tr({ en: "Manage your GëstuSaDine platform", fr: "Gérez votre plateforme GëstuSaDine" })}</p>
+          <p className="text-islamic-dark/70 mt-2">{tr({ en: "Manage your XamSaDine platform", fr: "Gérez votre plateforme XamSaDine" })}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">

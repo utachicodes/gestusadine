@@ -51,7 +51,7 @@ const Signup = () => {
               {language === 'fr' ? 'Créer un compte' : 'Create Account'}
             </h1>
             <p className="mt-2 text-sm text-stone-500">
-              {language === 'fr' ? 'Rejoignez la communauté GëstuSaDine.' : 'Join the GëstuSaDine community.'}
+              {language === 'fr' ? 'Rejoignez la communauté XamSaDine.' : 'Join the XamSaDine community.'}
             </p>
           </motion.div>
         </div>

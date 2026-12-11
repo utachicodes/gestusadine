@@ -172,8 +172,8 @@ export default function About() {
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-stone-500">
               {tr({
-                en: 'Where authentic Islamic scholarship meets modern technology. GëstuSaDine bridges 1400 years of sacred tradition with the digital age  treating every question as an opportunity to illuminate hearts with truth.',
-                fr: 'Là où la science islamique authentique rencontre la technologie moderne. GëstuSaDine relie 1400 ans de tradition sacrée à l’ère numérique  en faisant de chaque question une occasion d’éclairer les cœurs par la vérité.',
+                en: 'Where authentic Islamic scholarship meets modern technology. XamSaDine bridges 1400 years of sacred tradition with the digital age  treating every question as an opportunity to illuminate hearts with truth.',
+                fr: 'Là où la science islamique authentique rencontre la technologie moderne. XamSaDine relie 1400 ans de tradition sacrée à l’ère numérique  en faisant de chaque question une occasion d’éclairer les cœurs par la vérité.',
               })}
             </p>
             <div className="mt-8 flex items-center justify-center gap-4">
@@ -236,12 +236,12 @@ export default function About() {
           <blockquote className="mx-auto mt-10 max-w-2xl text-center">
             <p className="text-lg italic leading-relaxed text-stone-700">
               {tr({
-                en: '“We built GëstuSaDine to be a companion, not just a search engine  a tool that speaks with Adab (manners) and Hikmah (wisdom), prioritizing the Quran and Sunnah above all.”',
-                fr: '« Nous avons conçu GëstuSaDine comme un compagnon, et non un simple moteur de recherche  un outil qui parle avec Adab (les bonnes manières) et Hikmah (la sagesse), en plaçant le Coran et la Sunna au-dessus de tout. »',
+                en: '“We built XamSaDine to be a companion, not just a search engine  a tool that speaks with Adab (manners) and Hikmah (wisdom), prioritizing the Quran and Sunnah above all.”',
+                fr: '« Nous avons conçu XamSaDine comme un compagnon, et non un simple moteur de recherche  un outil qui parle avec Adab (les bonnes manières) et Hikmah (la sagesse), en plaçant le Coran et la Sunna au-dessus de tout. »',
               })}
             </p>
             <footer className="mt-3 text-sm font-semibold uppercase tracking-[0.18em] text-emerald-800/70">
-              {tr({ en: ' The GëstuSaDine Team', fr: ' L’équipe GëstuSaDine' })}
+              {tr({ en: ' The XamSaDine Team', fr: ' L’équipe XamSaDine' })}
             </footer>
           </blockquote>
         </div>
@@ -390,8 +390,8 @@ export default function About() {
                 <h3 className="text-lg font-bold text-stone-900">{tr({ en: 'The honest disclaimer', fr: 'L’avertissement en toute honnêteté' })}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-stone-600">
                   {tr({
-                    en: 'GëstuSaDine is a tool for learning and exploration  not a replacement for qualified human scholars or imams. For formal legal rulings (marriage, divorce, inheritance, and the like), always consult a local scholar who understands your context.',
-                    fr: 'GëstuSaDine est un outil d’apprentissage et d’exploration  non un substitut aux savants ou imams qualifiés. Pour les avis juridiques formels (mariage, divorce, héritage, etc.), consultez toujours un savant local qui comprend votre contexte.',
+                    en: 'XamSaDine is a tool for learning and exploration  not a replacement for qualified human scholars or imams. For formal legal rulings (marriage, divorce, inheritance, and the like), always consult a local scholar who understands your context.',
+                    fr: 'XamSaDine est un outil d’apprentissage et d’exploration  non un substitut aux savants ou imams qualifiés. Pour les avis juridiques formels (mariage, divorce, héritage, etc.), consultez toujours un savant local qui comprend votre contexte.',
                   })}
                 </p>
               </div>

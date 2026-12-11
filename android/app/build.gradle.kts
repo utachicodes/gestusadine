@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.gestusadine"
+    namespace = "com.xamsadine"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.gestusadine"
+        applicationId = "com.xamsadine"
         minSdk = 26
         targetSdk = 35
         versionCode = 1

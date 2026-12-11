@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { useAuth } from '@/auth/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { logger } from '@/lib/logger';
 import { useTr } from '@/lib/i18n';
 import { getErrorMessage } from '@/types/errors';
@@ -29,7 +29,7 @@ const IDENTITY_LEAK_PATTERNS = [
   /\b(openai|anthropic|meta ai|qatar computing)\s+(made|created|built|developed|trained)\s+(me|this|the model)\b/i,
 ];
 
-const IDENTITY_FALLBACK = "I'm GëstuSaDine, an Islamic chatbot. Ask me about Islam!";
+const IDENTITY_FALLBACK = "I'm XamSaDine, an Islamic chatbot. Ask me about Islam!";
 
 function leaksIdentity(response: string): boolean {
   return IDENTITY_LEAK_PATTERNS.some(p => p.test(response));
@@ -40,9 +40,11 @@ function truncate(text: string, max: number): string {
 }
 
 export const ChatInterface = () => {
+  const [searchParams] = useSearchParams();
   const [activeConversationId, setActiveConversationId] = useState<Id<'conversations'> | null>(null);
   const [messages, setMessages] = useState<LocalMessage[]>([]);
-  const [input, setInput] = useState('');
+  // Prefill from the landing hero (?q=...) so a visitor's first question survives the login wall.
+  const [input, setInput] = useState(() => searchParams.get('q') ?? '');
   const [isLoading, setIsLoading] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -125,7 +127,7 @@ export const ChatInterface = () => {
 
     const VALID_MADHABS = ['general', 'hanafi', 'maliki', 'shafii', 'hanbali'] as const;
     type Madhab = (typeof VALID_MADHABS)[number];
-    const rawMadhab = localStorage.getItem('GëstuSaDine-madhab') ?? '';
+    const rawMadhab = localStorage.getItem('XamSaDine-madhab') ?? '';
     const madhab: Madhab | undefined = (VALID_MADHABS as readonly string[]).includes(rawMadhab)
       ? (rawMadhab as Madhab)
       : undefined;
@@ -246,7 +248,7 @@ export const ChatInterface = () => {
               <div className="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center">
                 <img src="/logofinal.png" alt="Logo" className="w-4 h-4 object-contain" />
               </div>
-              <span className="text-sm font-semibold text-foreground">GëstuSaDine</span>
+              <span className="text-sm font-semibold text-foreground">XamSaDine</span>
             </div>
           </div>
           {activeConversationId && (

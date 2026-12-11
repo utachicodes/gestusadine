@@ -2,7 +2,7 @@
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability in GëstuSaDine, please report it responsibly.
+If you discover a security vulnerability in XamSaDine, please report it responsibly.
 
 **Do NOT open a public GitHub issue for security vulnerabilities.**
 
@@ -23,7 +23,7 @@ Include:
 ## Scope
 
 This applies to:
-- The GëstuSaDine web application
+- The XamSaDine web application
 - The Convex backend functions
 - The AI Council chatbot
 

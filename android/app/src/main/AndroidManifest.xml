@@ -6,13 +6,13 @@
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
-        android:label="GëstuSaDine"
+        android:label="XamSaDine"
         android:supportsRtl="true"
-        android:theme="@style/Theme.GestuSaDine">
+        android:theme="@style/Theme.XamSaDine">
 
         <!-- Widget Receiver -->
         <receiver
-            android:name=".widget.GestuSaDineWidgetReceiver"
+            android:name=".widget.XamSaDineWidgetReceiver"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />

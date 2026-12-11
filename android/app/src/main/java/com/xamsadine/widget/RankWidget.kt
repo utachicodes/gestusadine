@@ -1,4 +1,4 @@
-package com.gestusadine.widget
+package com.xamsadine.widget
 
 import android.content.Context
 import android.content.Intent

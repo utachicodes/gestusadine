@@ -1,4 +1,4 @@
-package com.gestusadine.widget
+package com.xamsadine.widget
 
 import android.content.Context
 import androidx.datastore.core.DataStore
@@ -11,7 +11,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
-val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "gestusadine")
+val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "xamsadine")
 
 object Prefs {
     val LATITUDE = doublePreferencesKey("latitude")

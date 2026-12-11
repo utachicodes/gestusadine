@@ -24,6 +24,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
+import { PageHeader } from '@/components/layout/PageHeader';
 import type { Id } from '../../../convex/_generated/dataModel';
 
 const ICON_MAP: Record<string, LucideIcon> = {
@@ -75,131 +76,136 @@ export default function Duas() {
   // Dua detail view
   if (selectedDua) {
     return (
-      <div className="max-w-2xl mx-auto space-y-6">
-        <button
-          type="button"
-          onClick={() => setSelectedDua(null)}
-          className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          {language === 'fr' ? 'Retour' : 'Back'}
-        </button>
+      <div className="flex-1">
+        <section className="container py-10 md:py-16 space-y-6">
+          <button
+            type="button"
+            onClick={() => setSelectedDua(null)}
+            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            {language === 'fr' ? 'Retour aux du\'as' : 'Back to du\'as'}
+          </button>
 
-        <div className="islamic-card p-6 md:p-8 space-y-6">
-          <div className="flex items-start justify-between gap-4">
-            <h2 className="text-xl font-semibold text-foreground">{tr(selectedDua.title)}</h2>
-            <button
-              type="button"
-              onClick={() => handleFavorite(selectedDua._id)}
-              className="flex-shrink-0 p-2 rounded-xl hover:bg-secondary transition-colors"
-              aria-label={language === 'fr' ? 'Ajouter aux favoris' : 'Add to favorites'}
-            >
-              <Heart
-                className={`w-5 h-5 transition-colors ${
-                  isFavorited(selectedDua._id)
-                    ? 'fill-red-500 text-red-500'
-                    : 'text-muted-foreground'
-                }`}
-              />
-            </button>
-          </div>
+          <PageHeader
+            eyebrow={tr({ en: 'Supplication', fr: 'Invocation' })}
+            title={tr(selectedDua.title)}
+            actions={
+              <button
+                type="button"
+                onClick={() => handleFavorite(selectedDua._id)}
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-background/50 px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                aria-label={language === 'fr' ? 'Ajouter aux favoris' : 'Add to favorites'}
+              >
+                <Heart
+                  className={`w-4 h-4 transition-colors ${
+                    isFavorited(selectedDua._id)
+                      ? 'fill-red-500 text-red-500'
+                      : ''
+                  }`}
+                />
+                {isFavorited(selectedDua._id)
+                  ? language === 'fr' ? 'Enregistrée' : 'Saved'
+                  : language === 'fr' ? 'Enregistrer' : 'Save'}
+              </button>
+            }
+          />
 
-          {/* Arabic text */}
-          <div className="bg-emerald-50 dark:bg-emerald-950/30 rounded-2xl p-6 md:p-8 border border-emerald-200/50 dark:border-emerald-800/30">
-            <p
-              className="font-arabic text-2xl md:text-3xl leading-[2] text-emerald-900 dark:text-emerald-100 text-center"
-              dir="rtl"
-            >
-              {selectedDua.arabicText}
-            </p>
-          </div>
+          <div className="mx-auto max-w-3xl">
+            <div className="islamic-card p-6 md:p-8 space-y-6">
+              {/* Arabic text */}
+              <div className="bg-emerald-50 dark:bg-emerald-950/30 rounded-2xl p-6 md:p-8 border border-emerald-200/50 dark:border-emerald-800/30">
+                <p
+                  className="font-arabic text-2xl md:text-3xl leading-[2] text-emerald-900 dark:text-emerald-100 text-center"
+                  dir="rtl"
+                >
+                  {selectedDua.arabicText}
+                </p>
+              </div>
 
-          {/* Transliteration */}
-          {selectedDua.transliteration && (
-            <div className="space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                {language === 'fr' ? 'Translittération' : 'Transliteration'}
-              </p>
-              <p className="text-sm italic text-foreground/80 leading-relaxed">
-                {selectedDua.transliteration}
-              </p>
+              {/* Transliteration */}
+              {selectedDua.transliteration && (
+                <div className="space-y-2">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    {language === 'fr' ? 'Translittération' : 'Transliteration'}
+                  </p>
+                  <p className="text-sm italic text-foreground/80 leading-relaxed">
+                    {selectedDua.transliteration}
+                  </p>
+                </div>
+              )}
+
+              {/* Translation */}
+              <div className="space-y-2">
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  {language === 'fr' ? 'Traduction' : 'Translation'}
+                </p>
+                <p className="text-sm text-foreground leading-relaxed">
+                  {tr(selectedDua.translation)}
+                </p>
+              </div>
+
+              {/* Source */}
+              {selectedDua.source && (
+                <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>{selectedDua.source}</span>
+                </div>
+              )}
             </div>
-          )}
-
-          {/* Translation */}
-          <div className="space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              {language === 'fr' ? 'Traduction' : 'Translation'}
-            </p>
-            <p className="text-sm text-foreground leading-relaxed">
-              {tr(selectedDua.translation)}
-            </p>
           </div>
-
-          {/* Source */}
-          {selectedDua.source && (
-            <div className="flex items-center gap-2 text-xs text-muted-foreground">
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>{selectedDua.source}</span>
-            </div>
-          )}
-        </div>
+        </section>
       </div>
     );
   }
 
   // Category or list view
   return (
-    <div className="max-w-5xl mx-auto space-y-6">
-      {/* Header */}
-      <div className="flex items-start gap-3">
-        <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-          <BookOpen className="h-5 w-5" />
-        </div>
-        <div className="space-y-1">
-          <h1 className="text-2xl md:text-3xl font-bold text-foreground">
-            {language === 'fr' ? 'Du\'as' : 'Du\'as'}
-          </h1>
-          <p className="text-muted-foreground">
-            {language === 'fr'
-              ? 'Suppliques authentiques du Coran et de la Sunna'
-              : 'Authentic supplications from the Quran and Sunnah'}
-          </p>
-        </div>
-      </div>
+    <div className="flex-1">
+      <section className="container py-10 md:py-16 space-y-8">
+        <PageHeader
+          eyebrow={tr({ en: 'Daily Practice', fr: 'Pratique quotidienne' })}
+          title={tr({ en: 'Du\'as', fr: 'Du\'as' })}
+          subtitle={tr({
+            en: 'Authentic supplications from the Quran and Sunnah.',
+            fr: 'Suppliques authentiques du Coran et de la Sunna.',
+          })}
+        />
 
-      {/* Search & Filter */}
-      <div className="flex flex-col sm:flex-row gap-3">
-        <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
-          <Input
-            value={search}
-            onChange={(e) => {
-              setSearch(e.target.value);
-              setShowFavorites(false);
-              setSelectedCat(null);
-            }}
-            placeholder={language === 'fr' ? 'Rechercher une dua...' : 'Search for a dua...'}
-            className="pl-9"
-          />
+        {/* Search & Filter */}
+        <div className="islamic-card p-4 md:p-6">
+          <div className="flex flex-col sm:flex-row gap-3">
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
+              <Input
+                value={search}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setShowFavorites(false);
+                  setSelectedCat(null);
+                }}
+                placeholder={language === 'fr' ? 'Rechercher une dua...' : 'Search for a dua...'}
+                className="pl-9"
+              />
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setShowFavorites(!showFavorites);
+                setSearch('');
+                setSelectedCat(null);
+              }}
+              className={`flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                showFavorites
+                  ? 'bg-red-500/10 text-red-500 border border-red-500/20'
+                  : 'bg-secondary text-muted-foreground hover:text-foreground border border-transparent'
+              }`}
+            >
+              <Heart className={`w-4 h-4 ${showFavorites ? 'fill-red-500' : ''}`} />
+              {language === 'fr' ? 'Favoris' : 'Favorites'}
+            </button>
+          </div>
         </div>
-        <button
-          type="button"
-          onClick={() => {
-            setShowFavorites(!showFavorites);
-            setSearch('');
-            setSelectedCat(null);
-          }}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
-            showFavorites
-              ? 'bg-red-500/10 text-red-500 border border-red-500/20'
-              : 'bg-secondary text-muted-foreground hover:text-foreground border border-transparent'
-          }`}
-        >
-          <Heart className={`w-4 h-4 ${showFavorites ? 'fill-red-500' : ''}`} />
-          {language === 'fr' ? 'Favoris' : 'Favorites'}
-        </button>
-      </div>
 
       {/* Category grid */}
       {!selectedCat && !showFavorites && search.length < 2 && categories && (
@@ -336,6 +342,7 @@ export default function Duas() {
           </div>
         )}
       </div>
+      </section>
     </div>
   );
 }

@@ -16,12 +16,12 @@ export default function Contact() {
         // Interim delivery via the visitor's mail client until the Convex `contact` mutation lands.
         const subject = encodeURIComponent(`Contact from ${formData.name || 'a visitor'}`);
         const body = encodeURIComponent(`${formData.message}\n\nFrom: ${formData.name} <${formData.email}>`);
-        window.location.href = `mailto:contact@gestusadine.com?subject=${subject}&body=${body}`;
+        window.location.href = `mailto:contact@xamsadine.ai?subject=${subject}&body=${body}`;
         toast({
             title: tr({ en: 'Opening your email app', fr: 'Ouverture de votre messagerie' }),
             description: tr({
-                en: "We've drafted your message to contact@gestusadine.com.",
-                fr: 'Nous avons préparé votre message à contact@gestusadine.com.',
+                en: "We've drafted your message to contact@xamsadine.ai.",
+                fr: 'Nous avons préparé votre message à contact@xamsadine.ai.',
             }),
         });
         setFormData({ name: '', email: '', message: '' });
@@ -30,7 +30,7 @@ export default function Contact() {
 
     const info: { icon: LucideIcon; label: Loc; value: string; href?: string }[] = [
         { icon: Phone, label: { en: 'Phone', fr: 'Téléphone' }, value: '+221 76 577 08 10', href: 'tel:+221765770810' },
-        { icon: Mail, label: { en: 'Email', fr: 'E-mail' }, value: 'contact@gestusadine.com', href: 'mailto:contact@gestusadine.com' },
+        { icon: Mail, label: { en: 'Email', fr: 'E-mail' }, value: 'contact@xamsadine.ai', href: 'mailto:contact@xamsadine.ai' },
         { icon: MapPin, label: { en: 'Location', fr: 'Adresse' }, value: tr({ en: 'Dakar, Senegal', fr: 'Dakar, Sénégal' }) },
     ];
 

@@ -1,6 +1,17 @@
 # Changelog
 
-All notable changes to GëstuSaDine are documented here.
+All notable changes to XamSaDine are documented here.
+
+## [Unreleased] — 2026-12-11 — Rebrand to XamSaDine
+
+### Changed
+- **Full rebrand GëstuSaDine → XamSaDine** — display name, slug (`xamsadine`), package, PWA manifest/sw, Android app (`com.xamsadine`, new Play identity — old widgets do not migrate), emails (`@gestusadine.com` → `@xamsadine.ai`), canonical domain `www.xamsadine.ai`, and GitHub repo (`utachicodes/xamsadine`). Convex deployment host and env var *names* intentionally unchanged. localStorage keys renamed with legacy fallbacks for language/theme (`GëstuSaDine-language`, `gestus-theme` still read once).
+- **Chat-first landing hero** — prompt input + tool chips (Explain verse / Verify hadith / Maghrib sunnahs / Zakat nisab) on `/`; the question is carried through the login wall via `?q=` and prefilled in `/chat`. Previously the primary CTA went straight to `/login`.
+- **Landing sections mounted** — `ProductDemo`, `FeatureGrid`, `WhyDifferent` (previously dead code) now render below the hero; `/pricing` route wired to the existing `Pricing` page.
+
+### Added
+- **SEO head** — keyword title/description, canonical, absolute OG/Twitter cards, Organization/WebSite JSON-LD, `?lang=en|fr` hreflang (honoured by `LanguageContext`).
+- **Real `sitemap.xml`** + fixed `robots.txt` sitemap URL/disallows; Vercel rewrite now excludes static files (`sitemap.xml`, `robots.txt`, `.well-known/`, assets) so they are served as files.
 
 ## [Unreleased]
 

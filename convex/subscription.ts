@@ -40,6 +40,7 @@ export const getMySubscription = query({
     const dailyUsed = dailyRec?.queriesUsed ?? 0;
 
     return {
+      tier: user.subscriptionTier ?? "free",
       hourlyUsed,
       hourlyLimit: HOURLY_LIMIT,
       hourlyRemaining: Math.max(0, HOURLY_LIMIT - hourlyUsed),
