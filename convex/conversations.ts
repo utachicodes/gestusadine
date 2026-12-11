@@ -1,4 +1,4 @@
-import { query, mutation } from "./_generated/server";
+import { internalMutation, query, mutation } from "./_generated/server";
 import { v, ConvexError } from "convex/values";
 import { getCurrentUser, getCurrentUserOrThrow } from "./authz";
 
@@ -147,6 +147,47 @@ export const getSharedConversation = query({
         createdAt: m.createdAt,
       })),
     };
+  },
+});
+
+// ── Streaming placeholders (#85) ─────────────────────────────────────────────
+// Internal-only: called from llm.generate's streaming path after the user
+// identity + conversation ownership have been established there. The web
+// client watches the conversation via getMessages and sees content grow.
+
+export const createAssistantPlaceholder = internalMutation({
+  args: { conversationId: v.id("conversations") },
+  handler: async (ctx, args) => {
+    const user = await getCurrentUserOrThrow(ctx);
+    const conv = await ctx.db.get(args.conversationId);
+    if (!conv || conv.userId !== user._id) throw new ConvexError("Conversation not found");
+    const now = Date.now();
+    const id = await ctx.db.insert("messages", {
+      conversationId: args.conversationId,
+      role: "assistant",
+      content: "",
+      createdAt: now,
+    });
+    await ctx.db.patch(args.conversationId, { updatedAt: now });
+    return id;
+  },
+});
+
+export const patchStreamingMessage = internalMutation({
+  args: {
+    messageId: v.id("messages"),
+    content: v.string(),
+    citations: v.optional(v.array(v.object({
+      n: v.number(),
+      label: v.string(),
+      excerpt: v.string(),
+    }))),
+  },
+  handler: async (ctx, args) => {
+    await ctx.db.patch(args.messageId, {
+      content: args.content,
+      ...(args.citations ? { citations: args.citations } : {}),
+    });
   },
 });
 
