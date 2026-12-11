@@ -39,6 +39,8 @@ const Terms           = lazy(() => import("./pages/core/Terms"));
 const DataCompliance  = lazy(() => import("./pages/core/DataCompliance"));
 const Pricing         = lazy(() => import("./pages/core/Pricing"));
 const SharedConversation = lazy(() => import("./pages/core/SharedConversation"));
+const BooksCatalog    = lazy(() => import("./pages/core/BooksCatalog"));
+const BookPage        = lazy(() => import("./pages/core/BookPage"));
 
 const ChatInterface   = lazy(() => import("./components/chat/ChatInterface").then(m => ({ default: m.ChatInterface })));
 const Quran           = lazy(() => import("./pages/quran/Quran"));
@@ -118,6 +120,8 @@ const App = () => {
                         <Route path=":lang?/data-compliance"  element={<AppShell><DataCompliance /></AppShell>} />
                         <Route path=":lang?/pricing"        element={<AppShell><Pricing /></AppShell>} />
                         <Route path=":lang?/s/:token"     element={<AppShell><SharedConversation /></AppShell>} />
+                        <Route path=":lang?/books"       element={<AppShell><BooksCatalog /></AppShell>} />
+                        <Route path=":lang?/books/:id"   element={<AppShell><BookPage /></AppShell>} />
                         <Route path=":lang?/guest-chat"   element={<div className="h-[100dvh]"><ChatInterface guest /></div>} />
                         <Route path=":lang?/login"   element={<Login />} />
                         <Route path=":lang?/signup"  element={<Signup />} />
