@@ -39,10 +39,18 @@ const Navbar = () => {
 
         <div className="flex items-center gap-6">
           <button
-            onClick={() => setLanguage(language === 'fr' ? 'en' : 'fr')}
+            onClick={() => {
+              const next = language === 'en' ? 'fr' : language === 'fr' ? 'ar' : 'en';
+              setLanguage(next);
+              const segs = window.location.pathname.split('/').filter(Boolean);
+              const rest = segs[0] === 'en' || segs[0] === 'fr' || segs[0] === 'ar'
+                ? '/' + segs.slice(1).join('/')
+                : window.location.pathname;
+              navigate(rest === '/' ? `/${next}` : `/${next}${rest}`);
+            }}
             className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground hover:text-primary transition-colors"
           >
-            {language === 'fr' ? 'EN' : 'FR'}
+            {language === 'en' ? 'FR' : language === 'fr' ? 'AR' : 'EN'}
           </button>
 
           {user ? (

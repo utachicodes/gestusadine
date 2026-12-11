@@ -38,10 +38,10 @@ export const HIJRI_MONTHS: Record<number, { en: string; ar: string; fr: string }
 };
 
 /** Localized Hijri month name for the active language. */
-export function hijriMonthName(month: number, language: 'en' | 'fr'): string {
+export function hijriMonthName(month: number, language: 'en' | 'fr' | 'ar'): string {
   const m = HIJRI_MONTHS[month];
   if (!m) return '';
-  return language === 'fr' ? m.fr : m.en;
+  return m[language] ?? m.en;
 }
 
 /** Arabic Hijri month name. */
