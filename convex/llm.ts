@@ -9,6 +9,7 @@ import { dispatchTool, formatNisabReply, formatPrayerTimesReply, formatVerifyRep
 import { computeNisab, type Nisab } from "./nisab";
 import { computePrayerTimesForChat } from "./prayerInline";
 import { rateLimiter } from "./rateLimiter";
+import { extractDeltaContent, splitCompleteSegments } from "./sse";
 
 const FANAR_BASE = "https://api.fanar.qa/v1";
 const FANAR_MODEL = "Fanar";
@@ -35,6 +36,169 @@ async function fanarFetch(
     throw new ConvexError("The assistant is temporarily unavailable. Please try again later.");
   }
   return res.json();
+}
+
+async function fanarStreamFetch(apiKey: string, body: any): Promise<Response> {
+  const res = await fetch(`${FANAR_BASE}/chat/completions`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${apiKey}`,
+    },
+    body: JSON.stringify({ ...body, stream: true }),
+  });
+  if (!res.ok) {
+    const err = await res.text().catch(() => "");
+    console.error("[fanar] stream request failed", { status: res.status, detail: err.slice(0, 500) });
+    if (res.status === 429) {
+      throw new ConvexError("The assistant is busy right now. Please wait a moment and try again.");
+    }
+    throw new ConvexError("The assistant is temporarily unavailable. Please try again later.");
+  }
+  if (!res.body) {
+    throw new ConvexError("The assistant is temporarily unavailable. Please try again later.");
+  }
+  return res;
+}
+
+function ungroundedFallback(language?: string): string {
+  const lang = (language || "en").toLowerCase();
+  if (lang.startsWith("fr")) {
+    return "Je ne suis pas certain de la réponse à cette question. Veuillez consulter un savant qualifié ou un imam de confiance pour obtenir une réponse fiable avec les références appropriées.";
+  }
+  if (lang.startsWith("ar")) {
+    return "لست متأكداً من الإجابة على هذا السؤال. يرجى الاستشارة عند عالم مؤهل أو إمام موثوق للحصول على إجابة موثوقة مع المراجع المناسبة.";
+  }
+  return "I'm not confident enough in my answer to this question. Please consult a qualified scholar or trusted imam for a reliable response with proper references.";
+}
+
+// Streaming path (#85): tokens are flushed to a placeholder message at
+// sentence boundaries, re-validated cumulatively before each flush (the same
+// output filter as the non-streaming path — a prefix that fails would also
+// fail complete, since all filter patterns are substring-based). Errors and
+// filter/grounding failures patch the placeholder with the safe fallback, so
+// the user never retains unfiltered streamed text. Quota is charged only on
+// a successfully completed, grounded answer — mirroring the non-stream path.
+async function streamFanarToMessage(
+  ctx: any,
+  opts: {
+    apiKey: string;
+    systemPrompt: string;
+    messages: { role: string; content: string }[];
+    conversationId: any;
+    citationBlock: string;
+    grounded: boolean;
+    language?: string;
+  },
+): Promise<{ finalResponse: string; charged: boolean }> {
+  const placeholderId = await ctx.runMutation(internal.conversations.createAssistantPlaceholder, {
+    conversationId: opts.conversationId,
+  });
+  const patch = (content: string, citations?: { n: number; label: string; excerpt: string }[]) =>
+    ctx.runMutation(internal.conversations.patchStreamingMessage, { messageId: placeholderId, content, citations });
+  const genericFallback = "I wasn't able to generate a proper response. Please try again.";
+
+  try {
+    const res = await fanarStreamFetch(opts.apiKey, {
+      model: FANAR_MODEL,
+      messages: [{ role: "system", content: opts.systemPrompt }, ...opts.messages],
+      temperature: 0.3,
+      max_tokens: 1200,
+    });
+    const reader = res.body!.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+    let flushed = "";
+
+    const flushSegments = async (segments: string[]): Promise<string | null> => {
+      for (const seg of segments) {
+        const candidate = flushed + seg;
+        const fr = validateCouncilOutput(candidate);
+        if (!fr.safe) {
+          console.warn("[council] stream filtered", { category: fr.category });
+          const fb = fr.fallback ?? genericFallback;
+          await patch(fb);
+          return fb;
+        }
+        flushed = candidate;
+        await patch(flushed);
+      }
+      return null;
+    };
+
+    let lineBuf = "";
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      lineBuf += decoder.decode(value, { stream: true });
+      let nl = lineBuf.indexOf("\n");
+      while (nl >= 0) {
+        const line = lineBuf.slice(0, nl);
+        lineBuf = lineBuf.slice(nl + 1);
+        const delta = extractDeltaContent(line);
+        if (delta) {
+          buffer += delta;
+          const { segments, remainder } = splitCompleteSegments(buffer);
+          buffer = remainder;
+          if (segments.length > 0) {
+            const bad = await flushSegments(segments);
+            if (bad !== null) return { finalResponse: bad, charged: false };
+          }
+        }
+        nl = lineBuf.indexOf("\n");
+      }
+    }
+    const tailDelta = extractDeltaContent(lineBuf);
+    if (tailDelta) buffer += tailDelta;
+    if (buffer.trim()) {
+      const bad = await flushSegments([buffer]);
+      if (bad !== null) return { finalResponse: bad, charged: false };
+      buffer = "";
+    }
+
+    if (!flushed.trim()) {
+      const fb = "The assistant couldn't generate a response. Please try rephrasing your question.";
+      await patch(fb);
+      return { finalResponse: fb, charged: false };
+    }
+    if (opts.grounded && !/\[CITE:\d+\]/.test(flushed)) {
+      const fb = ungroundedFallback(opts.language);
+      await patch(fb);
+      return { finalResponse: fb, charged: false };
+    }
+
+    let finalResponse = flushed;
+    let structuredCitations: { n: number; label: string; excerpt: string }[] | undefined;
+    if (opts.citationBlock) {
+      finalResponse += `\n\n---\n**Sources:**\n${opts.citationBlock}`;
+      const parsed = parseCitationBlock(opts.citationBlock);
+      structuredCitations = parsed.length > 0 ? parsed : undefined;
+    }
+    await patch(finalResponse, structuredCitations);
+    return { finalResponse, charged: true };
+  } catch (err) {
+    const msg = err instanceof ConvexError ? err.message : genericFallback;
+    try { await patch(msg); } catch { /* placeholder patch best-effort */ }
+    return { finalResponse: msg, charged: false };
+  }
+}
+
+// Parse our own "[CITE:n] label | excerpt" block back into structured
+// citations so streamed messages store citations[] like client-saved ones (#82/#85).
+function parseCitationBlock(block: string): { n: number; label: string; excerpt: string }[] {
+  const out: { n: number; label: string; excerpt: string }[] = [];
+  for (const line of block.split("\n")) {
+    const m = line.match(/^\[CITE:(\d+)\]\s*(.+)$/);
+    if (!m) continue;
+    const rest = m[2];
+    const sep = rest.indexOf(" | ");
+    out.push({
+      n: Number(m[1]),
+      label: sep === -1 ? rest : rest.slice(0, sep),
+      excerpt: sep === -1 ? "" : rest.slice(sep + 3),
+    });
+  }
+  return out;
 }
 
 /**
@@ -196,6 +360,9 @@ export const generate = action({
     // Guest chat (#79): random per-device key from localStorage. Only used
     // when there is NO authenticated identity; signed-in users ignore it.
     guestKey: v.optional(v.string()),
+    // Streaming (#85): when set (authenticated persisted chats only), the
+    // answer is streamed into a placeholder message in this conversation.
+    streamConversationId: v.optional(v.id("conversations")),
   },
   handler: async (ctx, args) => {
     // ── Auth check ────────────────────────────────────────────────────────────
@@ -390,6 +557,24 @@ export const generate = action({
     });
     const systemPrompt = councilPrompt + "\n\n" + toolResponse.systemPrompt + ragContext;
 
+    // ── Streaming path (#85) ──────────────────────────────────────────────────
+    if (args.streamConversationId) {
+      const GROUNDED_STREAM = new Set(["fiqh_ruling", "general_islamic", "quran_retrieval"]);
+      const streamed = await streamFanarToMessage(ctx, {
+        apiKey,
+        systemPrompt,
+        messages: args.messages,
+        conversationId: args.streamConversationId,
+        citationBlock,
+        grounded: GROUNDED_STREAM.has(classification.intent) && classification.requiresRetrieval,
+        language: args.language,
+      });
+      if (streamed.charged && !isGuest) {
+        await ctx.runMutation(internal.subscription.incrementCouncilUsage);
+      }
+      return streamed.finalResponse;
+    }
+
     // ── Call Fanar LLM ────────────────────────────────────────────────────────
     const data = await fanarFetch("/chat/completions", apiKey, {
       model: FANAR_MODEL,
@@ -425,14 +610,7 @@ export const generate = action({
         confidence: classification.confidence,
       });
 
-      const lang = (args.language || "en").toLowerCase();
-      if (lang.startsWith("fr")) {
-        return "Je ne suis pas certain de la réponse à cette question. Veuillez consulter un savant qualifié ou un imam de confiance pour obtenir une réponse fiable avec les références appropriées.";
-      }
-      if (lang.startsWith("ar")) {
-        return "لست متأكداً من الإجابة على هذا السؤال. يرجى الاستشارة عند عالم مؤهل أو إمام موثوق للحصول على إجابة موثوقة مع المراجع المناسبة.";
-      }
-      return "I'm not confident enough in my answer to this question. Please consult a qualified scholar or trusted imam for a reliable response with proper references.";
+      return ungroundedFallback(args.language);
     }
 
     // ── Append citations if present ───────────────────────────────────────────

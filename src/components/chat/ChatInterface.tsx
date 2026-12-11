@@ -390,45 +390,48 @@ export const ChatInterface = ({ guest = false }: { guest?: boolean }) => {
 
     try {
       const history = messages.map((m) => ({ role: m.role, content: m.content }));
+
+      // Streaming (#85): authenticated persisted chats stream token-by-token
+      // into a server placeholder message (watched via serverMessages).
+      // Guests/incognito keep the ephemeral non-streaming path.
+      const useStreaming = !guest && !incognito;
+      let streamingConversationId: Id<'conversations'> | undefined;
+      if (useStreaming) {
+        streamingConversationId = activeConversationId ?? undefined;
+        if (!streamingConversationId) {
+          streamingConversationId = await createConversation({ title: truncate(userInput, 60) });
+          setActiveConversationId(streamingConversationId);
+        }
+        await addMessage({ conversationId: streamingConversationId, role: 'user', content: userInput });
+      }
+
       const response = await generate({
         messages: [...history, { role: 'user', content: userInput }],
         language,
         madhab,
         location: readStoredLocation(),
         guestKey: guest ? getGuestKey() : undefined,
+        streamConversationId: streamingConversationId,
       });
 
-      const finalContent = leaksIdentity(response) ? IDENTITY_FALLBACK : response;
-      const citationWarnings = verifyCitations(finalContent);
+      if (useStreaming) {
+        recordCouncilAnswer(); // value moment for the install prompt (#88)
+      } else {
+        const finalContent = leaksIdentity(response) ? IDENTITY_FALLBACK : response;
+        const citationWarnings = verifyCitations(finalContent);
 
-      const botMessage: LocalMessage = {
-        id: `bot-${Date.now()}`,
-        content: finalContent,
-        role: 'assistant',
-        timestamp: new Date(),
-        citationWarnings: citationWarnings.length > 0 ? citationWarnings : undefined,
-      };
-
-      setMessages((prev) => [...prev, botMessage]);
-      recordCouncilAnswer(); // value moment for the install prompt (#88)
-      if (guest) setGuestAnswers((n) => n + 1);
-
-      if (!incognito && !guest) {
-        let conversationId = activeConversationId;
-        if (!conversationId) {
-          const title = truncate(userInput, 60);
-          conversationId = await createConversation({ title });
-          setActiveConversationId(conversationId);
-        }
-
-        await addMessage({ conversationId, role: 'user', content: userInput });
-        const parsedCitations = [...parseSources(finalContent).sources.values()];
-        await addMessage({
-          conversationId,
-          role: 'assistant',
+        const botMessage: LocalMessage = {
+          id: `bot-${Date.now()}`,
           content: finalContent,
-          citations: parsedCitations.length > 0 ? parsedCitations : undefined,
-        });
+          role: 'assistant',
+          timestamp: new Date(),
+          citationWarnings: citationWarnings.length > 0 ? citationWarnings : undefined,
+          citations: [...parseSources(finalContent).sources.values()],
+        };
+
+        setMessages((prev) => [...prev, botMessage]);
+        recordCouncilAnswer(); // value moment for the install prompt (#88)
+        if (guest) setGuestAnswers((n) => n + 1);
       }
     } catch (error) {
       logger.error('Chat error:', { error, message: userInput });
