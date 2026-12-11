@@ -53,6 +53,28 @@ data class DailyContent(
     val translation: String? = null
 )
 
+// Shape of convex/daily.ts `getDaily` (#97): the widget previously called a
+// non-existent `dailyContent:getToday` and decoded a flat shape, so it always
+// fell back to cached content.
+@Serializable
+data class ConvexQueryResponse<T>(
+    val status: String? = null,
+    val value: T? = null
+)
+
+@Serializable
+data class DailyBundle(
+    val gregorianDate: String = "",
+    val ayah: DailyAyah? = null
+)
+
+@Serializable
+data class DailyAyah(
+    val reference: String = "",
+    val arabic: String = "",
+    val translation: String = ""
+)
+
 @Serializable
 data class UserProfile(
     val xp: Int = 0,
@@ -86,7 +108,7 @@ object XamSaDineApi {
         return try {
             val url = "$CONVEX_URL/api/query"
             val body = """
-                {"path":"dailyContent:getToday","args":{}}
+                {"path":"daily:getDaily","args":{}}
             """.trimIndent()
             val request = Request.Builder()
                 .url(url)
@@ -98,7 +120,14 @@ object XamSaDineApi {
             val response = client.newCall(request).execute()
             if (response.isSuccessful) {
                 val respBody = response.body?.string() ?: return null
-                json.decodeFromString(respBody)
+                val decoded = json.decodeFromString<ConvexQueryResponse<DailyBundle>>(respBody)
+                val ayah = decoded.value?.ayah ?: return null
+                DailyContent(
+                    contentType = "ayah",
+                    content = ayah.arabic,
+                    source = ayah.reference,
+                    translation = ayah.translation
+                )
             } else null
         } catch (e: Exception) {
             null

@@ -46,8 +46,15 @@ function normalizeCitations(
   const contextLines = results.map(
     (r, i) => `[CITE:${i + 1}] ${r.category ? `(${r.category}) ` : ""}${r.content}`
   );
+  // Excerpt travels with the label ("label | excerpt") so the web client can
+  // render claim-adjacent citation chips + a source sheet (#82) without a
+  // schema change; older/mobile clients just show the raw text, as before.
   const citationList = results
-    .map((r, i) => `[CITE:${i + 1}] ${r.source ?? r.category ?? "Islamic source"}`)
+    .map((r, i) => {
+      const label = r.source ?? r.category ?? "Islamic source";
+      const excerpt = String(r.content ?? "").replace(/\s+/g, " ").trim().slice(0, 240);
+      return `[CITE:${i + 1}] ${label} | ${excerpt}`;
+    })
     .join("\n");
 
   return {
